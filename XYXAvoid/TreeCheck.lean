@@ -286,4 +286,48 @@ def checkSharpTT4 (bits wlen : Nat) (adj : NatBST (List Nat)) : Bool :=
 def checkSharpTT5Minus (omitIdx bits wlen : Nat) (adj : NatBST (List Nat)) : Bool :=
   checkAdjComplete bits wlen adj && checkNoTT5MinusInAdj omitIdx adj
 
+/-! ### Zero-Mathlib `List.all` Chunking Helper (keeps per-theorem checker RAM tiny) -/
+
+private theorem list_all_append_true {α : Type} {p : α → Bool} :
+    ∀ (xs ys : List α), xs.all p = true → ys.all p = true → (xs ++ ys).all p = true
+  | [], _, _, hy => hy
+  | x :: xs, ys, hx, hy => by
+    change (p x && xs.all p) = true at hx
+    change (p x && (xs ++ ys).all p) = true
+    cases hpx : p x with
+    | false => rw [hpx] at hx; cases hx
+    | true => rw [hpx] at hx; exact list_all_append_true xs ys hx hy
+
+private theorem list_take_append_drop_eq {α : Type} :
+    ∀ (n : Nat) (xs : List α), xs.take n ++ xs.drop n = xs
+  | 0, _ => rfl
+  | _ + 1, [] => rfl
+  | n + 1, x :: xs => congrArg (x :: ·) (list_take_append_drop_eq n xs)
+
+private theorem list_drop_add_eq {α : Type} :
+    ∀ (a b : Nat) (xs : List α), (xs.drop a).drop b = xs.drop (a + b)
+  | 0, b, xs => by rw [Nat.zero_add]; rfl
+  | a + 1, b, [] => by
+    have h0 : ∀ k, ([].drop k : List α) = [] := fun k => by cases k <;> rfl
+    rw [h0, h0, h0]
+  | a + 1, b, _ :: xs => by
+    change (xs.drop a).drop b = (_ :: xs).drop (a + 1 + b)
+    rw [Nat.add_right_comm]
+    exact list_drop_add_eq a b xs
+
+/-- Split `(xs.drop a).all p = true` into chunk `(xs.drop a).take b` and tail `xs.drop (a + b)`. -/
+theorem list_all_drop_step {α : Type} {p : α → Bool} {xs : List α} (a b : Nat)
+    (h1 : ((xs.drop a).take b).all p = true) (h2 : (xs.drop (a + b)).all p = true) :
+    (xs.drop a).all p = true := by
+  rw [← list_take_append_drop_eq b (xs.drop a)]
+  apply list_all_append_true _ _ h1
+  rw [list_drop_add_eq]
+  exact h2
+
+/-- Combine four `Bool` conjuncts without re-reducing them. -/
+theorem bool_and4_true {a b c d : Bool}
+    (ha : a = true) (hb : b = true) (hc : c = true) (hd : d = true) :
+    (a && b && c && d) = true := by
+  rw [ha, hb, hc, hd]; rfl
+
 end XYXAvoid

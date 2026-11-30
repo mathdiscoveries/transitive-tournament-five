@@ -7,7 +7,6 @@ module
 
 public import XYXAvoid.Basic
 public import XYXAvoid.Morphisms
-public import XYXAvoid.Census
 public import XYXAvoid.Descent
 public import XYXAvoid.Tournaments
 public import XYXAvoid.MaxLean

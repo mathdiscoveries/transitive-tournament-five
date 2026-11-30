@@ -456,4 +456,39 @@ def checkCase2SliceFast
                                 tup pX pY s1 p1 ls1Ivs rp1Ivs Ls1_0 Rp1_0 domX0
                                 s2 p2 ls2Ivs rp2Ivs domY0 c12 c21
 
+theorem checkCase1SliceFast_drop_step
+    (domTbl : NatBST (ZIv × ZIv)) (preTbl : NatBST PreSlotData)
+    (ends2Ivs : List (List (Fin 5) × ZIv × ZIv))
+    (tauIvs : List (List Bool × List Bool × List ZIv × List ZIv × ZIv × ZIv))
+    (xs : List (List (List Bool))) (a b : Nat)
+    (h1 : checkCase1SliceFast domTbl preTbl ends2Ivs tauIvs ((xs.drop a).take b) = true)
+    (h2 : checkCase1SliceFast domTbl preTbl ends2Ivs tauIvs (xs.drop (a + b)) = true) :
+    checkCase1SliceFast domTbl preTbl ends2Ivs tauIvs (xs.drop a) = true := by
+  unfold checkCase1SliceFast at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkCase2SliceFast_drop_step
+    (cylTbl : NatBST (ZIv × ZPhiS)) (domTbl : NatBST (ZIv × ZIv))
+    (preTbl : NatBST PreSlotData) (tauDecTbl : NatBST (List (List (Fin 5))))
+    (ends2Ivs : List (List (Fin 5) × ZIv × ZIv))
+    (tauIvs : List (List Bool × List Bool × List ZIv × List ZIv × ZIv × ZIv))
+    (xs : List (List (List Bool))) (a b : Nat)
+    (h1 : checkCase2SliceFast cylTbl domTbl preTbl tauDecTbl ends2Ivs tauIvs ((xs.drop a).take b) = true)
+    (h2 : checkCase2SliceFast cylTbl domTbl preTbl tauDecTbl ends2Ivs tauIvs (xs.drop (a + b)) = true) :
+    checkCase2SliceFast cylTbl domTbl preTbl tauDecTbl ends2Ivs tauIvs (xs.drop a) = true := by
+  unfold checkCase2SliceFast at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkS3SliceFast_drop_step
+    (cylTbl : NatBST (ZIv × ZPhiS)) (fdecTbl : NatBST (List (List (Fin 5))))
+    (shortsSh : List (List (Fin 5) × ZPhiS)) (shortsAll shorts3 : List (List (Fin 5)))
+    (typesSh : List (List (Fin 5) × List (Fin 5) × ZPhiS))
+    (l0Len r0Len : Nat) (l0At r0At : Nat → List (List (Fin 5)))
+    (l0HullsAt r0HullsAt : Nat → ZIv) (l0Step r0Step : Nat → List (Fin 5) → Nat)
+    (sSolsTree : NatBST (List (List (Fin 5))))
+    (s3Tree : NatBST Bool) (br6Tree : NatBST Unit) (bc0Tree : NatBST Unit)
+    (xs : List S3Entry) (a b : Nat)
+    (h1 : checkS3SliceFast cylTbl fdecTbl shortsSh shortsAll shorts3 typesSh l0Len r0Len l0At r0At l0HullsAt r0HullsAt l0Step r0Step sSolsTree s3Tree br6Tree bc0Tree ((xs.drop a).take b) = true)
+    (h2 : checkS3SliceFast cylTbl fdecTbl shortsSh shortsAll shorts3 typesSh l0Len r0Len l0At r0At l0HullsAt r0HullsAt l0Step r0Step sSolsTree s3Tree br6Tree bc0Tree (xs.drop (a + b)) = true) :
+    checkS3SliceFast cylTbl fdecTbl shortsSh shortsAll shorts3 typesSh l0Len r0Len l0At r0At l0HullsAt r0HullsAt l0Step r0Step sSolsTree s3Tree br6Tree bc0Tree (xs.drop a) = true := by
+  unfold checkS3SliceFast at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
 end XYXAvoid

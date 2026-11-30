@@ -14,9 +14,24 @@ set_option maxHeartbeats 4000000
 
 namespace XYXAvoid
 
-theorem domMS0_vals_p3_ok :
-    domMS0List3.all (fun e =>
+private abbrev domMS0Pred3 := (fun (e : DomMS0Entry) => e.1.2.1.length ≤ 3 && e.1.2.2.length ≤ 3 && e.2 == (domMEnds e.1.1 e.1.2.1 e.1.2.2 [] [], domSEnds e.1.1 e.1.2.1 e.1.2.2 [] []))
+private theorem domMS0_p3_c0 : (((domMS0List3).drop 0).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c1 : (((domMS0List3).drop 150).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c2 : (((domMS0List3).drop 300).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c3 : (((domMS0List3).drop 450).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c4 : (((domMS0List3).drop 600).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c5 : (((domMS0List3).drop 750).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c6 : (((domMS0List3).drop 900).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c7 : (((domMS0List3).drop 1050).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c8 : (((domMS0List3).drop 1200).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c9 : (((domMS0List3).drop 1350).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c10 : (((domMS0List3).drop 1500).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c11 : (((domMS0List3).drop 1650).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c12 : (((domMS0List3).drop 1800).take 150).all domMS0Pred3 = true := rfl
+private theorem domMS0_p3_c13 : ((domMS0List3).drop 1950).all domMS0Pred3 = true := rfl
+theorem domMS0_vals_p3_ok : domMS0List3.all (fun e =>
       e.1.2.1.length ≤ 3 && e.1.2.2.length ≤ 3 &&
-      e.2 == (domMEnds e.1.1 e.1.2.1 e.1.2.2 [] [], domSEnds e.1.1 e.1.2.1 e.1.2.2 [] [])) = true := rfl
+      e.2 == (domMEnds e.1.1 e.1.2.1 e.1.2.2 [] [], domSEnds e.1.1 e.1.2.1 e.1.2.2 [] [])) = true :=
+  list_all_drop_step (xs := domMS0List3) 0 150 domMS0_p3_c0 (list_all_drop_step (xs := domMS0List3) 150 150 domMS0_p3_c1 (list_all_drop_step (xs := domMS0List3) 300 150 domMS0_p3_c2 (list_all_drop_step (xs := domMS0List3) 450 150 domMS0_p3_c3 (list_all_drop_step (xs := domMS0List3) 600 150 domMS0_p3_c4 (list_all_drop_step (xs := domMS0List3) 750 150 domMS0_p3_c5 (list_all_drop_step (xs := domMS0List3) 900 150 domMS0_p3_c6 (list_all_drop_step (xs := domMS0List3) 1050 150 domMS0_p3_c7 (list_all_drop_step (xs := domMS0List3) 1200 150 domMS0_p3_c8 (list_all_drop_step (xs := domMS0List3) 1350 150 domMS0_p3_c9 (list_all_drop_step (xs := domMS0List3) 1500 150 domMS0_p3_c10 (list_all_drop_step (xs := domMS0List3) 1650 150 domMS0_p3_c11 (list_all_drop_step (xs := domMS0List3) 1800 150 domMS0_p3_c12 (domMS0_p3_c13)))))))))))))
 
 end XYXAvoid

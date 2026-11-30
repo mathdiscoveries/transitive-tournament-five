@@ -160,6 +160,17 @@ def genFacsB5Aux : Nat → List (List (Fin 5) × ZIv × ZPhiS)
   | 0 => [([], ZIv.fullJ, ZPhiS.zero)]
   | n + 1 => genFacsB5Step (genFacsB5Aux n)
 
+/-- Iterated `k` steps of `genFacsB5Step` (lets `facs45B5_eq` split into tiny `rfl` checkpoints). -/
+def genFacsB5Steps : Nat → List (List (Fin 5) × ZIv × ZPhiS) → List (List (Fin 5) × ZIv × ZPhiS)
+  | 0, cur => cur
+  | k + 1, cur => genFacsB5Step (genFacsB5Steps k cur)
+
+theorem genFacsB5Aux_add (n k : Nat) :
+    genFacsB5Aux (n + k) = genFacsB5Steps k (genFacsB5Aux n) := by
+  induction k with
+  | zero => rfl
+  | succ k ih => exact congrArg genFacsB5Step ih
+
 /-- Generate all `b_5` candidate factors of length `n` with non-empty exact cylinder `cyl w`. -/
 def genFacsB5 (n : Nat) : List (List (Fin 5)) :=
   (genFacsB5Aux n).map Prod.fst
@@ -381,9 +392,9 @@ and `tt4Tree : NatBST Unit` contains every `TT 4` `(k0, k1, k2, k3)` in `shortAd
 @[inline] def packTup3 (k0 k1 k2 : Nat) : Nat := (k0 <<< 32) ||| (k1 <<< 16) ||| k2
 @[inline] def packTup4 (k0 k1 k2 k3 : Nat) : Nat := (k0 <<< 48) ||| (k1 <<< 32) ||| (k2 <<< 16) ||| k3
 
-def checkShortTT34Complete (shortAdjTree : NatBST (List Nat))
-    (tt3Tree tt4Tree : NatBST Unit) : Bool :=
-  shortAdjTree.keys.all fun u0 =>
+def checkShortTT34Keys (shortAdjTree : NatBST (List Nat))
+    (tt3Tree tt4Tree : NatBST Unit) (keys : List Nat) : Bool :=
+  keys.all fun u0 =>
     match shortAdjTree.lookup u0 with
     | none => true
     | some o0 =>
@@ -402,6 +413,10 @@ def checkShortTT34Complete (shortAdjTree : NatBST (List Nat))
                     (tt4Tree.lookup (packTup4 u0 u1 u2 u3)).isSome
                   else true
             else true
+
+def checkShortTT34Complete (shortAdjTree : NatBST (List Nat))
+    (tt3Tree tt4Tree : NatBST Unit) : Bool :=
+  checkShortTT34Keys shortAdjTree tt3Tree tt4Tree shortAdjTree.keys
 
 /-! ### Cert B4 & B5: Case 1 (4 short + 1 long) and Case 2 (3 short + 2 long) -/
 
@@ -1022,5 +1037,57 @@ def checkS2Slice (fdecTbl : NatBST (List (List (Fin 5))))
           !cylNonEmpty (l1 ++ x1 ++ r1)) &&
     -- fB5 desub closure (K2 = 6):
     checkBC0ToS2Slice fdecTbl s2Tree [(l1, r1, l2, r2, c12a, c12b)]
+
+theorem checkShort4ColSlice_drop_step (colTree : NatBST Nat) (shortAdjTree : NatBST (List Nat))
+    (xs : List (List (Fin 5))) (a b : Nat)
+    (h1 : checkShort4ColSlice colTree shortAdjTree ((xs.drop a).take b) = true)
+    (h2 : checkShort4ColSlice colTree shortAdjTree (xs.drop (a + b)) = true) :
+    checkShort4ColSlice colTree shortAdjTree (xs.drop a) = true := by
+  unfold checkShort4ColSlice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkShortTT34Keys_drop_step (shortAdjTree : NatBST (List Nat)) (tt3Tree tt4Tree : NatBST Unit)
+    (xs : List Nat) (a b : Nat)
+    (h1 : checkShortTT34Keys shortAdjTree tt3Tree tt4Tree ((xs.drop a).take b) = true)
+    (h2 : checkShortTT34Keys shortAdjTree tt3Tree tt4Tree (xs.drop (a + b)) = true) :
+    checkShortTT34Keys shortAdjTree tt3Tree tt4Tree (xs.drop a) = true := by
+  unfold checkShortTT34Keys at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkInit8Slice_drop_step (cylTbl : NatBST (ZIv × ZPhiS))
+    (tauDecTbl : NatBST (List (List (Fin 5))))
+    (l0Hulls r0Hulls : List ZIv) (l0Init r0Init : List Bool → Nat) (s3Tree : NatBST Bool)
+    (xs : List (List Bool × List Bool)) (a b : Nat)
+    (h1 : checkInit8Slice cylTbl tauDecTbl l0Hulls r0Hulls l0Init r0Init s3Tree ((xs.drop a).take b) = true)
+    (h2 : checkInit8Slice cylTbl tauDecTbl l0Hulls r0Hulls l0Init r0Init s3Tree (xs.drop (a + b)) = true) :
+    checkInit8Slice cylTbl tauDecTbl l0Hulls r0Hulls l0Init r0Init s3Tree (xs.drop a) = true := by
+  unfold checkInit8Slice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkBr6X2Slice_drop_step (sSolsTree : NatBST (List (List (Fin 5))))
+    (xs : List Br6Entry) (a b : Nat)
+    (h1 : checkBr6X2Slice sSolsTree ((xs.drop a).take b) = true)
+    (h2 : checkBr6X2Slice sSolsTree (xs.drop (a + b)) = true) :
+    checkBr6X2Slice sSolsTree (xs.drop a) = true := by
+  unfold checkBr6X2Slice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkS2Slice_drop_step (fdecTbl : NatBST (List (List (Fin 5))))
+    (sSolsTree : NatBST (List (List (Fin 5)))) (s2Tree : NatBST Unit)
+    (xs : List Br6Entry) (a b : Nat)
+    (h1 : checkS2Slice fdecTbl sSolsTree s2Tree ((xs.drop a).take b) = true)
+    (h2 : checkS2Slice fdecTbl sSolsTree s2Tree (xs.drop (a + b)) = true) :
+    checkS2Slice fdecTbl sSolsTree s2Tree (xs.drop a) = true := by
+  unfold checkS2Slice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkBC0ToS2Slice_drop_step (fdecTbl : NatBST (List (List (Fin 5))))
+    (s2Tree : NatBST Unit) (xs : List Br6Entry) (a b : Nat)
+    (h1 : checkBC0ToS2Slice fdecTbl s2Tree ((xs.drop a).take b) = true)
+    (h2 : checkBC0ToS2Slice fdecTbl s2Tree (xs.drop (a + b)) = true) :
+    checkBC0ToS2Slice fdecTbl s2Tree (xs.drop a) = true := by
+  unfold checkBC0ToS2Slice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
+
+theorem checkSSolsSlice_drop_step (sTree : NatBST (List (List (Fin 5))))
+    (xs : List ((List (Fin 5) × List (Fin 5) × List (Fin 5)) × List (List (Fin 5)))) (a b : Nat)
+    (h1 : checkSSolsSlice ((xs.drop a).take b) sTree = true)
+    (h2 : checkSSolsSlice (xs.drop (a + b)) sTree = true) :
+    checkSSolsSlice (xs.drop a) sTree = true := by
+  unfold checkSSolsSlice at h1 h2 ⊢; exact list_all_drop_step a b h1 h2
 
 end XYXAvoid

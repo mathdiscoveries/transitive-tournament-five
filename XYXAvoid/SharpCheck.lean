@@ -70,15 +70,20 @@ def checkAdjCompleteBit (bits wlen : Nat) (idTree : NatBST Nat)
 def listToMask (xs : List Nat) : Nat :=
   xs.foldl (fun acc v => acc ||| (1 <<< v)) 0
 
-/-- Verify every key `iu` in `masks` satisfies `iu < nNS` and its `nsOuts` list contains
+/-- Verify every key `iu` in `keys` satisfies `iu < nNS` and its `nsOuts` list contains
 every non-sink out-neighbor (`< nNS`) whose bit is set in `mu`. -/
-def checkMasksValid (nNS : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
+def checkMasksValidKeys (nNS : Nat) (masks : NatBST (List Nat × Nat)) (keys : List Nat) : Bool :=
   let nsMask := (1 <<< nNS) - 1
-  masks.keys.all fun iu =>
+  keys.all fun iu =>
     iu < nNS &&
     match masks.lookup iu with
     | none => false
     | some (nsOuts, mu) => listToMask nsOuts == (mu &&& nsMask)
+
+/-- Verify every key `iu` in `masks` satisfies `iu < nNS` and its `nsOuts` list contains
+every non-sink out-neighbor (`< nNS`) whose bit is set in `mu`. -/
+def checkMasksValid (nNS : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
+  checkMasksValidKeys nNS masks masks.keys
 
 /-- Returns `true` iff `masks` contains NO occurrence of `TT 4` (`01, 02, 03, 12, 13, 23`). -/
 def checkNoTT4Bit (masks : NatBST (List Nat × Nat)) : Bool :=
@@ -98,16 +103,15 @@ def checkNoTT4Bit (masks : NatBST (List Nat × Nat)) : Bool :=
               | some (_, m2) => (m01 &&& m2) == 0
             else true
 
-/-- Returns `true` iff `masks` contains NO occurrence of `TT 5 - e_{ij}` for one of the
-6 non-adjacent deletions `omitIdx ∈ {1, 2, 3, 5, 6, 8}` (all include `01, 12, 23, 34`). -/
-def checkNoTT5MinusBit (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
+/-- Returns `true` iff `keys` contains NO start `u0` of `TT 5 - e_{ij}`. -/
+def checkNoTT5MinusBitKeys (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) (keys : List Nat) : Bool :=
   let has02 := omitIdx != 1
   let has03 := omitIdx != 2
   let has04 := omitIdx != 3
   let has13 := omitIdx != 5
   let has14 := omitIdx != 6
   let has24 := omitIdx != 8
-  masks.keys.all fun u0 =>
+  keys.all fun u0 =>
     match masks.lookup u0 with
     | none => true
     | some (ns0, m0) =>
@@ -132,6 +136,11 @@ def checkNoTT5MinusBit (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) : Bool
                   else true
             else true
 
+/-- Returns `true` iff `masks` contains NO occurrence of `TT 5 - e_{ij}` for one of the
+6 non-adjacent deletions `omitIdx ∈ {1, 2, 3, 5, 6, 8}` (all include `01, 12, 23, 34`). -/
+def checkNoTT5MinusBit (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
+  checkNoTT5MinusBitKeys omitIdx masks masks.keys
+
 def checkSharpTT4Bit (bits wlen nNS : Nat) (idTree : NatBST Nat)
     (masks : NatBST (List Nat × Nat)) : Bool :=
   wlen < 128 &&
@@ -145,5 +154,21 @@ def checkSharpTT5MinusBit (omitIdx bits wlen nNS : Nat) (idTree : NatBST Nat)
   checkMasksValid nNS masks &&
   checkAdjCompleteBit bits wlen idTree masks &&
   checkNoTT5MinusBit omitIdx masks
+
+theorem checkMasksValidKeys_drop_step (nNS : Nat) (masks : NatBST (List Nat × Nat))
+    (xs : List Nat) (a b : Nat)
+    (h1 : checkMasksValidKeys nNS masks ((xs.drop a).take b) = true)
+    (h2 : checkMasksValidKeys nNS masks (xs.drop (a + b)) = true) :
+    checkMasksValidKeys nNS masks (xs.drop a) = true := by
+  unfold checkMasksValidKeys at h1 h2 ⊢
+  exact list_all_drop_step a b h1 h2
+
+theorem checkNoTT5MinusBitKeys_drop_step (omitIdx : Nat) (masks : NatBST (List Nat × Nat))
+    (xs : List Nat) (a b : Nat)
+    (h1 : checkNoTT5MinusBitKeys omitIdx masks ((xs.drop a).take b) = true)
+    (h2 : checkNoTT5MinusBitKeys omitIdx masks (xs.drop (a + b)) = true) :
+    checkNoTT5MinusBitKeys omitIdx masks (xs.drop a) = true := by
+  unfold checkNoTT5MinusBitKeys at h1 h2 ⊢
+  exact list_all_drop_step a b h1 h2
 
 end XYXAvoid
