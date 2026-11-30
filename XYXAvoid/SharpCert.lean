@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 module
 
 public import XYXAvoid.SharpCheck
+import XYXAvoid.CertTauSync -- serialize CI lake build RAM
 
 set_option maxRecDepth 50000
 set_option maxHeartbeats 4000000

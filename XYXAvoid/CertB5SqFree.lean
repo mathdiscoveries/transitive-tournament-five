@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 module
 
 public import XYXAvoid.TT5Check
+import XYXAvoid.CertB5SSolsTree -- serialize CI lake build RAM
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000

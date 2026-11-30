@@ -7,6 +7,7 @@ module
 public import XYXAvoid.CertFastTables
 public import XYXAvoid.CertTauSync
 public import XYXAvoid.CertDomMS0
+import XYXAvoid.CertTT3LongS3P7 -- serialize CI lake build RAM
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000

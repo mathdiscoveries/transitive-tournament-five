@@ -6,7 +6,7 @@
     }
   ],
   "title": "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5 (Lean 4 Formalization)",
-  "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that the 5-vertex transitive tournament xyx-formula F_{TT_5} is 2-avoidable via U = tau(b_5), establishing the exact threshold (for k >= 3, F_{TT_k} is 2-avoidable iff k >= 5), and certifying sharp finite unavoidability of TT_3, C_3, TT_4, and all 10 single-arc deletions TT_5 - e_{ij}. Covers all 5/5 main results and 7/7 proved preprint claims (597 audited declarations, 28 compared theorems, zero sorry, zero native_decide, standard axioms only). AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.",
+  "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that the 5-vertex transitive tournament xyx-formula F_{TT_5} is 2-avoidable via U = tau(b_5), establishing the exact threshold (for k >= 3, F_{TT_k} is 2-avoidable if and only if k >= 5), and certifying sharp finite unavoidability of TT_3, C_3, TT_4, and all 10 single-arc deletions TT_5 - e_{ij}. Covers all 5/5 main results and 7/7 proved preprint claims (597 audited declarations, 28 compared theorems, zero sorry, zero native_decide, standard axioms only). AI-assisted research; no human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -31,5 +31,5 @@
       "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed AI-assisted formalization and proof check."
 }

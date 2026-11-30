@@ -19,32 +19,26 @@ namespace XYXAvoid
 
 section Words
 variable {α β : Type*}
-
 def IsFactor (u w : List α) : Prop :=
   ∃ p s : List α, w = p ++ u ++ s
-
 def prefixOf (W : ℕ → α) (n : ℕ) : List α :=
   List.ofFn fun i : Fin n => W i.val
 
 @[simp]
 theorem prefixOf_length (W : ℕ → α) (n : ℕ) : (prefixOf W n).length = n := by
   simp [prefixOf]
-
 def IsFactorInf (u : List α) (W : ℕ → α) : Prop :=
   ∃ i : ℕ, ∀ j (hj : j < u.length), W (i + j) = u[j]
 
 end Words
 
 section Digraphs
-
 structure LooplessDigraph (V : Type*) where
   adj : V → V → Prop
   loopless : ∀ v : V, ¬ adj v v
-
 structure DigraphHom {V₁ V₂ : Type*} (H : LooplessDigraph V₁) (G : LooplessDigraph V₂) where
   toFun : V₁ → V₂
   map_adj : ∀ {u v : V₁}, H.adj u v → G.adj (toFun u) (toFun v)
-
 def OccursDigraph {V α : Type*} (G : LooplessDigraph V) (w : List α) : Prop :=
   ∃ h : V → List α, (∀ v, h v ≠ []) ∧ ∀ u v, G.adj u v → IsFactor (h u ++ h v ++ h u) w
 

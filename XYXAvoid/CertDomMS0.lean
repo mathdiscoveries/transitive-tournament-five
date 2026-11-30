@@ -8,6 +8,7 @@ public import XYXAvoid.CertDomMS0P0
 public import XYXAvoid.CertDomMS0P1
 public import XYXAvoid.CertDomMS0P2
 public import XYXAvoid.CertDomMS0P3
+import XYXAvoid.CertB5SSols -- serialize CI lake build RAM
 
 @[expose] public section
 

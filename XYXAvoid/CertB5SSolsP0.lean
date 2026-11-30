@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 module
 
 public import XYXAvoid.CertB5SSolsTree
+import XYXAvoid.SharpCert -- serialize CI lake build RAM
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000

@@ -14,7 +14,6 @@ project:
     tau on b_5-factors, and lexicographic two-move descent soundness. Pure-kernel Lean 4.35 + Mathlib
     formalization covering all 5 of 5 main results and 7 of 7 proved preprint claims (597 audited
     declarations, 28 compared theorems, zero sorry, zero native_decide, standard axioms only).
-    Unrefereed AI-assisted work directed by Tyler B. Hughes.
     https://mathdiscoveries.org/results/transitive-tournament-five
   authors:
     - "Tyler B. Hughes"

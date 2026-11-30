@@ -12,6 +12,7 @@ public import XYXAvoid.CertTT3LongS3P4
 public import XYXAvoid.CertTT3LongS3P5
 public import XYXAvoid.CertTT3LongS3P6
 public import XYXAvoid.CertTT3LongS3P7
+import XYXAvoid.CertCase2P3 -- serialize CI lake build RAM
 
 set_option maxRecDepth 200000
 set_option maxHeartbeats 4000000

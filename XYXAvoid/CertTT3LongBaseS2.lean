@@ -7,6 +7,7 @@ module
 public import XYXAvoid.CertB5Tables
 public import XYXAvoid.CertB5SSolsTree
 public import XYXAvoid.CertTT3LongS2
+import XYXAvoid.CertTT3LongBaseBr6 -- serialize CI lake build RAM
 
 set_option maxRecDepth 20000
 set_option maxHeartbeats 4000000
