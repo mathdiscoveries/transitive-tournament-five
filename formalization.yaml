@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5"
+  description: >-
+    Proves unconditionally that the 10-fragment xyx-formula F_{TT_5} of the 5-vertex transitive
+    tournament is 2-avoidable, answering a problem of Ochem and Rosenfeld (2021): the binary morphic
+    word U = tau(b_5) (with b_5 = f^omega(0)) avoids F_{TT_5}. Establishes the exact avoidability
+    threshold for transitive tournaments: for every k >= 3, F_{TT_k} is 2-avoidable if and only if
+    k >= 5. Certifies sharp finite unavoidability for TT_3 and C_3 (length 17, sharp at 16), TT_4
+    (length 47, sharp at 46), and all 10 single-arc deletions TT_5 - e_{ij} (sharp longest avoiding
+    lengths 46 to 74), alongside strict expansion of f on B_5-valid words, unique decipherability of
+    tau on b_5-factors, and lexicographic two-move descent soundness. Pure-kernel Lean 4.35 + Mathlib
+    formalization covering all 5 of 5 main results and 7 of 7 proved preprint claims (597 audited
+    declarations, 28 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    Unrefereed AI-assisted work directed by Tyler B. Hughes.
+    https://mathdiscoveries.org/results/transitive-tournament-five
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["68R15", "05C20", "05A05", "68V20"]
+
+sources:
+  - title: "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/transitive-tournament-five"
+    type: paper
+    location: "https://mathdiscoveries.org/results/transitive-tournament-five"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Companion version 2 working paper. Covers all 5/5 main results and 7/7 proved claims
+      unconditionally in pure-kernel Lean 4 (597 audited declarations in the verification
+      archive, 28 compared theorems). Generated and checked by AI research agents built and
+      directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+  - title: "Avoidability of palindrome patterns"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "https://doi.org/10.37236/9676"
+    type: paper
+    location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
+    relationship: background
+    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All 28 compared theorems in comparator.json and all 597 audited public declarations across
+    the XYXAvoid library compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero
+    sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
+    sorry_count does not count the sorry bodies of the statements in Challenge.lean, which
+    Solution.lean proves.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI research agents built and directed by Tyler B. Hughes"
+      tool_setup: "AI research agents discovered the witness morphism tau, proved the Z[phi] 5-IET and synchronization elimination in Lean 4.35, and audited statement fidelity and the companion manuscript."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Statement-first pure-kernel formalization."
+  spend_usd: "not tracked"
+  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: ""
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review agents directed by Tyler B. Hughes"
+  notes: >-
+    All 7 Lean-proved claims passed cross-family statement-fidelity audits and full axiom
+    verification across all 597 library declarations. No human mathematician has yet refereed
+    the proof.
+
+alignment:
+  namespace: "XYXAvoid"
+  statements:
+    - source: "thm_tt5_avoid_unconditional"
+      lean: "XYXAvoid.thm_tt5_avoid_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "U_avoids_tt5"
+      lean: "XYXAvoid.U_avoids_tt5"
+      module: "Solution"
+      status: proved
+    - source: "tt5_avoidable2"
+      lean: "XYXAvoid.tt5_avoidable2"
+      module: "Solution"
+      status: proved
+    - source: "thm_threshold_unconditional"
+      lean: "XYXAvoid.thm_threshold_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "tt3_unavoidable_17"
+      lean: "XYXAvoid.tt3_unavoidable_17"
+      module: "Solution"
+      status: proved
+    - source: "tt3_not_avoidable2"
+      lean: "XYXAvoid.tt3_not_avoidable2"
+      module: "Solution"
+      status: proved
+    - source: "tt3_sharp_16"
+      lean: "XYXAvoid.tt3_sharp_16"
+      module: "Solution"
+      status: proved
+    - source: "c3_unavoidable_17"
+      lean: "XYXAvoid.c3_unavoidable_17"
+      module: "Solution"
+      status: proved
+    - source: "c3_sharp_16"
+      lean: "XYXAvoid.c3_sharp_16"
+      module: "Solution"
+      status: proved
+    - source: "tt4_unavoidable_47"
+      lean: "XYXAvoid.tt4_unavoidable_47"
+      module: "Solution"
+      status: proved
+    - source: "tt4_not_avoidable2"
+      lean: "XYXAvoid.tt4_not_avoidable2"
+      module: "Solution"
+      status: proved
+    - source: "tt4_sharp_46"
+      lean: "XYXAvoid.tt4_sharp_46"
+      module: "Solution"
+      status: proved
+    - source: "tt5Minus_all_unavoidable_sharp"
+      lean: "XYXAvoid.tt5Minus_all_unavoidable_sharp"
+      module: "Solution"
+      status: proved
+    - source: "prop_tt4_min_unconditional"
+      lean: "XYXAvoid.prop_tt4_min_unconditional"
+      module: "Solution"
+      status: proved
+    - source: "fB5_strictly_expanding_on_validB5"
+      lean: "XYXAvoid.fB5_strictly_expanding_on_validB5"
+      module: "Solution"
+      status: proved
+    - source: "iterMorph_fB5_3_length_ge"
+      lean: "XYXAvoid.iterMorph_fB5_3_length_ge"
+      module: "Solution"
+      status: proved
+    - source: "applyMorph_tau_injective_on_b5_factors"
+      lean: "XYXAvoid.applyMorph_tau_injective_on_b5_factors"
+      module: "Solution"
+      status: proved
+    - source: "validB5_of_isFactorInf_b5"
+      lean: "XYXAvoid.validB5_of_isFactorInf_b5"
+      module: "Solution"
+      status: proved
+    - source: "fB5_isSuffixCode"
+      lean: "XYXAvoid.fB5_isSuffixCode"
+      module: "Solution"
+      status: proved
+    - source: "applyMorph_fB5_injective"
+      lean: "XYXAvoid.applyMorph_fB5_injective"
+      module: "Solution"
+      status: proved
+    - source: "freeze_or_desub_soundness"
+      lean: "XYXAvoid.freeze_or_desub_soundness"
+      module: "Solution"
+      status: proved
+    - source: "avoidable2_of_hom"
+      lean: "XYXAvoid.avoidable2_of_hom"
+      module: "Solution"
+      status: proved
+    - source: "b5_squarefree"
+      lean: "XYXAvoid.b5_squarefree"
+      module: "Solution"
+      status: proved
+    - source: "b5_iter_lengths"
+      lean: "XYXAvoid.b5_iter_lengths"
+      module: "Solution"
+      status: proved
+    - source: "b5_prefix_17"
+      lean: "XYXAvoid.b5_prefix_17"
+      module: "Solution"
+      status: proved
+    - source: "C3_occurs_U_prefix7"
+      lean: "XYXAvoid.C3_occurs_U_prefix7"
+      module: "Solution"
+      status: proved
+    - source: "TT3_occurs_U_prefix9"
+      lean: "XYXAvoid.TT3_occurs_U_prefix9"
+      module: "Solution"
+      status: proved
+    - source: "TT4_occurs_U_prefix13"
+      lean: "XYXAvoid.TT4_occurs_U_prefix13"
+      module: "Solution"
+      status: proved

@@ -1,0 +1,21 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import XYXAvoid.CertB5SSolsTree
+public import XYXAvoid.CertTT3LongBr6
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 4000000
+
+@[expose] public section
+
+namespace XYXAvoid
+
+theorem br6_x2_p0_ok : checkBr6X2Slice sSolsTree br6List0 = true := rfl
+
+theorem br6_x2_p1_ok : checkBr6X2Slice sSolsTree br6List1 = true := rfl
+
+end XYXAvoid

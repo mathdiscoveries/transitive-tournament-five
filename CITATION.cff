@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5 (Lean 4 Formalization)"
+authors:
+  - family-names: "Hughes"
+    given-names: "Tyler B."
+    orcid: "https://orcid.org/0000-0001-6221-9014"
+date-released: "2026-11-28"
+license: "Apache-2.0"
+repository-code: "https://github.com/mathdiscoveries/transitive-tournament-five"
+url: "https://mathdiscoveries.org/results/transitive-tournament-five"
+notes: "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."

@@ -1,0 +1,40 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "XYXAvoid.thm_tt5_avoid_unconditional",
+    "XYXAvoid.U_avoids_tt5",
+    "XYXAvoid.tt5_avoidable2",
+    "XYXAvoid.thm_threshold_unconditional",
+    "XYXAvoid.tt3_unavoidable_17",
+    "XYXAvoid.tt3_not_avoidable2",
+    "XYXAvoid.tt3_sharp_16",
+    "XYXAvoid.c3_unavoidable_17",
+    "XYXAvoid.c3_sharp_16",
+    "XYXAvoid.tt4_unavoidable_47",
+    "XYXAvoid.tt4_not_avoidable2",
+    "XYXAvoid.tt4_sharp_46",
+    "XYXAvoid.tt5Minus_all_unavoidable_sharp",
+    "XYXAvoid.prop_tt4_min_unconditional",
+    "XYXAvoid.fB5_strictly_expanding_on_validB5",
+    "XYXAvoid.iterMorph_fB5_3_length_ge",
+    "XYXAvoid.applyMorph_tau_injective_on_b5_factors",
+    "XYXAvoid.validB5_of_isFactorInf_b5",
+    "XYXAvoid.fB5_isSuffixCode",
+    "XYXAvoid.applyMorph_fB5_injective",
+    "XYXAvoid.freeze_or_desub_soundness",
+    "XYXAvoid.avoidable2_of_hom",
+    "XYXAvoid.b5_squarefree",
+    "XYXAvoid.b5_iter_lengths",
+    "XYXAvoid.b5_prefix_17",
+    "XYXAvoid.C3_occurs_U_prefix7",
+    "XYXAvoid.TT3_occurs_U_prefix9",
+    "XYXAvoid.TT4_occurs_U_prefix13"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
