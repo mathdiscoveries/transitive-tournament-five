@@ -5,3 +5,7 @@ Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization proving unconditionally t
 - **Coverage:** 5 of 5 main results (100%), 7 of 7 proved preprint claims (597 audited declarations, 28 compared theorems in `Challenge.lean` / `Solution.lean`, zero `sorry`, zero `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
 - **Status:** Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes.
 - **Companion page & working paper:** https://mathdiscoveries.org/results/transitive-tournament-five
+
+## Prior Work and Antecedents
+
+- **Pascal Ochem and Matthieu Rosenfeld**, *"Avoidability of palindrome patterns"* (`https://doi.org/10.37236/9676`) — Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7.
