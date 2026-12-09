@@ -37,7 +37,7 @@ sources:
     note: >-
       Companion version 2 working paper. Covers all 5/5 main results and 7/7 proved claims
       unconditionally in pure-kernel Lean 4 (597 audited declarations in the verification
-      archive, 28 compared theorems). Generated and checked by AI research agents built and
+      archive, 28 compared theorems). Generated and checked by AI systems built and
       directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
   - title: "Avoidability of palindrome patterns"
     authors:
@@ -47,7 +47,8 @@ sources:
     type: paper
     location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
     relationship: background
-    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7."
+    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7. Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
+
 
 related_formalizations: []
 
@@ -66,15 +67,15 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agents built and directed by Tyler B. Hughes"
-      tool_setup: "AI research agents discovered the witness morphism tau, proved the Z[phi] 5-IET and synchronization elimination in Lean 4.35, and audited statement fidelity and the companion manuscript."
+      framework: "AI systems built and directed by Tyler B. Hughes"
+      tool_setup: "AI systems discovered the witness morphism tau, proved the Z[phi] 5-IET and synchronization elimination in Lean 4.35, and audited statement fidelity and the companion manuscript."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: ""
@@ -203,3 +204,5 @@ alignment:
       lean: "XYXAvoid.TT4_occurs_U_prefix13"
       module: "Solution"
       status: proved
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Pascal Ochem and cited authors in sources."
