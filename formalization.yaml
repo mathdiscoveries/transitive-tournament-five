@@ -48,6 +48,57 @@ sources:
     location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
     relationship: background
     note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7. Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
+  - title: "Avoidability of formulas with two variables"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "arXiv:1606.03955"
+    type: paper
+    location: "https://arxiv.org/abs/1606.03955"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Electronic Journal of Combinatorics 24(4) (2017), #P4.30; full text read. Determines 2-avoidability for all formulas on at most two variables."
+  - title: "Avoidability of circular formulas"
+    authors:
+      - "Guilhem Gamard"
+      - "Pascal Ochem"
+      - "Gwenael Richomme"
+      - "Patrice Seebold"
+    id: "arXiv:1610.04439"
+    type: paper
+    location: "https://arxiv.org/abs/1610.04439"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theoretical Computer Science 726 (2018), 1-4; full text read. Exact avoidability index of circular formulas C_i."
+  - title: "Doubled patterns with reversal and square-free doubled patterns"
+    authors:
+      - "Antoine Domenech"
+      - "Pascal Ochem"
+    id: "arXiv:2105.04673"
+    type: paper
+    location: "https://arxiv.org/abs/2105.04673"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preprint (2021), full text read. Treats 3-variable minimally nice formulas including ABA.BCB.CAC = F_{C_3}."
+  - title: "More characterizations of morphic words"
+    authors:
+      - "Golnaz Badkobeh"
+      - "Pascal Ochem"
+    id: "arXiv:2312.10757"
+    type: paper
+    location: "https://arxiv.org/abs/2312.10757"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Preprint (2023), full text read. Characterizes h_12(b_5) and c(b_5) by avoidance; the companion verification archive checks U = tau(b_5) has a distinct factor set."
+  - title: "Algebraic Combinatorics on Words"
+    authors:
+      - "M. Lothaire"
+    id: "doi:10.1017/CBO9781107326019"
+    type: book
+    location: "https://doi.org/10.1017/CBO9781107326019"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Encyclopedia of Mathematics and its Applications, Vol. 90, Cambridge University Press (2002); metadata verified via Crossref, print volume unread, cited for Chapter 3 pattern avoidability survey."
 
 
 related_formalizations: []
