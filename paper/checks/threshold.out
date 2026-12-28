@@ -1,0 +1,41 @@
+Quoted from deaths.log (builder; xyxrand and xyxdeath agree on every line):
+  T3_0    [01 02 12]: longest 16, most words at one length 40
+  T3_1    [01 12 20]: longest 16, most words at one length 38
+  T4_0    [01 02 03 12 13 23]: longest 46, most words at one length 536
+  T4_1    [01 02 03 12 23 31]: longest 46, most words at one length 304
+  T4_2    [01 02 12 13 23 30]: longest 50, most words at one length 252
+  T4_3    [01 02 12 13 30 32]: longest 50, most words at one length 366
+  TT5-01  [02 03 04 12 13 14 23 24 34]: longest 46, most words at one length 536
+  TT5-02  [01 03 04 12 13 14 23 24 34]: longest 50, most words at one length 588
+  TT5-03  [01 02 04 12 13 14 23 24 34]: longest 50, most words at one length 688
+  TT5-04  [01 02 03 12 13 14 23 24 34]: longest 74, most words at one length 1270
+  TT5-12  [01 02 03 04 13 14 23 24 34]: longest 46, most words at one length 536
+  TT5-13  [01 02 03 04 12 14 23 24 34]: longest 49, most words at one length 636
+  TT5-14  [01 02 03 04 12 13 23 24 34]: longest 50, most words at one length 816
+  TT5-23  [01 02 03 04 12 13 14 24 34]: longest 46, most words at one length 536
+  TT5-24  [01 02 03 04 12 13 14 23 34]: longest 48, most words at one length 788
+  TT5-34  [01 02 03 04 12 13 14 23 24]: longest 46, most words at one length 536
+Quoted from falsify/fdeath_TT5_22.log: TT5 alive at 22, counts 2 4 6 10 16 24 36 56 80 118 174 254 378 554 802 1168 1700 2450 3502 4992 7094 10020
+Quoted from knuth_300.log (estimates, not counts):
+  n =  10: about 1.2e+02 words
+  n =  20: about 5e+03 words
+  n =  30: about 1.3e+05 words
+  n =  40: about 2.3e+06 words
+  n =  60: about 3.2e+08 words
+  n =  80: about 2.5e+10 words
+  n = 100: about 1.4e+12 words
+  n = 120: about 9.1e+12 words
+  n = 140: about 1.4e+15 words
+  n = 160: about 2.6e+15 words
+  n = 180: about 4.6e+16 words
+  n = 200: about 3e+17 words
+TT5 minus one fragment: 10 formulas, longest 46 to 74
+Recomputed with this folder's exact tree (xyx.Tree):
+  T3_0 [01 02 12]: longest 16, 526 words tested, counts equal to deaths.log: True (0 s)
+  T3_1 [01 12 20]: longest 16, 514 words tested, counts equal to deaths.log: True (0 s)
+  T4_0 [01 02 03 12 13 23]: longest 46, 23770 words tested, counts equal to deaths.log: True (7 s)
+  T4_1 [01 02 03 12 23 31]: longest 46, 14390 words tested, counts equal to deaths.log: True (4 s)
+  T4_2 [01 02 12 13 23 30]: longest 50, 14726 words tested, counts equal to deaths.log: True (5 s)
+  T4_3 [01 02 12 13 30 32]: longest 50, 18674 words tested, counts equal to deaths.log: True (6 s)
+  TT5 to length 16: 2 4 6 10 16 24 36 56 80 118 174 254 378 554 802 1168; equal to fdeath_TT5_22.log: True (1 s)
+wrote threshold.png

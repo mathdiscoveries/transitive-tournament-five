@@ -1,0 +1,1405 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "instant_witness_check",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "b5_iterates_nested",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_01",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_04",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bigram_boundary_42",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "triples_expand",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "f3_doubles",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "u_prefix_consistent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_letter_0",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_letter_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_letter_2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_letter_3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_letter_4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_01",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_04",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_12",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_21",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_23",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_30",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_34",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_bigram_42",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_010",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_012",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_042",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_101",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_104",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_121",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_123",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_210",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_212",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_230",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_234",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_301",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_short_304",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_342",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_421",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tag_triple_423",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one_short_triple",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "u_not_h12_or_c",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sync0_least_margin",
+      "ok": true
+    },
+    {
+      "detail": "(52, 5385, 3, 9, 13, 264, 15, 12)",
+      "name": "sync0_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sync1_least_margin",
+      "ok": true
+    },
+    {
+      "detail": "(52, 5565, 1, 3, 5, 44, 7, 6)",
+      "name": "sync1_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tt3_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c3_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tt4_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t41_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t42_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t43_matches_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w16_sharp",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w16_length",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tt5_counts_match_log",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "one_deletion_per_arc",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "adjacent_equal_tt4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "direct_no_tt5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "checker_certifies_p1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p2_rerun_agrees",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "p2_no_hits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "t5_all_avoided",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "direct_logs_clean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "graph_clean",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colours_match_graph",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "b5_iter_steps",
+      "note": "input_param: last iterate index k shown",
+      "raw": "8"
+    },
+    {
+      "key": "direct_len",
+      "note": "input_param: search window",
+      "raw": "500"
+    },
+    {
+      "key": "fac_len",
+      "note": "input_param: factor length bound",
+      "raw": "52"
+    },
+    {
+      "key": "tt5_cap",
+      "note": "input_param: exact recount bound",
+      "raw": "16"
+    },
+    {
+      "key": "u_lean_len",
+      "note": "input_param: Lean-pinned prefix",
+      "raw": "100"
+    },
+    {
+      "key": "u_short_len",
+      "note": "input_param: displayed prefix",
+      "raw": "36"
+    },
+    {
+      "key": "u_window",
+      "note": "input_param: bit-count window",
+      "raw": "200"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "tau_decoder": "\\item $0$ (exact), $00\\cdots$ $\\Rightarrow a = 4$ ($\\tau(42) = 00110$).\n\\item $01$ (exact), $010\\cdots$, $01100\\cdots$ $\\Rightarrow a = 0$ ($\\tau(01) = 011001$, $\\tau(04) = 010$).\n\\item $0110$ (exact), $01101\\cdots$ $\\Rightarrow a = 2$ ($\\tau(21) = 01101001$, $\\tau(23) = 01101$).\n\\item $1001$ (exact), $10010\\cdots$ $\\Rightarrow a = 1$ ($\\tau(10) = 100101$, $\\tau(12) = 10010110$).\n\\item $1$ (exact), $10$ (exact), $101\\cdots$, $10011\\cdots$ $\\Rightarrow a = 3$ ($\\tau(30) = 101$, $\\tau(34) = 10$; the only $\\mathcal{B}_5$-valid triple with a shorter image is $\\tau(304) = 1010$)."
+  },
+  "values": {
+    "adj_arcs": {
+      "auxiliary": false,
+      "key": "adj_arcs",
+      "note": "adjacent arcs of TT5",
+      "ratio": null,
+      "raw": "$e_{01}$, $e_{12}$, $e_{23}$, $e_{34}$",
+      "tex": "$e_{01}$, $e_{12}$, $e_{23}$, $e_{34}$",
+      "word": null
+    },
+    "b5_iter_steps": {
+      "auxiliary": false,
+      "key": "b5_iter_steps",
+      "note": "input_param: last iterate index k shown",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "b5_lengths": {
+      "auxiliary": false,
+      "key": "b5_lengths",
+      "note": "|f^k(0)| for k = 0..8",
+      "ratio": null,
+      "raw": "1, 2, 4, 7, 11, 17, 27, 44, 72",
+      "tex": "1, 2, 4, 7, 11, 17, 27, 44, 72",
+      "word": null
+    },
+    "b5_prefix": {
+      "auxiliary": false,
+      "key": "b5_prefix",
+      "note": "f^5(0), the prefix in Box 1",
+      "ratio": null,
+      "raw": "01234210423010421",
+      "tex": "01234210423010421",
+      "word": null
+    },
+    "b5_prefix_len": {
+      "auxiliary": false,
+      "key": "b5_prefix_len",
+      "note": "|f^5(0)|",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "bigram_boundary": {
+      "auxiliary": false,
+      "key": "bigram_boundary",
+      "note": "boundary bigram of f(a)f(b) for each ab in B5",
+      "ratio": null,
+      "raw": "$01 \\mapsto 12$, $04 \\mapsto 10$, $10 \\mapsto 30$, $12 \\mapsto 34$, $21 \\mapsto 42$, $23 \\mapsto 42$, $30 \\mapsto 10$, $34 \\mapsto 10$, $42 \\mapsto 04$",
+      "tex": "$01 \\mapsto 12$, $04 \\mapsto 10$, $10 \\mapsto 30$, $12 \\mapsto 34$, $21 \\mapsto 42$, $23 \\mapsto 42$, $30 \\mapsto 10$, $34 \\mapsto 10$, $42 \\mapsto 04$",
+      "word": null
+    },
+    "bigram_count": {
+      "auxiliary": false,
+      "key": "bigram_count",
+      "note": "|B5|",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "bigram_set": {
+      "auxiliary": false,
+      "key": "bigram_set",
+      "note": "B5",
+      "ratio": null,
+      "raw": "01, 04, 10, 12, 21, 23, 30, 34, 42",
+      "tex": "01, 04, 10, 12, 21, 23, 30, 34, 42",
+      "word": null
+    },
+    "c3_longest": {
+      "auxiliary": false,
+      "key": "c3_longest",
+      "note": "longest avoiding word",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "c3_peak": {
+      "auxiliary": false,
+      "key": "c3_peak",
+      "note": "most avoiding words of one length",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "c3_prefix": {
+      "auxiliary": false,
+      "key": "c3_prefix",
+      "note": "shortest prefix of U with c3",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "c3_tested": {
+      "auxiliary": false,
+      "key": "c3_tested",
+      "note": "words tested by the tree",
+      "ratio": null,
+      "raw": "514",
+      "tex": "514",
+      "word": "five hundred fourteen"
+    },
+    "c3_unavoid": {
+      "auxiliary": false,
+      "key": "c3_unavoid",
+      "note": "unavoidable length",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "ck_closed": {
+      "auxiliary": false,
+      "key": "ck_closed",
+      "note": "parts CLOSED",
+      "ratio": "12/12",
+      "raw": "12/12",
+      "tex": "12/12",
+      "word": null
+    },
+    "ck_cover": {
+      "auxiliary": false,
+      "key": "ck_cover",
+      "note": "checker cover tests",
+      "ratio": null,
+      "raw": "863735",
+      "tex": "863{,}735",
+      "word": "eight hundred sixty-three thousand seven hundred thirty-five"
+    },
+    "ck_desub": {
+      "auxiliary": false,
+      "key": "ck_desub",
+      "note": "checker desubstitution checks",
+      "ratio": null,
+      "raw": "124277",
+      "tex": "124{,}277",
+      "word": "one hundred twenty-four thousand two hundred seventy-seven"
+    },
+    "ck_desub_dead": {
+      "auxiliary": false,
+      "key": "ck_desub_dead",
+      "note": "checker dead desubs",
+      "ratio": null,
+      "raw": "94085851",
+      "tex": "94{,}085{,}851",
+      "word": null
+    },
+    "col_ctrl_max": {
+      "auxiliary": false,
+      "key": "col_ctrl_max",
+      "note": "most control colours",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "col_ctrl_min": {
+      "auxiliary": false,
+      "key": "col_ctrl_min",
+      "note": "fewest control colours",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "col_points": {
+      "auxiliary": false,
+      "key": "col_points",
+      "note": "related factors coloured",
+      "ratio": null,
+      "raw": "11246086",
+      "tex": "11{,}246{,}086",
+      "word": null
+    },
+    "col_u": {
+      "auxiliary": false,
+      "key": "col_u",
+      "note": "colours used for U",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "del_count": {
+      "auxiliary": false,
+      "key": "del_count",
+      "note": "single-arc deletions",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "del_max": {
+      "auxiliary": false,
+      "key": "del_max",
+      "note": "longest longest-avoiding",
+      "ratio": null,
+      "raw": "74",
+      "tex": "74",
+      "word": "seventy-four"
+    },
+    "del_max_arc": {
+      "auxiliary": false,
+      "key": "del_max_arc",
+      "note": "deletion living longest",
+      "ratio": null,
+      "raw": "e_{04}",
+      "tex": "e_{04}",
+      "word": null
+    },
+    "del_max_unavoid": {
+      "auxiliary": false,
+      "key": "del_max_unavoid",
+      "note": "e04 unavoidable",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "del_min": {
+      "auxiliary": false,
+      "key": "del_min",
+      "note": "shortest longest-avoiding",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "del_peak_max": {
+      "auxiliary": false,
+      "key": "del_peak_max",
+      "note": "largest peak (e04)",
+      "ratio": null,
+      "raw": "1270",
+      "tex": "1270",
+      "word": "one thousand two hundred seventy"
+    },
+    "del_peak_min": {
+      "auxiliary": false,
+      "key": "del_peak_min",
+      "note": "smallest peak",
+      "ratio": null,
+      "raw": "536",
+      "tex": "536",
+      "word": "five hundred thirty-six"
+    },
+    "dir_big_arcs": {
+      "auxiliary": false,
+      "key": "dir_big_arcs",
+      "note": "arcs in that search",
+      "ratio": null,
+      "raw": "15229452",
+      "tex": "15{,}229{,}452",
+      "word": null
+    },
+    "dir_big_n": {
+      "auxiliary": false,
+      "key": "dir_big_n",
+      "note": "direct search prefix length",
+      "ratio": null,
+      "raw": "4000",
+      "tex": "4000",
+      "word": "four thousand"
+    },
+    "dir_mid_arcs": {
+      "auxiliary": false,
+      "key": "dir_mid_arcs",
+      "note": "arcs in second search",
+      "ratio": null,
+      "raw": "8315810",
+      "tex": "8{,}315{,}810",
+      "word": null
+    },
+    "dir_mid_n": {
+      "auxiliary": false,
+      "key": "dir_mid_n",
+      "note": "second direct search prefix",
+      "ratio": null,
+      "raw": "3000",
+      "tex": "3000",
+      "word": "three thousand"
+    },
+    "direct_len": {
+      "auxiliary": false,
+      "key": "direct_len",
+      "note": "input_param: search window",
+      "ratio": null,
+      "raw": "500",
+      "tex": "500",
+      "word": "five hundred"
+    },
+    "direct_pairs": {
+      "auxiliary": false,
+      "key": "direct_pairs",
+      "note": "xyx-pairs in U[0..500]",
+      "ratio": null,
+      "raw": "182236",
+      "tex": "182{,}236",
+      "word": "one hundred eighty-two thousand two hundred thirty-six"
+    },
+    "fac_b5": {
+      "auxiliary": false,
+      "key": "fac_b5",
+      "note": "non-empty factors of b5, len <= 52",
+      "ratio": null,
+      "raw": "5564",
+      "tex": "5564",
+      "word": "five thousand five hundred sixty-four"
+    },
+    "fac_len": {
+      "auxiliary": false,
+      "key": "fac_len",
+      "note": "input_param: factor length bound",
+      "ratio": null,
+      "raw": "52",
+      "tex": "52",
+      "word": "fifty-two"
+    },
+    "fac_u": {
+      "auxiliary": false,
+      "key": "fac_u",
+      "note": "non-empty factors of U, len <= 52",
+      "ratio": null,
+      "raw": "5384",
+      "tex": "5384",
+      "word": "five thousand three hundred eighty-four"
+    },
+    "far_arcs": {
+      "auxiliary": false,
+      "key": "far_arcs",
+      "note": "non-adjacent arcs of TT5",
+      "ratio": null,
+      "raw": "$e_{02}$, $e_{03}$, $e_{04}$, $e_{13}$, $e_{14}$, $e_{24}$",
+      "tex": "$e_{02}$, $e_{03}$, $e_{04}$, $e_{13}$, $e_{14}$, $e_{24}$",
+      "word": null
+    },
+    "far_sharp": {
+      "auxiliary": false,
+      "key": "far_sharp",
+      "note": "sharp lengths, non-adjacent deletions",
+      "ratio": null,
+      "raw": "50, 50, 74, 49, 50, 48",
+      "tex": "50, 50, 74, 49, 50, 48",
+      "word": null
+    },
+    "far_unavoid": {
+      "auxiliary": false,
+      "key": "far_unavoid",
+      "note": "unavoidable lengths, non-adjacent deletions",
+      "ratio": null,
+      "raw": "51, 51, 75, 50, 51, 49",
+      "tex": "51, 51, 75, 50, 51, 49",
+      "word": null
+    },
+    "g_arcs": {
+      "auxiliary": false,
+      "key": "g_arcs",
+      "note": "directed xyx-arcs",
+      "ratio": null,
+      "raw": "28495404",
+      "tex": "28{,}495{,}404",
+      "word": null
+    },
+    "g_factors": {
+      "auxiliary": false,
+      "key": "g_factors",
+      "note": "factors up to that length",
+      "ratio": null,
+      "raw": "11519976",
+      "tex": "11{,}519{,}976",
+      "word": null
+    },
+    "g_k3": {
+      "auxiliary": false,
+      "key": "g_k3",
+      "note": "triangles",
+      "ratio": null,
+      "raw": "1989484",
+      "tex": "1{,}989{,}484",
+      "word": null
+    },
+    "g_k4": {
+      "auxiliary": false,
+      "key": "g_k4",
+      "note": "4-cliques",
+      "ratio": null,
+      "raw": "37924",
+      "tex": "37{,}924",
+      "word": "thirty-seven thousand nine hundred twenty-four"
+    },
+    "g_long": {
+      "auxiliary": false,
+      "key": "g_long",
+      "note": "length bound of the long-factor check",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "g_n": {
+      "auxiliary": false,
+      "key": "g_n",
+      "note": "factor length bound of the factor graph",
+      "ratio": null,
+      "raw": "2400",
+      "tex": "2400",
+      "word": "two thousand four hundred"
+    },
+    "g_pairs": {
+      "auxiliary": false,
+      "key": "g_pairs",
+      "note": "related unordered pairs",
+      "ratio": null,
+      "raw": "27963777",
+      "tex": "27{,}963{,}777",
+      "word": null
+    },
+    "growth_hi": {
+      "auxiliary": false,
+      "key": "growth_hi",
+      "note": "N(n)^(1/n) at n = 200",
+      "ratio": null,
+      "raw": "1.2228849671473587",
+      "tex": "1.22",
+      "word": null
+    },
+    "growth_lo": {
+      "auxiliary": false,
+      "key": "growth_lo",
+      "note": "N(n)^(1/n) at the low end",
+      "ratio": null,
+      "raw": "1.4806921652156029",
+      "tex": "1.48",
+      "word": null
+    },
+    "growth_lo_n": {
+      "auxiliary": false,
+      "key": "growth_lo_n",
+      "note": "first estimate past the exact range",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
+    },
+    "lean_abstract": {
+      "auxiliary": false,
+      "key": "lean_abstract",
+      "note": "abstract claims in Lean",
+      "ratio": "4 of 4",
+      "raw": "4/4",
+      "tex": "4 of 4",
+      "word": null
+    },
+    "lean_all": {
+      "auxiliary": false,
+      "key": "lean_all",
+      "note": "proved claims in Lean",
+      "ratio": "7 of 7",
+      "raw": "7/7",
+      "tex": "7 of 7",
+      "word": null
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "axiom-audited declarations",
+      "ratio": null,
+      "raw": "616",
+      "tex": "616",
+      "word": "six hundred sixteen"
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "Lean source files",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "lean_main": {
+      "auxiliary": false,
+      "key": "lean_main",
+      "note": "main results in Lean",
+      "ratio": "4 of 4",
+      "raw": "4/4",
+      "tex": "4 of 4",
+      "word": null
+    },
+    "p1_dead": {
+      "auxiliary": false,
+      "key": "p1_dead",
+      "note": "Prover 1 immediately dead freezes",
+      "ratio": null,
+      "raw": "28125844",
+      "tex": "28{,}125{,}844",
+      "word": null
+    },
+    "p1_desubs": {
+      "auxiliary": false,
+      "key": "p1_desubs",
+      "note": "Prover 1 desubstitutions",
+      "ratio": null,
+      "raw": "124267",
+      "tex": "124{,}267",
+      "word": "one hundred twenty-four thousand two hundred sixty-seven"
+    },
+    "p1_freezes": {
+      "auxiliary": false,
+      "key": "p1_freezes",
+      "note": "Prover 1 freeze branches",
+      "ratio": null,
+      "raw": "28189348",
+      "tex": "28{,}189{,}348",
+      "word": null
+    },
+    "p1_states": {
+      "auxiliary": false,
+      "key": "p1_states",
+      "note": "Prover 1 states expanded",
+      "ratio": null,
+      "raw": "124174",
+      "tex": "124{,}174",
+      "word": "one hundred twenty-four thousand one hundred seventy-four"
+    },
+    "p2_c3": {
+      "auxiliary": false,
+      "key": "p2_c3",
+      "note": "Prover 2 long C3 states",
+      "ratio": null,
+      "raw": "107485",
+      "tex": "107{,}485",
+      "word": "one hundred seven thousand four hundred eighty-five"
+    },
+    "p2_tt3": {
+      "auxiliary": false,
+      "key": "p2_tt3",
+      "note": "Prover 2 long TT3 states",
+      "ratio": null,
+      "raw": "83061",
+      "tex": "83{,}061",
+      "word": "eighty-three thousand sixty-one"
+    },
+    "p2_tt5": {
+      "auxiliary": false,
+      "key": "p2_tt5",
+      "note": "Prover 2 TT5 states",
+      "ratio": null,
+      "raw": "50110",
+      "tex": "50{,}110",
+      "word": "fifty thousand one hundred ten"
+    },
+    "sync0_L": {
+      "auxiliary": false,
+      "key": "sync0_L",
+      "note": "length threshold",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "sync0_m": {
+      "auxiliary": false,
+      "key": "sync0_m",
+      "note": "synchronization length",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "sync0_maxlen": {
+      "auxiliary": false,
+      "key": "sync0_maxlen",
+      "note": "longest codeword",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "sync0_pre": {
+      "auxiliary": false,
+      "key": "sync0_pre",
+      "note": "prefix pieces",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "sync0_r": {
+      "auxiliary": false,
+      "key": "sync0_r",
+      "note": "margin",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "sync0_short": {
+      "auxiliary": false,
+      "key": "sync0_short",
+      "note": "short non-empty factors",
+      "ratio": null,
+      "raw": "264",
+      "tex": "264",
+      "word": "two hundred sixty-four"
+    },
+    "sync0_suf": {
+      "auxiliary": false,
+      "key": "sync0_suf",
+      "note": "suffix pieces",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "sync1_L": {
+      "auxiliary": false,
+      "key": "sync1_L",
+      "note": "length threshold",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "sync1_m": {
+      "auxiliary": false,
+      "key": "sync1_m",
+      "note": "synchronization length",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "sync1_maxlen": {
+      "auxiliary": false,
+      "key": "sync1_maxlen",
+      "note": "longest codeword",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "sync1_pre": {
+      "auxiliary": false,
+      "key": "sync1_pre",
+      "note": "prefix pieces",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "sync1_r": {
+      "auxiliary": false,
+      "key": "sync1_r",
+      "note": "margin",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "sync1_short": {
+      "auxiliary": false,
+      "key": "sync1_short",
+      "note": "short non-empty factors",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "sync1_suf": {
+      "auxiliary": false,
+      "key": "sync1_suf",
+      "note": "suffix pieces",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "t4_max": {
+      "auxiliary": false,
+      "key": "t4_max",
+      "note": "largest longest-avoiding length, 4-vertex tournaments",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "t4o_longest": {
+      "auxiliary": false,
+      "key": "t4o_longest",
+      "note": "longest avoiding words, T4_1..3",
+      "ratio": null,
+      "raw": "46, 50, 50",
+      "tex": "46, 50, 50",
+      "word": null
+    },
+    "t4o_peak": {
+      "auxiliary": false,
+      "key": "t4o_peak",
+      "note": "peaks, T4_1..3",
+      "ratio": null,
+      "raw": "304, 252, 366",
+      "tex": "304, 252, 366",
+      "word": null
+    },
+    "t4o_tested": {
+      "auxiliary": false,
+      "key": "t4o_tested",
+      "note": "words tested, T4_1..3",
+      "ratio": null,
+      "raw": "14{,}390, 14{,}726, 18{,}674",
+      "tex": "14{,}390, 14{,}726, 18{,}674",
+      "word": null
+    },
+    "t4o_unavoid": {
+      "auxiliary": false,
+      "key": "t4o_unavoid",
+      "note": "unavoidable lengths, T4_1..3",
+      "ratio": null,
+      "raw": "47, 51, 51",
+      "tex": "47, 51, 51",
+      "word": null
+    },
+    "t5_count": {
+      "auxiliary": false,
+      "key": "t5_count",
+      "note": "5-vertex tournaments run",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "t5_max": {
+      "auxiliary": false,
+      "key": "t5_max",
+      "note": "most states",
+      "ratio": null,
+      "raw": "50110",
+      "tex": "50{,}110",
+      "word": "fifty thousand one hundred ten"
+    },
+    "t5_min": {
+      "auxiliary": false,
+      "key": "t5_min",
+      "note": "fewest states",
+      "ratio": null,
+      "raw": "30041",
+      "tex": "30{,}041",
+      "word": "thirty thousand forty-one"
+    },
+    "tau_lookahead": {
+      "auxiliary": false,
+      "key": "tau_lookahead",
+      "note": "bits read by the decoder",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "tt3_longest": {
+      "auxiliary": false,
+      "key": "tt3_longest",
+      "note": "longest avoiding word",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "tt3_peak": {
+      "auxiliary": false,
+      "key": "tt3_peak",
+      "note": "most avoiding words of one length",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "tt3_prefix": {
+      "auxiliary": false,
+      "key": "tt3_prefix",
+      "note": "shortest prefix of U with tt3",
+      "ratio": null,
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
+    },
+    "tt3_tested": {
+      "auxiliary": false,
+      "key": "tt3_tested",
+      "note": "words tested by the tree",
+      "ratio": null,
+      "raw": "526",
+      "tex": "526",
+      "word": "five hundred twenty-six"
+    },
+    "tt3_unavoid": {
+      "auxiliary": false,
+      "key": "tt3_unavoid",
+      "note": "unavoidable length",
+      "ratio": null,
+      "raw": "17",
+      "tex": "17",
+      "word": "seventeen"
+    },
+    "tt4_longest": {
+      "auxiliary": false,
+      "key": "tt4_longest",
+      "note": "longest avoiding word",
+      "ratio": null,
+      "raw": "46",
+      "tex": "46",
+      "word": "forty-six"
+    },
+    "tt4_peak": {
+      "auxiliary": false,
+      "key": "tt4_peak",
+      "note": "most avoiding words of one length",
+      "ratio": null,
+      "raw": "536",
+      "tex": "536",
+      "word": "five hundred thirty-six"
+    },
+    "tt4_peak_at": {
+      "auxiliary": false,
+      "key": "tt4_peak_at",
+      "note": "length of the peak",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "tt4_prefix": {
+      "auxiliary": false,
+      "key": "tt4_prefix",
+      "note": "shortest prefix of U with tt4",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "tt4_tested": {
+      "auxiliary": false,
+      "key": "tt4_tested",
+      "note": "words tested by the tree",
+      "ratio": null,
+      "raw": "23770",
+      "tex": "23{,}770",
+      "word": "twenty-three thousand seven hundred seventy"
+    },
+    "tt4_unavoid": {
+      "auxiliary": false,
+      "key": "tt4_unavoid",
+      "note": "unavoidable length",
+      "ratio": null,
+      "raw": "47",
+      "tex": "47",
+      "word": "forty-seven"
+    },
+    "tt5_alive": {
+      "auxiliary": false,
+      "key": "tt5_alive",
+      "note": "last exact length",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "tt5_alive_count": {
+      "auxiliary": false,
+      "key": "tt5_alive_count",
+      "note": "count at 22",
+      "ratio": null,
+      "raw": "10020",
+      "tex": "10{,}020",
+      "word": "ten thousand twenty"
+    },
+    "tt5_arcs": {
+      "auxiliary": false,
+      "key": "tt5_arcs",
+      "note": "arcs of TT5",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "tt5_cap": {
+      "auxiliary": false,
+      "key": "tt5_cap",
+      "note": "input_param: exact recount bound",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "tt5_counts_hi": {
+      "auxiliary": false,
+      "key": "tt5_counts_hi",
+      "note": "TT5 counts n=17..22 from the archived log",
+      "ratio": null,
+      "raw": "1700, 2450, 3502, 4992, 7094, 10{,}020",
+      "tex": "1700, 2450, 3502, 4992, 7094, 10{,}020",
+      "word": null
+    },
+    "tt5_counts_lo": {
+      "auxiliary": false,
+      "key": "tt5_counts_lo",
+      "note": "TT5 counts n=1..16",
+      "ratio": null,
+      "raw": "2, 4, 6, 10, 16, 24, 36, 56, 80, 118, 174, 254, 378, 554, 802, 1168",
+      "tex": "2, 4, 6, 10, 16, 24, 36, 56, 80, 118, 174, 254, 378, 554, 802, 1168",
+      "word": null
+    },
+    "u_lean_len": {
+      "auxiliary": false,
+      "key": "u_lean_len",
+      "note": "input_param: Lean-pinned prefix",
+      "ratio": null,
+      "raw": "100",
+      "tex": "100",
+      "word": "one hundred"
+    },
+    "u_ones": {
+      "auxiliary": false,
+      "key": "u_ones",
+      "note": "ones in U[0..200]",
+      "ratio": null,
+      "raw": "101",
+      "tex": "101",
+      "word": "one hundred one"
+    },
+    "u_short": {
+      "auxiliary": false,
+      "key": "u_short",
+      "note": "U[0..36]",
+      "ratio": null,
+      "raw": "011001011010011010010100110101100101",
+      "tex": "011001011010011010010100110101100101",
+      "word": null
+    },
+    "u_short_len": {
+      "auxiliary": false,
+      "key": "u_short_len",
+      "note": "input_param: displayed prefix",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "u_window": {
+      "auxiliary": false,
+      "key": "u_window",
+      "note": "input_param: bit-count window",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "u_zeros": {
+      "auxiliary": false,
+      "key": "u_zeros",
+      "note": "zeros in U[0..200]",
+      "ratio": null,
+      "raw": "99",
+      "tex": "99",
+      "word": "ninety-nine"
+    },
+    "valid_triples": {
+      "auxiliary": false,
+      "key": "valid_triples",
+      "note": "B5-valid triples",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "w16_pairs": {
+      "auxiliary": false,
+      "key": "w16_pairs",
+      "note": "xyx-pairs of the sharpness witness",
+      "ratio": null,
+      "raw": "65",
+      "tex": "65",
+      "word": "sixty-five"
+    },
+    "walk_est": {
+      "auxiliary": false,
+      "key": "walk_est",
+      "note": "random-walk estimate at n = 200",
+      "ratio": null,
+      "raw": "3e+17",
+      "tex": "3 \\times 10^{17}",
+      "word": null
+    },
+    "walk_n": {
+      "auxiliary": false,
+      "key": "walk_n",
+      "note": "largest estimated length",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    }
+  }
+}

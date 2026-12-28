@@ -1,0 +1,15 @@
+word, prefix length, factors with a relation, related pairs, colours used (quoted):
+  U                                    n =  200     14233 points      24979 lines   4 colours
+  U                                    n =  300     32825 points      60134 lines   4 colours
+  U                                    n =  500     92254 points     181078 lines   4 colours
+  U                                    n =  800    239418 points     495458 lines   4 colours
+  U                                    n = 1200    548941 points    1179843 lines   4 colours
+  w3 (three letters)                   n =  300     30015 points      44854 lines   3 colours
+  w3 (three letters)                   n =  600    125159 points     207501 lines   3 colours
+  Thue-Morse                           n =  300     31425 points      63052 lines  12 colours
+  Fibonacci                            n =  300     22183 points      85409 lines  10 colours
+  A1 = (010011/0110/01001)(w3)         n =  500     91722 points     183436 lines   5 colours
+  alpha(nar)                           n =  500     79493 points     227583 lines  11 colours
+  beta(nar)                            n =  500     78372 points     225269 lines  11 colours
+reviewer, every factor of U with fragments up to 2400 letters: 11246086 points, 27963777 lines, 4 colours; 37924 sets of four pairwise related factors, 0 of five
+wrote colours.png

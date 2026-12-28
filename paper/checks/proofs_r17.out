@@ -1,0 +1,42 @@
+builder, tprove4.py (tprove_B1.log, last of 4 runs):
+  step 0: images 01/1001/0110/1/0; factors of the lower word up to 52: 5385; margin 3; sync 9; L 13; short values 264; suffix parts 15, prefix parts 12
+  step 1: images 01/23/4/21/0; factors of the lower word up to 52: 5565; margin 1; sync 3; L 5; short values 44; suffix parts 7, prefix parts 6
+  graph [01 02 03 04 12 13 14 23 24 34]: result AVOIDED
+  states expanded 124174, freezes 28189348 (dead 28125844), desubstitutions 124267
+  exit 0 01:07:44Z
+
+separate checker, ccheck5.py (12 parts): 12 CLOSED; 124174 states in the certificate
+  summed: cover_tests 863735, desub 124277, desub_dead 94085851, freeze 28189348, freeze_dead 28125844
+  every part exit 0: True; last part ended 02:14:01Z
+
+falsifier, fdesc.py, and the reviewer's rerun of it:
+  falsifier lemma [01 02 12]: AVOIDED, 83061 states, 0 hits
+  falsifier lemma [01 12 20]: AVOIDED, 107485 states, 0 hits
+  falsifier main [01 02 03 04 12 13 14 23 24 34]: AVOIDED, 50110 states, 0 hits
+  reviewer rerun [01 02 12]: AVOIDED, 83061 states, 0 hits
+  reviewer rerun [01 12 20]: AVOIDED, 107485 states, 0 hits
+  reviewer rerun [01 02 03 04 12 13 14 23 24 34]: AVOIDED, 50110 states, 0 hits
+
+falsifier, fdesc.py, every run in fdesc_T5all.log (the cyclic lemma, the twelve five-vertex tournaments on the lemmas, and a plain TT5 run without them):
+    [01 12 20]: AVOIDED, 107485 states, 0 hits
+    [01 02 03 04 12 13 14 23 24 34]: AVOIDED, 50110 states, 0 hits
+    [01 02 03 04 12 13 14 23 34 42]: AVOIDED, 45982 states, 0 hits
+    [01 02 03 04 12 13 23 24 34 41]: AVOIDED, 40540 states, 0 hits
+    [01 02 03 04 12 13 23 24 41 43]: AVOIDED, 43768 states, 0 hits
+    [01 02 03 12 13 14 23 24 34 40]: AVOIDED, 35513 states, 0 hits
+    [01 02 03 12 13 14 23 24 40 43]: AVOIDED, 37891 states, 0 hits
+    [01 02 03 12 13 14 23 34 40 42]: AVOIDED, 35167 states, 0 hits
+    [01 02 03 12 13 14 23 40 42 43]: AVOIDED, 41704 states, 0 hits
+    [01 02 03 12 13 23 24 34 40 41]: AVOIDED, 32586 states, 0 hits
+    [01 02 03 12 14 23 24 31 34 40]: AVOIDED, 32194 states, 0 hits
+    [01 02 03 12 14 23 24 31 40 43]: AVOIDED, 32221 states, 0 hits
+    [01 02 12 13 23 24 30 34 40 41]: AVOIDED, 30041 states, 0 hits
+    [01 02 03 04 12 13 14 23 24 34]: PAUSED, 578719 states, 0 hits
+
+direct searches:
+  builder, tt5direct.c: N=4000: no occurrence of F_TT5; n=4000 cube=0 tt5=0 arcs=15229452 factors=6287832 work=51795760; 19.2 s
+  falsifier, fdirect: n=3000 k=5 mode=T words_in_arcs=3485730 arcs=8315810 triples=9969310 cubes=0 found=0 work=11913211
+  falsifier, fdirect: n=3000 k=5 mode=K words_in_arcs=3485730 arcs=8315810 triples=9969310 cubes=0 found=0 work=12007003
+  reviewer, rgraph.c: file=rf_U_2400.txt N=2400 words=9598 factors(1..N)=11519976 arcs=28495404 related pairs=27963777 cubes(u->u)=0 max degree=2880615 at '0'
+  reviewer, rgraph.c: cliques among words of length >= 1: edges=27963777 K3=1989484 K4=37924 K5=0 (max forward degree 13)
+  reviewer, rgraph.c: cliques among words of length >= 16: edges=10892696 K3=0 K4=0 K5=0 (max forward degree 7)

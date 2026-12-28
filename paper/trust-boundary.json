@@ -1,0 +1,449 @@
+{
+  "schema_version": 2,
+  "paper_title": "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT5",
+  "human_referee_status": "unrefereed",
+  "lean": {
+    "enabled": true,
+    "leandir": "lean",
+    "target": "XYXAvoid",
+    "root_module": "XYXAvoid",
+    "verify_file": "XYXAvoid/VerifyDraft2.lean",
+    "axioms_out": "XYXAvoid/axioms-draft2.out",
+    "receipt_json": "XYXAvoid/receipt-draft2.json",
+    "allow_native_decide": false,
+    "allow_partial_in_helpers": false,
+    "require_full_verify_coverage": false,
+    "closure_hashes": {
+      "XYXAvoid.lean": "c942acaf2339573d0bff32f235c4df2839e8c9319794d4ea7928dcaeef11afe7",
+      "XYXAvoid/B5IET.lean": "78e395fc16e5edc0ef10c1615f1d6dfa325bcda4a81d506eabdda91208c170b7",
+      "XYXAvoid/B5Sync.lean": "e1313aaf60262e6428f02d192b6011fb0354d6ad618d22720e4f94136e7e7965",
+      "XYXAvoid/Basic.lean": "11a752462262812cf1548bf9a9c09c838058242e2dbad3b265e9dab49e61eece",
+      "XYXAvoid/Census.lean": "e442ee01df959aeed44db4b10ac6e0c0787c8b8b9cd83c950fcf85cb5a12b4e0",
+      "XYXAvoid/CertB5SSols.lean": "a1885b7f307ce0984d3c91940687645e0574462d4b026b9abd66ea73377a9e82",
+      "XYXAvoid/CertB5SSolsP0.lean": "86a3e1e2e9bb5fe8b655c77d75e142f6cd3a3aca0e3f8e4eeea83f64f4ed94b6",
+      "XYXAvoid/CertB5SSolsP1.lean": "9ca93f226da26ad457c06c1da861977e7bda8d2b906aacc64597b4a66f2d1fe1",
+      "XYXAvoid/CertB5SSolsP2.lean": "aa18cc5b706246d443a87519b34e8633ba3cf3ea867ce1a5455b7b0972d7da2f",
+      "XYXAvoid/CertB5SSolsP3.lean": "2977fe8968404df9cfc533334771dad7ec6c07aedf463cb40e7f8974b0d93159",
+      "XYXAvoid/CertB5SSolsTree.lean": "f5a32bd8445d14f15408824f0a1403a8e6938112531e599ca8bb321c86087fa3",
+      "XYXAvoid/CertB5SqFree.lean": "ea8af50bee3998f581c78e9e24a4eccdcf1f041d7abe75f89615d6c3928d1ebd",
+      "XYXAvoid/CertB5Tables.lean": "84ff659810f66165cde281036eb92813a9d6c783c39729fbf317782203404178",
+      "XYXAvoid/CertCase1.lean": "142c4721fdffe32ded3b4c9aff134883b809cec31b4c2dd9efa6b11df017daf6",
+      "XYXAvoid/CertCase2P0.lean": "2deff07fbbcfbc6e45e1a1249fb89fb54dcbc2fcd56c0489b96c2186ef31475c",
+      "XYXAvoid/CertCase2P1.lean": "43d4605c2019d50d58a733878b1530ed4e015d7377afad4dc1f391389ca88ccd",
+      "XYXAvoid/CertCase2P2.lean": "ec6fab0e0b185f0db2f5143d47bf392a94d850b478dba028848e5677cb8e2f84",
+      "XYXAvoid/CertCase2P3.lean": "abe622b9965c71c99c23da5be96291220a0340c87fbcee8af4ddecfafd946147",
+      "XYXAvoid/CertDomMS0.lean": "c798b40db5036c32c5fcd1c25c7d16345e66c7e4a86d6bbf8f2fdcdc9b44b2c6",
+      "XYXAvoid/CertDomMS0P0.lean": "8c50c65483cc2ca7a549af73eaa4aa99c171c51bd3c61fa9d575afa003aff9a3",
+      "XYXAvoid/CertDomMS0P1.lean": "d69a8fb02e3ad7485c1745905e7d647f90228d5f806aecb3fc9f7c16cbeb3f53",
+      "XYXAvoid/CertDomMS0P2.lean": "b67c91b5d51006de03fb9699aa265a32f286b803a82d4d292592c502a5d658bc",
+      "XYXAvoid/CertDomMS0P3.lean": "a652b70651c795785f54b3fa98cbcd7b0d46bb8ab72ae34a632a49fafa92c80f",
+      "XYXAvoid/CertDomMS0Tree.lean": "9e794cebc5d6593ff131342e8e48336c4596312821b6701530a0173c88c7c118",
+      "XYXAvoid/CertFastTables.lean": "29c698f40ebacee97301084a9ad89935c7115a548ffa11f461de0e1d0c55cfef",
+      "XYXAvoid/CertTT3LongBC0.lean": "6d4a486c004db9ba37b3f4de84e8f8145913d67bebb8f4f0c28a95539e0c197c",
+      "XYXAvoid/CertTT3LongBaseBC0A.lean": "1fe969a98c2c4c5223cd8dc080b5a58f76c64b22b16c48de334b862ceac69a5f",
+      "XYXAvoid/CertTT3LongBaseBC0B.lean": "b98388c0b43ef512d79a484cfcec298c020406a29560f63e83e393929242fef7",
+      "XYXAvoid/CertTT3LongBaseBr6.lean": "c9cf5c292e31b94fd99b5c57bcf9a41bb2649b201d819968f3847dcb3bec5fba",
+      "XYXAvoid/CertTT3LongBaseS2.lean": "588a1bff9e29e4f5109e243fb987e1b82cd22e355c3f28448ac69dfb0328f9ce",
+      "XYXAvoid/CertTT3LongBases.lean": "fdb266add806007c4488b0820e0f86e6f07ebd1ef4dfd3e2fc6a83b243f748be",
+      "XYXAvoid/CertTT3LongBr6.lean": "8a80bfab65ec9e2a13c93feaeedc525d3661d1718da3d1825a067adc71434145",
+      "XYXAvoid/CertTT3LongInit.lean": "07473a57018ce5c5f3b1c34e80244787530631250f30e833512d2b944b5b198a",
+      "XYXAvoid/CertTT3LongMatch.lean": "e383e810cf94087ac1c4ca48788e1d85b131843f06566109c33e95f7904ae74b",
+      "XYXAvoid/CertTT3LongS2.lean": "ff515a8fdd53f13dec302b0af02f9dadcdb57be10244698824da856705b6ce69",
+      "XYXAvoid/CertTT3LongS3P0.lean": "213d8a902b163267de2fa27535eb22c41d131316aa0febc253ce02b6cb1aa4a4",
+      "XYXAvoid/CertTT3LongS3P1.lean": "a3d1107b6c02ec04066a7c25df5478c9951a442bfbe2f09aca1113317765cd4d",
+      "XYXAvoid/CertTT3LongS3P2.lean": "396fc6f9f508190ad6426c717a042abfd52b0dbaee131aafd13dc6ffadfecaa0",
+      "XYXAvoid/CertTT3LongS3P3.lean": "a1604ebce1cb794bc5d66fa1bd8255894758c14de15c5653bc1a83b5f7cf584b",
+      "XYXAvoid/CertTT3LongS3P4.lean": "55786ee03cfab274c7b163e54ba4abed450cf2891f7f751b8c3f6663f7df79d9",
+      "XYXAvoid/CertTT3LongS3P5.lean": "308985ee2a768af962386f773ac59dc12c233885b56a9b5c69b63fafab695b3e",
+      "XYXAvoid/CertTT3LongS3P6.lean": "ae01741c28a333b8ac6ee99b58628249a2c7be0383763b4ed4807120d735f285",
+      "XYXAvoid/CertTT3LongS3P7.lean": "fa3bc2e4eaf8c34e7aa722535641717f14fdb3cca856c0aaf9434361f56a1c51",
+      "XYXAvoid/CertTT3LongTreesAux.lean": "98120dc3c5581f4dc8f1e3b91c20355a33862caa99f5d621977e3ffef6c09254",
+      "XYXAvoid/CertTT3LongTreesS3.lean": "bc72d0a5d0f081b1faf2543e1b134884348476369b82594baef399c6cd6c4bbc",
+      "XYXAvoid/CertTT4P0.lean": "28435cc362d7af0f80e6f0ede4c1f8c6f78228df6a8f6cf6a81869856fefba42",
+      "XYXAvoid/CertTT4P1.lean": "fa00f609380d21a1821b4e4939ccc8a15797e65650ceb8cbe7b78b63f081cd66",
+      "XYXAvoid/CertTT4P2.lean": "673528810d09345fadaeaf7225f6068b540ca1c8cd839925bf6816ad5b46b3c0",
+      "XYXAvoid/CertTT5M02P0.lean": "b18a0f900f137b9267dcf9c7b6bbe7c50b9470d4db8e4c9caf933ec16332b1fa",
+      "XYXAvoid/CertTT5M02P1.lean": "c97705a2138f62c1760c7a8105321214edaf2fbd94aac10ecee5706b3313ffaa",
+      "XYXAvoid/CertTT5M02P2.lean": "3f9121dfca33528af24061af889c0cc9fb64a3aee6cf5e2cf772812eba540441",
+      "XYXAvoid/CertTT5M03P0.lean": "fe86a2a59b35e4593fa76c733da52726d554c47cc4d45de7511eff974e355f52",
+      "XYXAvoid/CertTT5M03P1.lean": "c72c8b80edb0069bf8e31f0fa15da5486d119f8e02e86fdced8620fd1193fd47",
+      "XYXAvoid/CertTT5M03P2.lean": "2ff04f33a4bffbb59857ca9cc13ab060a0290aad5ffae1232823ce6463e1556d",
+      "XYXAvoid/CertTT5M04P0.lean": "8a90a06edf05acff4f3bb932860e263f980dbc01c07a4ba224adc7c3e285e00b",
+      "XYXAvoid/CertTT5M04P1.lean": "41a88e835b72ca2655c459a93996b980d5bd2b793af1a7f9cf0dd2c0e5270ae4",
+      "XYXAvoid/CertTT5M04P2.lean": "f02f922d6c629bde8077e4998c1073efb10df224b8ed2e6c2667c7e1b9f18bdd",
+      "XYXAvoid/CertTT5M04P3.lean": "7d0898603e98f5c880153b8c041e2b04ae15876fc2aea8f252c0fbac68a6b2cb",
+      "XYXAvoid/CertTT5M04P4.lean": "c2cdb47d83094310cac384bcc81cc4ced4d78f753272c453b9b6637fea2a6173",
+      "XYXAvoid/CertTT5M04P5.lean": "fb3af6a63eb089c8908db3f985f223b728e50b26991692d637e53e8bc60f5b72",
+      "XYXAvoid/CertTT5M13P0.lean": "badd3fc4cfdcd3b7b0129daa3005159c9d22fae5dcd4d30edd9a1dffcb40fa89",
+      "XYXAvoid/CertTT5M13P1.lean": "5d724da068df6f5671d2a850e63c62efd01c1bc0a718115df95677f66aa6a06f",
+      "XYXAvoid/CertTT5M13P2.lean": "832944d3e3476dba0b74972208f809df7e25a2f64dd498060e2e9b81912110ef",
+      "XYXAvoid/CertTT5M14P0.lean": "4cc2f0024320e33ea9988498c907e06e14117d864e7842c6ffc5afcdae09bc96",
+      "XYXAvoid/CertTT5M14P1.lean": "bf86f862305fd035b895f50d341c9c9a60756f72a93a2a1b8cfce624d6d6a91f",
+      "XYXAvoid/CertTT5M14P2.lean": "6fecb43b8403ada5645acd4e75f9e9dbc4be966a442d6c36024fb03051c02e3f",
+      "XYXAvoid/CertTT5M24P0.lean": "00afddfe56cbaa2f2a16c3c2dedace16b830f9ce367127d5cb1ad692cd5b9ca1",
+      "XYXAvoid/CertTT5M24P1.lean": "3334c5689fed77b8f998e009d90558be70250ab5879e16b72a0ef5965bbc5bbe",
+      "XYXAvoid/CertTT5M24P2.lean": "09fb01efafc17f854bc2eec9d4bd1369267f2082042b9bdc53aeea740ca3873d",
+      "XYXAvoid/CertTauSync.lean": "a82ccac858686272b1bb9882184810e6c3f6626d4576bcea1db02ae02c6dbf0c",
+      "XYXAvoid/Descent.lean": "079b3efefcf5feb2f5199eca9b30b10b044ccfbe78e522e7333e0722fce71192",
+      "XYXAvoid/FastChecks.lean": "454d97c450f72e164675450ac0e0f3747d2028f872a01153af76d8bef9791478",
+      "XYXAvoid/IETCheck.lean": "614c5b17310e426cc8e07df155eb85fdbc7288eb9f50d075efa56cdd58baf3ab",
+      "XYXAvoid/MaxLean.lean": "481ec1e8e723cd5cb5ee38a183b98b6caf70d5af4bce7f159a2759c62f6c9b8c",
+      "XYXAvoid/Morphisms.lean": "9c7bf7686c1e95820be0196b5232d3ddea9c5ad255f0d52415e3410d11b887d1",
+      "XYXAvoid/PropTT4Min.lean": "ad5125b554b0d923a1f20e24ee0196da067375c16d9204de80909f33f3acaa52",
+      "XYXAvoid/SharpCert.lean": "84544503b8388397c4ac502f6d09f64fbe586468331a1df1b7ce552e0a8e4f45",
+      "XYXAvoid/SharpCheck.lean": "6f3d6d0cd0a71fd45801478b8b759c4888d0cd0ee66653ac146031572a027192",
+      "XYXAvoid/SharpCore.lean": "014c4abffa1512850f865d90bddd40e100301f05e971e5dfe448279c6572dc14",
+      "XYXAvoid/TT5Avoid.lean": "3cc24be48757b5771ab8b6f0ef8d8fa662e36e37baadad7239736dbcbd9d7835",
+      "XYXAvoid/TT5Check.lean": "9e15d259872ae4796500717fb76960c6aa9e2c9a2b0313934a9569b2b2dcf1ea",
+      "XYXAvoid/TauSync.lean": "f7cf9ffdc8a77bd9ba4ce32abb31ca2041c6172e5e1e4cd6670511d76cbb1489",
+      "XYXAvoid/Tournaments.lean": "48591a9f4aeff1c0f605f44c37d5838b71136f07d502743a8dc39a7451e25cf4",
+      "XYXAvoid/TreeCheck.lean": "ec351231fc8fc2bcaab5a9aa3d2603fcd1b6f4662fdce4908174f7acd1f5749f",
+      "XYXAvoid/TreeCore.lean": "c2f77f40480e68cb0c9eff7dbdd09905fc071754d16d1b418813739c0ac6e58a"
+    },
+    "config_hashes": {
+      "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "lake-manifest.json": "53b9d2d95e70fa1116dfd7fbe8c3f886e3ba74cf9ce87caf3f6b4edbb38d9019",
+      "lakefile_stanzas": "54afb07b226a1d0445f60b7dd070ee962e0b5715c309cf0f56cebf8d9241df2c"
+    }
+  },
+  "core_definitions": [
+    {
+      "name": "XYXAvoid.LooplessDigraph",
+      "role": "core",
+      "prose_ref": "Section 2 (loopless directed graph on vertex type V)",
+      "note": "Loopless digraph encoding an xyx-formula."
+    },
+    {
+      "name": "XYXAvoid.TT",
+      "role": "core",
+      "prose_ref": "Section 2 (transitive tournament TT_k on Fin k with arcs i < j)",
+      "note": "Transitive tournament digraph on k vertices."
+    },
+    {
+      "name": "XYXAvoid.IsFactor",
+      "role": "core",
+      "prose_ref": "Section 2 (contiguous factor u of a finite word w)",
+      "note": "Finite-word factor predicate."
+    },
+    {
+      "name": "XYXAvoid.IsFactorInf",
+      "role": "core",
+      "prose_ref": "Section 2 (contiguous factor u of an infinite word W : Nat -> alpha)",
+      "note": "Infinite-word factor predicate."
+    },
+    {
+      "name": "XYXAvoid.OccursDigraph",
+      "role": "core",
+      "prose_ref": "Section 2 (occurrence of F_G in finite word w via non-empty h : V -> List alpha)",
+      "note": "Exact Ochem-Rosenfeld xyx-formula occurrence in finite word."
+    },
+    {
+      "name": "XYXAvoid.OccursDigraphInf",
+      "role": "core",
+      "prose_ref": "Section 2 (occurrence of F_G in infinite word W)",
+      "note": "Exact Ochem-Rosenfeld xyx-formula occurrence in infinite word."
+    },
+    {
+      "name": "XYXAvoid.AvoidsDigraphInf",
+      "role": "core",
+      "prose_ref": "Section 2 (infinite word W avoids F_G)",
+      "note": "Negation of OccursDigraphInf."
+    },
+    {
+      "name": "XYXAvoid.Avoidable2",
+      "role": "core",
+      "prose_ref": "Section 2 (F_G is 2-avoidable: some infinite binary word avoids F_G)",
+      "note": "Existence of an avoiding infinite binary word."
+    },
+    {
+      "name": "XYXAvoid.fB5",
+      "role": "core",
+      "prose_ref": "Section 1, eq. (2) (Ochem-Rosenfeld 5-letter morphism f)",
+      "note": "Prolongable endomorphism generating b5."
+    },
+    {
+      "name": "XYXAvoid.b5",
+      "role": "core",
+      "prose_ref": "Section 1 & 2 (infinite fixed point b5 = f^omega(0))",
+      "note": "Fixed point of fB5 starting from 0."
+    },
+    {
+      "name": "XYXAvoid.tau",
+      "role": "core",
+      "prose_ref": "Section 1, eq. (2) (binary coding morphism tau)",
+      "note": "Outer binary morphism 0->01, 1->1001, 2->0110, 3->1, 4->0."
+    },
+    {
+      "name": "XYXAvoid.U",
+      "role": "core",
+      "prose_ref": "Section 1 & 2 (witness infinite binary word U = tau(b5))",
+      "note": "Morphic image applyMorphInf tau b5."
+    },
+    {
+      "name": "XYXAvoid.ValidB5",
+      "role": "core",
+      "prose_ref": "Section 3.1 (closed 9-bigram invariant B_5 of b5)",
+      "note": "Adjacency invariant on 5-letter words."
+    },
+    {
+      "name": "XYXAvoid.occMeasure",
+      "role": "core",
+      "prose_ref": "Section 3.3 (total variable-word length sum_{v} |h(v)|)",
+      "note": "Well-founded descent measure on variable assignments."
+    },
+    {
+      "name": "XYXAvoid.applyMorph",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "Finite-word morphism application w.flatMap f."
+    },
+    {
+      "name": "XYXAvoid.iterMorph",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "n-fold iteration of an endomorphism on a finite word."
+    },
+    {
+      "name": "XYXAvoid.fixedPoint",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "Canonical infinite fixed point f^omega(a0) of a prolongable morphism."
+    },
+    {
+      "name": "XYXAvoid.prefixOf",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "Length-n finite prefix of an infinite word W : Nat -> alpha."
+    },
+    {
+      "name": "XYXAvoid.applyMorphInf",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "Non-erasing morphism applied to an infinite word."
+    },
+    {
+      "name": "XYXAvoid.b5Bigram",
+      "role": "supporting_index",
+      "prose_ref": "",
+      "note": "Boolean membership predicate for the 9 bigrams of b5."
+    },
+    {
+      "name": "XYXAvoid.AvoidsDigraph",
+      "role": "core",
+      "prose_ref": "Section 2",
+      "note": "Finite binary word w avoids the xyx-formula F_G of loopless digraph G."
+    },
+    {
+      "name": "XYXAvoid.tt5Minus",
+      "role": "core",
+      "prose_ref": "Section 1, Proposition 1",
+      "note": "9-arc digraph obtained by deleting a single arc (a, b) from the 5-vertex transitive tournament TT_5."
+    },
+    {
+      "name": "XYXAvoid.tt5MinusSharpLen",
+      "role": "core",
+      "prose_ref": "Section 1, Proposition 1",
+      "note": "Exact longest binary avoiding word length (46..74) for each of the 10 single-arc deletions TT_5 - e_{ij}."
+    }
+  ],
+  "sanity_witnesses": [],
+  "theorem_signatures": [
+    {
+      "claim_id": "thm_tt5_avoid",
+      "decl": "XYXAvoid.thm_tt5_avoid_unconditional",
+      "applicability": "unconditional",
+      "assumptions_plain": "Closed unconditional theorem with zero hypotheses: U = tau(b5) avoids F_{TT5} and F_{TT5} is 2-avoidable.",
+      "witness_status": "n/a",
+      "witness_decl": "",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_threshold",
+      "decl": "XYXAvoid.thm_threshold_unconditional",
+      "applicability": "instantiable",
+      "assumptions_plain": "Unconditional for all natural numbers k >= 3 (zero external hypotheses).",
+      "witness_status": "pending_replay",
+      "witness_decl": "XYXAvoid.thm_threshold_unconditional_nonvacuous",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_tt3_unavoid",
+      "decl": "XYXAvoid.tt3_unavoidable_17",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any finite binary word w : List Bool of length 17 (unconditional; zero external hypotheses).",
+      "witness_status": "pending_replay",
+      "witness_decl": "XYXAvoid.tt3_unavoidable_17_nonvacuous",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "prop_tt4_min",
+      "decl": "XYXAvoid.prop_tt4_min_unconditional",
+      "applicability": "unconditional",
+      "assumptions_plain": "Closed unconditional theorem certifying TT4 unavoidability at 47, sharpness at 46, and exact unavoidability/sharpness of all 10 single-arc deletions TT5 - e_{ij} (lengths 46..74).",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_b5_expand",
+      "decl": "XYXAvoid.fB5_strictly_expanding_on_validB5",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any 5-letter word u satisfying ValidB5 with length >= 3 (unconditional).",
+      "witness_status": "pending_replay",
+      "witness_decl": "XYXAvoid.fB5_strictly_expanding_on_validB5_nonvacuous",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "lem_tau_ud",
+      "decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors",
+      "applicability": "instantiable",
+      "assumptions_plain": "Any two finite factors u, v of b5 with applyMorph tau u = applyMorph tau v (unconditional).",
+      "witness_status": "pending_replay",
+      "witness_decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors_nonvacuous",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    },
+    {
+      "claim_id": "thm_descent_sound",
+      "decl": "XYXAvoid.freeze_or_desub_soundness",
+      "applicability": "instantiable",
+      "witness_status": "pending_replay",
+      "witness_decl": "XYXAvoid.freeze_or_desub_soundness_nonvacuous",
+      "carrier_status": "ordinary_type",
+      "carrier_witness_decl": ""
+    }
+  ],
+  "type_trap_audit": [
+    {
+      "decl": "XYXAvoid.instDecidableEmbedsMask",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableEmbedsMask",
+      "guarded_obligation": "Standard decidability instance for finite 4-vertex bitmask embedding predicate in Census.lean (unused by TT_k proofs).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Standard Decidable instance instDecidableEmbedsMask in companion module Census.lean; carries no non-standard axioms or notation overrides."
+    },
+    {
+      "decl": "XYXAvoid.instDecidableIsAboveMin7",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableIsAboveMin7",
+      "guarded_obligation": "Standard decidability instance for finite 4-vertex census predicate in Census.lean (unused by TT_k proofs).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Standard Decidable instance instDecidableIsAboveMin7 in companion module Census.lean; carries no non-standard axioms or notation overrides."
+    },
+    {
+      "decl": "XYXAvoid.instDecidableIsBelowMax5",
+      "trap": "local_instance_or_notation",
+      "operand_key": "instDecidableIsBelowMax5",
+      "guarded_obligation": "Standard decidability instance for finite 4-vertex census predicate in Census.lean (unused by TT_k proofs).",
+      "category": "intended_convention",
+      "guard_decl": "",
+      "disposition": "Standard Decidable instance instDecidableIsBelowMax5 in companion module Census.lean; carries no non-standard axioms or notation overrides."
+    }
+  ],
+  "external_artifacts": [],
+  "claims": [
+    {
+      "id": "thm_tt5_avoid",
+      "tex_label": "thm:tt5-avoid",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 1: U = tau(b5) avoids F_{TT5}, so F_{TT5} is 2-avoidable",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.thm_tt5_avoid_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional pure-kernel Lean 4 + Mathlib (XYXAvoid.thm_tt5_avoid_unconditional, U_avoids_tt5, tt5_avoidable2; 0 sorry, 0 native_decide, standard axioms only).",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_threshold",
+      "tex_label": "thm:threshold",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 2: For every k >= 3, F_{TT_k} is 2-avoidable if and only if k >= 5",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.thm_threshold_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional pure-kernel Lean 4 + Mathlib (XYXAvoid.thm_threshold_unconditional; zero external hypotheses).",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_tt3_unavoid",
+      "tex_label": "thm:tt3-unavoid",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Thm. 3: Every binary word of length 17 contains an occurrence of F_{TT3}",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.tt3_unavoidable_17",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional Lean 4 + Mathlib kernel proof via 132-leaf decision tree and bit-flip symmetry (zero external hypotheses).",
+      "artifact_ids": []
+    },
+    {
+      "id": "prop_tt4_min",
+      "tex_label": "prop:tt4-min",
+      "in_main": true,
+      "in_abstract": true,
+      "paper_claim": "Prop. 1: Every binary word of length 47 contains F_{TT4} (sharp at 46), and all 10 deletions TT5 - e_{ij} die at lengths 46 to 74",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.prop_tt4_min_unconditional",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional pure-kernel Lean 4 + Mathlib (tt4_unavoidable_47, tt4_sharp_46, tt4_not_avoidable2, tt5Minus_all_unavoidable_sharp, prop_tt4_min_unconditional).",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_b5_expand",
+      "tex_label": "lem:b5-expand",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 1: Strict expansion |u| < |f(u)| on ValidB5 words of length >= 3",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.fB5_strictly_expanding_on_validB5",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional Lean 4 + Mathlib kernel proof on all ValidB5 words of length >= 3.",
+      "artifact_ids": []
+    },
+    {
+      "id": "lem_tau_ud",
+      "tex_label": "lem:tau-ud",
+      "in_main": false,
+      "in_abstract": false,
+      "paper_claim": "Lem. 2: Binary morphism tau is injective (uniquely decipherable) on all finite factors of b5",
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional Lean 4 + Mathlib kernel proof via verified 5-bit lookahead tagger on ValidB5 words.",
+      "artifact_ids": []
+    },
+    {
+      "id": "thm_descent_sound",
+      "tex_label": "thm:descent-sound",
+      "in_main": false,
+      "in_abstract": false,
+      "tier": "lean_kernel",
+      "lean_decl": "XYXAvoid.freeze_or_desub_soundness",
+      "partial_lean_decl": "",
+      "assumptions": "Unconditional Lean 4 + Mathlib kernel proof via Prod.Lex well-founded induction on (freeVars, occMeasure).",
+      "artifact_ids": []
+    },
+    {
+      "id": "conj_open",
+      "tex_label": "conj:open",
+      "in_main": true,
+      "in_abstract": false,
+      "paper_claim": "Conj. 1: Chromatic number 4 for the relation graph of U and asymptotic growth rate of TT5-avoiding binary words",
+      "tier": "open",
+      "lean_decl": "",
+      "partial_lean_decl": "",
+      "artifact_ids": []
+    }
+  ],
+  "definitions_section_ref": "Section 2",
+  "validation_urls": {
+    "palomar_url": "https://github.com/mathdiscoveries/transitive-tournament-five"
+  }
+}
