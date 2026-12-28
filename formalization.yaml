@@ -99,6 +99,34 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Encyclopedia of Mathematics and its Applications, Vol. 90, Cambridge University Press (2002); metadata verified via Crossref, print volume unread, cited for Chapter 3 pattern avoidability survey."
+  - title: "The avoidability indices of formulas"
+    authors:
+      - "Pascal Ochem"
+    id: "arXiv:2612.26006"
+    type: paper
+    location: "https://arxiv.org/abs/2612.26006"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Undecidability of binary avoidability for triples of distinct variables"
+    authors:
+      - "Pascal Ochem"
+    id: "arXiv:2612.33867"
+    type: paper
+    location: "https://arxiv.org/abs/2612.33867"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Avoidability of palindrome patterns"
+    authors:
+      - "Pascal Ochem"
+      - "Matthieu Rosenfeld"
+    id: "https://doi.org/10.37236/9593"
+    type: paper
+    location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7. Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
 
 
 related_formalizations: []
