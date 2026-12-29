@@ -1,0 +1,91 @@
+module | declarations queried in Verify.lean | public imports
+B5IET | 90 | Descent IETCheck
+B5Sync | 52 | B5IET TT5Check CertB5SqFree CertB5SSols
+Basic | 34 | -
+Census | 83 | Basic
+CertB5SSols | 0 | CertB5SSolsP0 CertB5SSolsP1 CertB5SSolsP2 CertB5SSolsP3
+CertB5SSolsP0 | 1 | CertB5SSolsTree
+CertB5SSolsP1 | 1 | CertB5SSolsTree
+CertB5SSolsP2 | 1 | CertB5SSolsTree
+CertB5SSolsP3 | 1 | CertB5SSolsTree
+CertB5SSolsTree | 2 | TT5Check
+CertB5SqFree | 2 | TT5Check
+CertB5Tables | 6 | TT5Check
+CertCase1 | 2 | CertFastTables CertTauSync CertDomMS0
+CertCase2P0 | 3 | CertFastTables CertTauSync CertB5Tables CertDomMS0
+CertCase2P1 | 1 | CertFastTables CertTauSync CertB5Tables CertDomMS0
+CertCase2P2 | 1 | CertFastTables CertTauSync CertB5Tables CertDomMS0
+CertCase2P3 | 1 | CertFastTables CertTauSync CertB5Tables CertDomMS0
+CertDomMS0 | 0 | CertDomMS0P0 CertDomMS0P1 CertDomMS0P2 CertDomMS0P3
+CertDomMS0P0 | 1 | CertDomMS0Tree
+CertDomMS0P1 | 1 | CertDomMS0Tree
+CertDomMS0P2 | 1 | CertDomMS0Tree
+CertDomMS0P3 | 1 | CertDomMS0Tree
+CertDomMS0Tree | 1 | TT5Check
+CertFastTables | 12 | FastChecks CertTT3LongTreesS3
+CertTT3LongBC0 | 1 | TT5Check
+CertTT3LongBaseBC0A | 2 | CertB5Tables CertTT3LongBC0 CertTT3LongS2
+CertTT3LongBaseBC0B | 2 | CertB5Tables CertTT3LongBC0 CertTT3LongS2
+CertTT3LongBaseBr6 | 2 | CertB5SSolsTree CertTT3LongBr6
+CertTT3LongBaseS2 | 2 | CertB5Tables CertB5SSolsTree CertTT3LongS2
+CertTT3LongBases | 0 | CertTT3LongBaseBr6 CertTT3LongBaseBC0A CertTT3LongBaseBC0B CertTT3LongBaseS2
+CertTT3LongBr6 | 1 | TT5Check
+CertTT3LongInit | 4 | CertB5Tables CertTT3LongTreesS3
+CertTT3LongMatch | 1 | CertTT3LongS3P0 CertTT3LongS3P1 CertTT3LongS3P2 CertTT3LongS3P3 CertTT3LongS3P4 CertTT3LongS3P5 CertTT3LongS3P6 CertTT3LongS3P7
+CertTT3LongS2 | 1 | TT5Check
+CertTT3LongS3P0 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P1 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P2 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P3 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P4 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P5 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P6 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongS3P7 | 1 | CertFastTables CertB5Tables CertB5SSolsTree CertTT3LongTreesS3 CertTT3LongBr6 CertTT3LongBC0
+CertTT3LongTreesAux | 0 | CertTT3LongBr6 CertTT3LongBC0 CertTT3LongS2
+CertTT3LongTreesS3 | 8 | TT5Check
+CertTT4P0 | 3 | TreeCheck
+CertTT4P1 | 2 | TreeCheck
+CertTT4P2 | 2 | TreeCheck
+CertTT5M02P0 | 3 | TreeCheck
+CertTT5M02P1 | 2 | TreeCheck
+CertTT5M02P2 | 2 | TreeCheck
+CertTT5M03P0 | 3 | TreeCheck
+CertTT5M03P1 | 2 | TreeCheck
+CertTT5M03P2 | 2 | TreeCheck
+CertTT5M04P0 | 3 | TreeCheck
+CertTT5M04P1 | 2 | TreeCheck
+CertTT5M04P2 | 2 | TreeCheck
+CertTT5M04P3 | 2 | TreeCheck
+CertTT5M04P4 | 2 | TreeCheck
+CertTT5M04P5 | 2 | TreeCheck
+CertTT5M13P0 | 3 | TreeCheck
+CertTT5M13P1 | 2 | TreeCheck
+CertTT5M13P2 | 2 | TreeCheck
+CertTT5M14P0 | 3 | TreeCheck
+CertTT5M14P1 | 2 | TreeCheck
+CertTT5M14P2 | 2 | TreeCheck
+CertTT5M24P0 | 3 | TreeCheck
+CertTT5M24P1 | 2 | TreeCheck
+CertTT5M24P2 | 2 | TreeCheck
+CertTauSync | 10 | TT5Check
+Descent | 28 | Morphisms
+Draft2 | 0 | MaxLean
+FastChecks | 3 | TT5Check
+IETCheck | 0 | -
+MaxLean | 2 | PropTT4Min TT5Avoid
+Morphisms | 52 | Basic
+PropTT4Min | 20 | TreeCore SharpCore SharpCert CertTT4P0 CertTT4P1 CertTT4P2 CertTT5M02P0 CertTT5M02P1 CertTT5M02P2 CertTT5M03P0 CertTT5M03P1 CertTT5M03P2 CertTT5M04P0 CertTT5M04P1 CertTT5M04P2 CertTT5M04P3 CertTT5M04P4 CertTT5M04P5 CertTT5M13P0 CertTT5M13P1 CertTT5M13P2 CertTT5M14P0 CertTT5M14P1 CertTT5M14P2 CertTT5M24P0 CertTT5M24P1 CertTT5M24P2
+Sanity | 0 | -
+SharpCert | 9 | SharpCheck
+SharpCheck | 2 | TreeCheck
+SharpCore | 6 | TreeCore SharpCheck
+TT5Avoid | 19 | TauSync CertFastTables CertB5Tables CertDomMS0 CertCase1 CertCase2P0 CertCase2P1 CertCase2P2 CertCase2P3 CertTT3LongTreesS3 CertTT3LongTreesAux CertTT3LongInit CertTT3LongS3P0 CertTT3LongS3P1 CertTT3LongS3P2 CertTT3LongS3P3 CertTT3LongS3P4 CertTT3LongS3P5 CertTT3LongS3P6 CertTT3LongS3P7 CertTT3LongMatch CertTT3LongBases
+TT5Check | 8 | IETCheck TreeCheck
+TauSync | 21 | B5Sync CertTauSync
+Tournaments | 20 | Morphisms
+TreeCheck | 2 | -
+TreeCore | 29 | Tournaments TreeCheck
+Verify | 0 | -
+VerifyDraft2 | 0 | MaxLean
+VerifyMaxLean | 0 | MaxLean
+total | 616 | -

@@ -56,9 +56,11 @@ MARGIN_MAX = 5  # synchronization search range for the margin r
 SYNC_MAX = 30  # synchronization search range for the length m
 
 PROOFS_LOG = 'checks/proofs_r17.out'
+PROVER2_RECORD = 'checks/prover2_design.out'
 THRESHOLD_LOG = 'checks/threshold.out'
 COLOURS_LOG = 'checks/colours.out'
 LEAN_RECEIPT = 'checks/lean-receipt.json'
+LEAN_IMPORTS = 'checks/lean_imports.out'
 TRUST = 'trust-boundary.json'
 
 
@@ -424,6 +426,32 @@ def parse_proofs(text: str) -> dict[str, object]:
     return out
 
 
+def parse_prover2(text: str) -> tuple[int, list[int]]:
+    """Length from which Prover 2 calls a value long, and its state counts."""
+    long_len = int(re.search(r'all of (\d+)\s+letters or more', text)[1])
+    states = re.findall(r'\(([\d,]+)\s+states\)', text)
+    return long_len, [int(s.replace(',', '')) for s in states]
+
+
+def parse_imports(text: str) -> tuple[dict[str, int], dict[str, list[str]]]:
+    """Audited declarations and public imports of each Lean module."""
+    rows = [line.split(' | ') for line in text.splitlines()[1:]]
+    return ({name: int(count) for name, count, _ in rows},
+            {name: used.replace('-', '').split() for name, _, used in rows})
+
+
+def import_closure(imports: dict[str, list[str]], root: str) -> set[str]:
+    """The module `root` and everything it imports publicly."""
+    seen: set[str] = set()
+    todo = [root]
+    while todo:
+        name = todo.pop()
+        if name not in seen:
+            seen.add(name)
+            todo += imports[name]
+    return seen
+
+
 def parse_threshold(text: str) -> dict[str, object]:
     """Parse the archived tree, deletion and growth log."""
     out: dict[str, object] = {}
@@ -713,7 +741,8 @@ def emit_direct(e: Emitter) -> None:
            note='xyx-pairs in U[0..500]')
 
 
-def emit_external(e: Emitter, proofs: dict, colours: dict) -> None:
+def emit_external(e: Emitter, proofs: dict, colours: dict,
+                  prover2: tuple[int, list[int]]) -> None:
     """Archived external provers, direct searches and colourings."""
     states, freezes, dead, desubs = proofs['p1']
     parts, closed, cert_states = proofs['checker']
@@ -744,6 +773,10 @@ def emit_external(e: Emitter, proofs: dict, colours: dict) -> None:
     e.emit('p2_tt3', lemma3[0][0], note='Prover 2 long TT3 states')
     e.emit('p2_c3', lemmac[0][0], note='Prover 2 long C3 states')
     e.emit('p2_tt5', main[0][0], note='Prover 2 TT5 states')
+    long_from, design_states = prover2
+    e.check('p2_design_states', design_states == [
+        lemma3[0][0], lemmac[0][0], main[0][0]])
+    e.emit('p2_long', long_from, note='length from which a value is long')
     t5 = proofs['t5']
     e.check('t5_all_avoided', all(h == 0 for _, _, h in t5))
     e.emit('t5_count', len(t5), note='5-vertex tournaments run')
@@ -788,12 +821,20 @@ def emit_external(e: Emitter, proofs: dict, colours: dict) -> None:
     e.emit('col_ctrl_max', max(controls), note='most control colours')
 
 
-def emit_lean(e: Emitter, receipt: dict, trust: dict) -> None:
+def emit_lean(e: Emitter, receipt: dict, trust: dict,
+              modules: tuple[dict, dict]) -> None:
     """Lean receipt and claim-ledger counts."""
     e.check('lean_receipt_pass', receipt['status'] == 'PASS'
             and not receipt['allow_native_decide'])
     e.emit('lean_decls', receipt['declarations_verified'],
            note='axiom-audited declarations')
+    count, imports = modules
+    total = count.pop('total')
+    e.check('lean_module_total', total == sum(count.values())
+            == receipt['declarations_verified'])
+    e.emit('lean_tt5_decls',
+           sum(count[m] for m in import_closure(imports, 'TT5Avoid')),
+           note='audited declarations in TT5Avoid and its public imports')
     e.emit('lean_files', receipt['source_files'], note='Lean source files')
     g11 = g11_counts(trust)
     e.emit_ratio('lean_main', *g11['main'], note='main results in Lean')
@@ -817,8 +858,8 @@ def main() -> None:
     emit_prefixes(e, found['window'])
     emit_trees(e, threshold)
     emit_direct(e)
-    emit_external(e, proofs, colours)
-    emit_lean(e, receipt, trust)
+    emit_external(e, proofs, colours, parse_prover2(read(PROVER2_RECORD)))
+    emit_lean(e, receipt, trust, parse_imports(read(LEAN_IMPORTS)))
     e.save()
 
 

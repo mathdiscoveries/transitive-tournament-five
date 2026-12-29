@@ -1,0 +1,17 @@
+What Prover 2 (fdesc.py, "the falsifier's prover") was run on. Quoted from the
+report of November 23, 2026 on these runs; [...] marks an omission. The states
+and outcomes of the runs are in proofs_r17.out. "Long" means 16 letters or more.
+
+- Two lemmas: U has no three pairwise related factors, all of 16
+  letters or more, arranged as TT3 (83,061 states) or as C3
+  (107,485 states).
+- Then TT5 with at most two long blocks (50,110 states).
+
+All three ended AVOIDED, and the reviewer reran all three with the
+program copied unchanged [...]: equal counts. A plain run without the
+lemmas was paused at 578,719 states with no hit.
+
+[...] Any three points of a tournament form TT3
+or C3. So by the two lemmas, at most two of the five blocks can have
+16 letters or more, and the main run may refuse states with three
+long blocks.

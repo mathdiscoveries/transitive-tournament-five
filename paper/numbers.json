@@ -332,6 +332,11 @@
     },
     {
       "detail": "",
+      "name": "p2_design_states",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "t5_all_avoided",
       "ok": true
     },
@@ -363,6 +368,11 @@
     {
       "detail": "",
       "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_module_total",
       "ok": true
     }
   ],
@@ -940,6 +950,15 @@
       "tex": "4 of 4",
       "word": null
     },
+    "lean_tt5_decls": {
+      "auxiliary": false,
+      "key": "lean_tt5_decls",
+      "note": "audited declarations in TT5Avoid and its public imports",
+      "ratio": null,
+      "raw": "390",
+      "tex": "390",
+      "word": "three hundred ninety"
+    },
     "p1_dead": {
       "auxiliary": false,
       "key": "p1_dead",
@@ -984,6 +1003,15 @@
       "raw": "107485",
       "tex": "107{,}485",
       "word": "one hundred seven thousand four hundred eighty-five"
+    },
+    "p2_long": {
+      "auxiliary": false,
+      "key": "p2_long",
+      "note": "length from which a value is long",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
     },
     "p2_tt3": {
       "auxiliary": false,
