@@ -227,6 +227,11 @@
     },
     {
       "detail": "",
+      "name": "bigram_coverage",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "u_not_h12_or_c",
       "ok": true
     },
@@ -312,7 +317,7 @@
     },
     {
       "detail": "",
-      "name": "checker_certifies_p1",
+      "name": "checker_matches_state_and_freeze_totals",
       "ok": true
     },
     {
@@ -347,6 +352,16 @@
     },
     {
       "detail": "",
+      "name": "ctrl_classic_paired",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ctrl_nar_paired",
+      "ok": true
+    },
+    {
+      "detail": "",
       "name": "lean_receipt_pass",
       "ok": true
     }
@@ -358,6 +373,11 @@
       "raw": "8"
     },
     {
+      "key": "compare_len",
+      "note": "input_param: comparison length",
+      "raw": "24"
+    },
+    {
       "key": "direct_len",
       "note": "input_param: search window",
       "raw": "500"
@@ -366,6 +386,11 @@
       "key": "fac_len",
       "note": "input_param: factor length bound",
       "raw": "52"
+    },
+    {
+      "key": "sync_limit",
+      "note": "input_param: strict window limit",
+      "raw": "30"
     },
     {
       "key": "tt5_cap",
@@ -581,6 +606,33 @@
       "raw": "4",
       "tex": "4",
       "word": "four"
+    },
+    "compare_len": {
+      "auxiliary": false,
+      "key": "compare_len",
+      "note": "input_param: comparison length",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "ctrl_classic": {
+      "auxiliary": false,
+      "key": "ctrl_classic",
+      "note": "prefix length for Thue-Morse and Fibonacci",
+      "ratio": null,
+      "raw": "300",
+      "tex": "300",
+      "word": "three hundred"
+    },
+    "ctrl_nar": {
+      "auxiliary": false,
+      "key": "ctrl_nar",
+      "note": "prefix length for alpha(nar) and beta(nar)",
+      "ratio": null,
+      "raw": "500",
+      "tex": "500",
+      "word": "five hundred"
     },
     "del_count": {
       "auxiliary": false,
@@ -1076,6 +1128,15 @@
       "raw": "7",
       "tex": "7",
       "word": "seven"
+    },
+    "sync_limit": {
+      "auxiliary": false,
+      "key": "sync_limit",
+      "note": "input_param: strict window limit",
+      "ratio": null,
+      "raw": "30",
+      "tex": "30",
+      "word": "thirty"
     },
     "t4_max": {
       "auxiliary": false,

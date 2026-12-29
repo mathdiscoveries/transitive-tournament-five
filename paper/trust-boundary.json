@@ -1,24 +1,24 @@
 {
   "schema_version": 2,
-  "paper_title": "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT5",
+  "paper_title": "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
     "leandir": "lean",
     "target": "XYXAvoid",
     "root_module": "XYXAvoid",
-    "verify_file": "XYXAvoid/VerifyDraft2.lean",
-    "axioms_out": "XYXAvoid/axioms-draft2.out",
-    "receipt_json": "XYXAvoid/receipt-draft2.json",
+    "verify_file": "XYXAvoid/Verify.lean",
+    "axioms_out": "XYXAvoid/axioms.out",
+    "receipt_json": "XYXAvoid/receipt.json",
     "allow_native_decide": false,
     "allow_partial_in_helpers": false,
     "require_full_verify_coverage": false,
     "closure_hashes": {
       "XYXAvoid.lean": "c942acaf2339573d0bff32f235c4df2839e8c9319794d4ea7928dcaeef11afe7",
-      "XYXAvoid/B5IET.lean": "78e395fc16e5edc0ef10c1615f1d6dfa325bcda4a81d506eabdda91208c170b7",
-      "XYXAvoid/B5Sync.lean": "e1313aaf60262e6428f02d192b6011fb0354d6ad618d22720e4f94136e7e7965",
-      "XYXAvoid/Basic.lean": "11a752462262812cf1548bf9a9c09c838058242e2dbad3b265e9dab49e61eece",
-      "XYXAvoid/Census.lean": "e442ee01df959aeed44db4b10ac6e0c0787c8b8b9cd83c950fcf85cb5a12b4e0",
+      "XYXAvoid/B5IET.lean": "a059d7699242495d4863f2708b292654237453f4c941584aeec121dce398b471",
+      "XYXAvoid/B5Sync.lean": "f31fae46f6a71188016c9becad0b3a1345a2e78db215a050004d251aa27c2768",
+      "XYXAvoid/Basic.lean": "cc0cd336dfbc87af87d7bfa7dc82b6ee018e6b8c50f454934a29322e1d8c4e01",
+      "XYXAvoid/Census.lean": "2324bec1555d2ef6b0b2f82ac3029087e8c7dc9b255c15de144a447678dfb1fc",
       "XYXAvoid/CertB5SSols.lean": "a1885b7f307ce0984d3c91940687645e0574462d4b026b9abd66ea73377a9e82",
       "XYXAvoid/CertB5SSolsP0.lean": "86a3e1e2e9bb5fe8b655c77d75e142f6cd3a3aca0e3f8e4eeea83f64f4ed94b6",
       "XYXAvoid/CertB5SSolsP1.lean": "9ca93f226da26ad457c06c1da861977e7bda8d2b906aacc64597b4a66f2d1fe1",
@@ -84,26 +84,3007 @@
       "XYXAvoid/CertTT5M24P1.lean": "3334c5689fed77b8f998e009d90558be70250ab5879e16b72a0ef5965bbc5bbe",
       "XYXAvoid/CertTT5M24P2.lean": "09fb01efafc17f854bc2eec9d4bd1369267f2082042b9bdc53aeea740ca3873d",
       "XYXAvoid/CertTauSync.lean": "a82ccac858686272b1bb9882184810e6c3f6626d4576bcea1db02ae02c6dbf0c",
-      "XYXAvoid/Descent.lean": "079b3efefcf5feb2f5199eca9b30b10b044ccfbe78e522e7333e0722fce71192",
-      "XYXAvoid/FastChecks.lean": "454d97c450f72e164675450ac0e0f3747d2028f872a01153af76d8bef9791478",
-      "XYXAvoid/IETCheck.lean": "614c5b17310e426cc8e07df155eb85fdbc7288eb9f50d075efa56cdd58baf3ab",
-      "XYXAvoid/MaxLean.lean": "481ec1e8e723cd5cb5ee38a183b98b6caf70d5af4bce7f159a2759c62f6c9b8c",
-      "XYXAvoid/Morphisms.lean": "9c7bf7686c1e95820be0196b5232d3ddea9c5ad255f0d52415e3410d11b887d1",
-      "XYXAvoid/PropTT4Min.lean": "ad5125b554b0d923a1f20e24ee0196da067375c16d9204de80909f33f3acaa52",
+      "XYXAvoid/Descent.lean": "bd67c064981471a51bf1abc97915afe1ff982741099f928a7d661148b182c289",
+      "XYXAvoid/FastChecks.lean": "606fcbd13f59de4c39952563e5e470c4fa62d8ef3d12f7ae4a26e2f41b2db451",
+      "XYXAvoid/IETCheck.lean": "45f7a8be0e7a2d58012b6ddf503944cd7e2cb72f4be9143125f66b0054ab96a0",
+      "XYXAvoid/MaxLean.lean": "d0179cdd44e16faeaf7616f54b0673c0aab20fb360c20223194a9fee9eee7f8f",
+      "XYXAvoid/Morphisms.lean": "f64d7b810331f0ade9c6a6431d4da921ca9d4481d913efd567b0e5c6af4a8fb1",
+      "XYXAvoid/PropTT4Min.lean": "eec145cd5d0236e42c8d19a9628cd11bf212568da4eb251322284a04cd02a62c",
       "XYXAvoid/SharpCert.lean": "84544503b8388397c4ac502f6d09f64fbe586468331a1df1b7ce552e0a8e4f45",
-      "XYXAvoid/SharpCheck.lean": "6f3d6d0cd0a71fd45801478b8b759c4888d0cd0ee66653ac146031572a027192",
-      "XYXAvoid/SharpCore.lean": "014c4abffa1512850f865d90bddd40e100301f05e971e5dfe448279c6572dc14",
-      "XYXAvoid/TT5Avoid.lean": "3cc24be48757b5771ab8b6f0ef8d8fa662e36e37baadad7239736dbcbd9d7835",
-      "XYXAvoid/TT5Check.lean": "9e15d259872ae4796500717fb76960c6aa9e2c9a2b0313934a9569b2b2dcf1ea",
-      "XYXAvoid/TauSync.lean": "f7cf9ffdc8a77bd9ba4ce32abb31ca2041c6172e5e1e4cd6670511d76cbb1489",
-      "XYXAvoid/Tournaments.lean": "48591a9f4aeff1c0f605f44c37d5838b71136f07d502743a8dc39a7451e25cf4",
-      "XYXAvoid/TreeCheck.lean": "ec351231fc8fc2bcaab5a9aa3d2603fcd1b6f4662fdce4908174f7acd1f5749f",
-      "XYXAvoid/TreeCore.lean": "c2f77f40480e68cb0c9eff7dbdd09905fc071754d16d1b418813739c0ac6e58a"
+      "XYXAvoid/SharpCheck.lean": "639870c929b41af33beaa1fc1c64cca5a20f84b8ed1f6f08503c98ba54a0d59e",
+      "XYXAvoid/SharpCore.lean": "1ce13216f6f68899df10fd371afb96cb1e5235dc0b7ef8bed201d858ccaa4928",
+      "XYXAvoid/TT5Avoid.lean": "bd790f5fbe43eba91230ff069b164e9469f926b724f495e77b8617b820c6fab6",
+      "XYXAvoid/TT5Check.lean": "52d0056d996e434ec41b1198acc888e41e22e90357c156d3788804577b580cb1",
+      "XYXAvoid/TauSync.lean": "1a8e06600d5f1db2d4bb9bdf8a5a1e7b1c99da687ef6b3f512d2169d1582c9e5",
+      "XYXAvoid/Tournaments.lean": "663dcde0fee5723dc3bd41ee1049d5b3f08bf28239afccc86db7122e3c6bdeb8",
+      "XYXAvoid/TreeCheck.lean": "af83fe90282da175f193d8cc832445cf51e979378ab14c71c57b48ce56f2ab92",
+      "XYXAvoid/TreeCore.lean": "b925c306348ae4867f3981c97bd0be4b2d50d31b9cacf47cef2bbada9f27d790"
     },
     "config_hashes": {
       "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
       "lake-manifest.json": "53b9d2d95e70fa1116dfd7fbe8c3f886e3ba74cf9ce87caf3f6b4edbb38d9019",
       "lakefile_stanzas": "54afb07b226a1d0445f60b7dd070ee962e0b5715c309cf0f56cebf8d9241df2c"
+    },
+    "closure_code_signatures": {
+      "XYXAvoid.lean": {
+        "code_sha256": "2e2690683bbff62aeca1e576daacdec38fee371c3d27beacf39a63705df047f1",
+        "code_lines": 7,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/B5IET.lean": {
+        "code_sha256": "60e98dcca9ed0d4d6158805958294cc82a0926fa82545d54a531a0a76239d954",
+        "code_lines": 1514,
+        "doc_slots": [
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            89,
+            false,
+            "mod_doc"
+          ],
+          [
+            332,
+            false,
+            "mod_doc"
+          ],
+          [
+            404,
+            false,
+            "decl_doc"
+          ],
+          [
+            430,
+            false,
+            "decl_doc"
+          ],
+          [
+            476,
+            false,
+            "decl_doc"
+          ],
+          [
+            484,
+            false,
+            "decl_doc"
+          ],
+          [
+            486,
+            false,
+            "decl_doc"
+          ],
+          [
+            524,
+            false,
+            "decl_doc"
+          ],
+          [
+            631,
+            false,
+            "decl_doc"
+          ],
+          [
+            643,
+            false,
+            "decl_doc"
+          ],
+          [
+            653,
+            false,
+            "mod_doc"
+          ],
+          [
+            703,
+            false,
+            "decl_doc"
+          ],
+          [
+            710,
+            false,
+            "decl_doc"
+          ],
+          [
+            716,
+            false,
+            "decl_doc"
+          ],
+          [
+            788,
+            false,
+            "decl_doc"
+          ],
+          [
+            828,
+            false,
+            "decl_doc"
+          ],
+          [
+            877,
+            false,
+            "decl_doc"
+          ],
+          [
+            918,
+            false,
+            "mod_doc"
+          ],
+          [
+            1282,
+            false,
+            "mod_doc"
+          ],
+          [
+            1282,
+            false,
+            "decl_doc"
+          ],
+          [
+            1291,
+            false,
+            "decl_doc"
+          ],
+          [
+            1317,
+            false,
+            "decl_doc"
+          ],
+          [
+            1321,
+            false,
+            "decl_doc"
+          ],
+          [
+            1359,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/B5Sync.lean": {
+        "code_sha256": "b09787559b8abe9d1a7406669c3f94a040f2e77155ab18ac39597fdbafe916b1",
+        "code_lines": 1117,
+        "doc_slots": [
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "mod_doc"
+          ],
+          [
+            255,
+            false,
+            "mod_doc"
+          ],
+          [
+            339,
+            false,
+            "decl_doc"
+          ],
+          [
+            435,
+            false,
+            "decl_doc"
+          ],
+          [
+            569,
+            false,
+            "mod_doc"
+          ],
+          [
+            569,
+            false,
+            "decl_doc"
+          ],
+          [
+            587,
+            false,
+            "decl_doc"
+          ],
+          [
+            618,
+            false,
+            "decl_doc"
+          ],
+          [
+            662,
+            false,
+            "decl_doc"
+          ],
+          [
+            807,
+            false,
+            "mod_doc"
+          ],
+          [
+            853,
+            false,
+            "decl_doc"
+          ],
+          [
+            864,
+            false,
+            "decl_doc"
+          ],
+          [
+            869,
+            false,
+            "decl_doc"
+          ],
+          [
+            873,
+            false,
+            "mod_doc"
+          ],
+          [
+            1088,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/Basic.lean": {
+        "code_sha256": "558621273ab659f18ceffda34b860b2ae60cee40ea1474171322b669b52bc1f0",
+        "code_lines": 277,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            76,
+            false,
+            "decl_doc"
+          ],
+          [
+            87,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            142,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            148,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "decl_doc"
+          ],
+          [
+            173,
+            false,
+            "decl_doc"
+          ],
+          [
+            175,
+            false,
+            "decl_doc"
+          ],
+          [
+            177,
+            false,
+            "decl_doc"
+          ],
+          [
+            179,
+            false,
+            "decl_doc"
+          ],
+          [
+            181,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "mod_doc"
+          ],
+          [
+            198,
+            false,
+            "decl_doc"
+          ],
+          [
+            216,
+            false,
+            "decl_doc"
+          ],
+          [
+            225,
+            false,
+            "decl_doc"
+          ],
+          [
+            231,
+            false,
+            "mod_doc"
+          ],
+          [
+            231,
+            false,
+            "decl_doc"
+          ],
+          [
+            236,
+            false,
+            "decl_doc"
+          ],
+          [
+            241,
+            false,
+            "decl_doc"
+          ],
+          [
+            244,
+            false,
+            "decl_doc"
+          ],
+          [
+            248,
+            false,
+            "decl_doc"
+          ],
+          [
+            251,
+            false,
+            "decl_doc"
+          ],
+          [
+            254,
+            false,
+            "decl_doc"
+          ],
+          [
+            257,
+            false,
+            "mod_doc"
+          ],
+          [
+            257,
+            false,
+            "decl_doc"
+          ],
+          [
+            260,
+            false,
+            "decl_doc"
+          ],
+          [
+            266,
+            false,
+            "decl_doc"
+          ],
+          [
+            269,
+            false,
+            "decl_doc"
+          ],
+          [
+            272,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/Census.lean": {
+        "code_sha256": "5cbe48548d22097f9e6ecbc83d42be200ee37e711984978cea79b098877ced49",
+        "code_lines": 1341,
+        "doc_slots": [
+          [
+            13,
+            false,
+            "mod_doc"
+          ],
+          [
+            16,
+            false,
+            "decl_doc"
+          ],
+          [
+            41,
+            false,
+            "decl_doc"
+          ],
+          [
+            122,
+            false,
+            "decl_doc"
+          ],
+          [
+            123,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "decl_doc"
+          ],
+          [
+            269,
+            false,
+            "decl_doc"
+          ],
+          [
+            283,
+            false,
+            "decl_doc"
+          ],
+          [
+            306,
+            false,
+            "decl_doc"
+          ],
+          [
+            309,
+            false,
+            "decl_doc"
+          ],
+          [
+            323,
+            false,
+            "decl_doc"
+          ],
+          [
+            329,
+            false,
+            "decl_doc"
+          ],
+          [
+            333,
+            false,
+            "decl_doc"
+          ],
+          [
+            339,
+            false,
+            "decl_doc"
+          ],
+          [
+            365,
+            false,
+            "decl_doc"
+          ],
+          [
+            397,
+            false,
+            "decl_doc"
+          ],
+          [
+            408,
+            false,
+            "decl_doc"
+          ],
+          [
+            418,
+            false,
+            "decl_doc"
+          ],
+          [
+            421,
+            false,
+            "decl_doc"
+          ],
+          [
+            427,
+            false,
+            "decl_doc"
+          ],
+          [
+            429,
+            false,
+            "decl_doc"
+          ],
+          [
+            440,
+            false,
+            "decl_doc"
+          ],
+          [
+            500,
+            false,
+            "decl_doc"
+          ],
+          [
+            533,
+            false,
+            "decl_doc"
+          ],
+          [
+            553,
+            false,
+            "decl_doc"
+          ],
+          [
+            566,
+            false,
+            "decl_doc"
+          ],
+          [
+            583,
+            false,
+            "decl_doc"
+          ],
+          [
+            616,
+            false,
+            "decl_doc"
+          ],
+          [
+            725,
+            false,
+            "decl_doc"
+          ],
+          [
+            727,
+            false,
+            "decl_doc"
+          ],
+          [
+            737,
+            false,
+            "decl_doc"
+          ],
+          [
+            740,
+            false,
+            "decl_doc"
+          ],
+          [
+            742,
+            false,
+            "decl_doc"
+          ],
+          [
+            750,
+            false,
+            "decl_doc"
+          ],
+          [
+            797,
+            false,
+            "decl_doc"
+          ],
+          [
+            812,
+            false,
+            "decl_doc"
+          ],
+          [
+            820,
+            false,
+            "decl_doc"
+          ],
+          [
+            829,
+            false,
+            "decl_doc"
+          ],
+          [
+            831,
+            false,
+            "decl_doc"
+          ],
+          [
+            851,
+            false,
+            "decl_doc"
+          ],
+          [
+            853,
+            false,
+            "decl_doc"
+          ],
+          [
+            900,
+            false,
+            "decl_doc"
+          ],
+          [
+            902,
+            false,
+            "decl_doc"
+          ],
+          [
+            972,
+            false,
+            "decl_doc"
+          ],
+          [
+            1000,
+            false,
+            "mod_doc"
+          ],
+          [
+            1014,
+            false,
+            "decl_doc"
+          ],
+          [
+            1023,
+            false,
+            "decl_doc"
+          ],
+          [
+            1045,
+            false,
+            "decl_doc"
+          ],
+          [
+            1047,
+            false,
+            "decl_doc"
+          ],
+          [
+            1049,
+            false,
+            "decl_doc"
+          ],
+          [
+            1051,
+            false,
+            "decl_doc"
+          ],
+          [
+            1055,
+            false,
+            "decl_doc"
+          ],
+          [
+            1098,
+            false,
+            "decl_doc"
+          ],
+          [
+            1105,
+            false,
+            "decl_doc"
+          ],
+          [
+            1107,
+            false,
+            "decl_doc"
+          ],
+          [
+            1148,
+            false,
+            "decl_doc"
+          ],
+          [
+            1175,
+            false,
+            "decl_doc"
+          ],
+          [
+            1177,
+            false,
+            "decl_doc"
+          ],
+          [
+            1206,
+            false,
+            "decl_doc"
+          ],
+          [
+            1210,
+            false,
+            "decl_doc"
+          ],
+          [
+            1229,
+            false,
+            "decl_doc"
+          ],
+          [
+            1236,
+            false,
+            "decl_doc"
+          ],
+          [
+            1242,
+            false,
+            "decl_doc"
+          ],
+          [
+            1266,
+            false,
+            "mod_doc"
+          ],
+          [
+            1266,
+            false,
+            "decl_doc"
+          ],
+          [
+            1296,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSols.lean": {
+        "code_sha256": "67d5e378a34b0563ad559753f0c524462aeaf265df55d1803afc1e7b5444749a",
+        "code_lines": 9,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSolsP0.lean": {
+        "code_sha256": "d297a8c39a6beb8ca230885bd35702c8e44568f189bd1efd3c50ff691be69bef",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSolsP1.lean": {
+        "code_sha256": "be63eb336cc2f995c4a5038097bbb44a5d4afcbbe94720661fb3de63693321c9",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSolsP2.lean": {
+        "code_sha256": "f9002bceba2fe5487fcb9538b626a1a7d8be43207eeaf3c1699f98cf7493ea25",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSolsP3.lean": {
+        "code_sha256": "9e7e46668a25c42fffa8da1e863437ef2397ff7b870f691a5b9ad779a1b69efe",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SSolsTree.lean": {
+        "code_sha256": "0fbf4d0c727ab2a5ca144363a200d1756795db86496560e47390b3be9a2524d8",
+        "code_lines": 1033,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5SqFree.lean": {
+        "code_sha256": "31f609a4725407ed42002667105cf637e35b55d872419b23bd70dd300818a94d",
+        "code_lines": 92,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertB5Tables.lean": {
+        "code_sha256": "0c9dd1a886a22fc2911d5c14c1ae675a72a629f25d7d33b2ad85cd35623070cf",
+        "code_lines": 287,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertCase1.lean": {
+        "code_sha256": "810864e20915db2afdbc04c26a39f5bf54679d5d707a0ca73b0dbd9fbfaaa4ad",
+        "code_lines": 43,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertCase2P0.lean": {
+        "code_sha256": "918fc7a6e58af82cf798d2abd541561e7d8a6bfd698a86933b7a4d2181b9e3e6",
+        "code_lines": 40,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertCase2P1.lean": {
+        "code_sha256": "3b9326a6f2b427f4d027e6c44a89bb28a0778984f0a2b45b4d0d218dfb676695",
+        "code_lines": 38,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertCase2P2.lean": {
+        "code_sha256": "a5c29d6fb41f7745ce3317ab73df0b00223ba146e518e1d526ea7096f6bf8e5a",
+        "code_lines": 38,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertCase2P3.lean": {
+        "code_sha256": "04089d520460a4b6c54903d0e1c3328ca3a5800452f2d6bfbc13f334522e83ac",
+        "code_lines": 39,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0.lean": {
+        "code_sha256": "f86f047e8ff1a9146397810f82de0d0cf3ff126d14f9803ea4ac52719bcdfd59",
+        "code_lines": 9,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0P0.lean": {
+        "code_sha256": "1ac6c22826381f14c611d65e0dd29b618913fa351ed83af9e6ee2e8f67d87426",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0P1.lean": {
+        "code_sha256": "fcb5be75d1b3f3cb68968d1beb1575d5bb5cf393a2858a5f7a71e056e1ad660a",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0P2.lean": {
+        "code_sha256": "ef9bb72d854b5c1da66a38caaea98dd66de708f881283cbdcb83fe9060ffe62e",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0P3.lean": {
+        "code_sha256": "7fd650794e5f286bf14bb4af9cacf5db88d27ed9b63c4566dbe4afcbadef9b70",
+        "code_lines": 27,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertDomMS0Tree.lean": {
+        "code_sha256": "f76a5cc9e1580b0ff509a30b60e29e946b98f2bc9ed6a9faa00f97af2af3babf",
+        "code_lines": 8351,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertFastTables.lean": {
+        "code_sha256": "d47ba664bf4ac6804382de6155fc89543a05aefb6ed4aa0b97201fe3a80a6222",
+        "code_lines": 612,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBC0.lean": {
+        "code_sha256": "77e93d6eb2836044b4e131193887594bfc943809300950de125abee148533c00",
+        "code_lines": 5012,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBaseBC0A.lean": {
+        "code_sha256": "ee722a47388fd512df499c33798eb902492dc3cc6ef214a0f594bab06b82d72f",
+        "code_lines": 34,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBaseBC0B.lean": {
+        "code_sha256": "93d56d03693cc84b0abeecf52aa3988ef950b9d8709e5a4bf7538d6f69f28f9c",
+        "code_lines": 34,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBaseBr6.lean": {
+        "code_sha256": "1b4949c69f9eb18a6ce873d4de1b84454f88bf033453ffb1d609cb005f8dd44b",
+        "code_lines": 37,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBaseS2.lean": {
+        "code_sha256": "8781d246b9860bc8a7fced9f5ecf0ca98c183fbbea51b3660b5c247a1d944aed",
+        "code_lines": 46,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBases.lean": {
+        "code_sha256": "f479d1c1cba2767c6b1e658f7535ffdbdca92b68c142f42bbd352c4275cec373",
+        "code_lines": 9,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongBr6.lean": {
+        "code_sha256": "5ab44499224b1f520a182f6124683dd9c26acb389750c61cc93173b3d88dcff5",
+        "code_lines": 3537,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongInit.lean": {
+        "code_sha256": "9072d93b0d6960242d3378bc0b22112dce0056ca2f8ab919f95ca143eb68ca91",
+        "code_lines": 73,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongMatch.lean": {
+        "code_sha256": "9a4adb8f3469d7c97157854f6463a7a5c9dd64e1cd27e58c788f958d26cf887b",
+        "code_lines": 21,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS2.lean": {
+        "code_sha256": "0884807ce0d736c1820973d6e25582299bb399fd4cb3b58a9544035760867533",
+        "code_lines": 2490,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P0.lean": {
+        "code_sha256": "b72586b2ca2a29bfe84fd4eac26221753c8c545bae5d5ae89fd3509532b0a482",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P1.lean": {
+        "code_sha256": "a16491a4ce087e560d619c032a4b9b3550349b34d93195ac193dab8ea15cf47a",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P2.lean": {
+        "code_sha256": "d414f3dd368f2699c79c95170418efc27c7107b74bc6e5ff01ffa159b9cd0905",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P3.lean": {
+        "code_sha256": "565d99faf478341520af57b7b37d7805a639d19eef78c2ba16b908eb198c150b",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P4.lean": {
+        "code_sha256": "2f880aae25d2799fba8475a536ef5f29de136b13b390c66518a701cb3571aec0",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P5.lean": {
+        "code_sha256": "a61af48153699088717312c39f671c75168ab7e0b0e11b180c57544380262294",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P6.lean": {
+        "code_sha256": "762d6506679c20965a4842517686a8fb48426ba44686e1d18884f3b08576b991",
+        "code_lines": 1179,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongS3P7.lean": {
+        "code_sha256": "33705ef2a78e4ce4d0c1b9e605c6bc06f8c7d2f21959119dc7f1a0cb7d1b76aa",
+        "code_lines": 1173,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongTreesAux.lean": {
+        "code_sha256": "9d95b8e7a1d336f129ebc9b4cde9eb0fea68af637da52c80c00abaea937af536",
+        "code_lines": 8,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT3LongTreesS3.lean": {
+        "code_sha256": "511e9ff33db0b7625fa32f100af17e555ab4bcea9a5ac65619654d4db303de8f",
+        "code_lines": 299,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT4P0.lean": {
+        "code_sha256": "a64b758a59ff6e222bfd67a0df79d4d15a812c67ce4f11d21e389b5489d9675f",
+        "code_lines": 868,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT4P1.lean": {
+        "code_sha256": "cd4065424ece5edc2292fa33f15fe5547153f737d32e55f7fe067e6246adbd4e",
+        "code_lines": 779,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT4P2.lean": {
+        "code_sha256": "05e7a5ea54d24a3d1bc076fa629e55d8eb77fe989ff87188efebb8c34265cba2",
+        "code_lines": 543,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M02P0.lean": {
+        "code_sha256": "cb8e4124da2f90754465f9b7b0dcbb75a187ec543f007bd627d50929d3611023",
+        "code_lines": 1117,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M02P1.lean": {
+        "code_sha256": "e9d465844c45bf0bb74b29ca11855ce14d77c1ae9d842e9bb94cec7299f3a917",
+        "code_lines": 973,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M02P2.lean": {
+        "code_sha256": "0c2417557b6200041db9e5db5482a6f058f2f5c9c0522e2781bd1167926fa087",
+        "code_lines": 720,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M03P0.lean": {
+        "code_sha256": "2772465916683068599ca55e99f3751d05592685e2b6049e2ba6b546679edf9c",
+        "code_lines": 1342,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M03P1.lean": {
+        "code_sha256": "c3981284be0e1206b534bfbd8ef57cbc28d9587332a0d021f6d118d967018b9d",
+        "code_lines": 1100,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M03P2.lean": {
+        "code_sha256": "761d88d6aea8635d76c6790a9aa946b033b9163bbf0d008442ed3b25d408fd08",
+        "code_lines": 817,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P0.lean": {
+        "code_sha256": "3b735e7e4467303687159d6ffdb4b8a0893e7ce8815b6c7f2eb7432f5a8b6dea",
+        "code_lines": 1566,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P1.lean": {
+        "code_sha256": "7269bdc027ea023a31d895f62250a3423a4ae3bcd905bae2f23cf3df39f2acd2",
+        "code_lines": 1480,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P2.lean": {
+        "code_sha256": "b0ca6a3b48a36dc4d9ee1dc76d640e50b9de4fefda6f790f8437a952b656b5cb",
+        "code_lines": 1010,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P3.lean": {
+        "code_sha256": "812b388f374bc1901afcb4a485e6d95b70294450da63dda86b035c4018d9eae0",
+        "code_lines": 1350,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P4.lean": {
+        "code_sha256": "23415152abb470e21607240c96a6cdfa5fc1e84bdd36f5803249cc4bcd84733a",
+        "code_lines": 1887,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M04P5.lean": {
+        "code_sha256": "955b5166ede18bf598c149c99957e5e3b1656dcc57cbfa864530f7285bd21712",
+        "code_lines": 18,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M13P0.lean": {
+        "code_sha256": "8aa79654e066706951fc219643898a29fb2fecfa237c876b3929d50b95a9f44f",
+        "code_lines": 1106,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M13P1.lean": {
+        "code_sha256": "b7930061d8443a81e37a85a65c6740392bcc7b926382876204696a73d7424eac",
+        "code_lines": 917,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M13P2.lean": {
+        "code_sha256": "6b98c0bc5691ae7fe7fbd7d4bc88699d4d132e844275d8673095a057fffbe69b",
+        "code_lines": 651,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M14P0.lean": {
+        "code_sha256": "8174fd14a7a176a0f17d78de3cb7a60e4c584d564df610be7270fc2f6b88b107",
+        "code_lines": 1455,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M14P1.lean": {
+        "code_sha256": "6d035115507d162d7dffc09438d14c357670568ec33b8ef764ecc226f9f7e41f",
+        "code_lines": 1072,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M14P2.lean": {
+        "code_sha256": "ab15a24e0a91ffd42a26a5595ce7d05d427f29c495b88a61f6a81790764c34ad",
+        "code_lines": 877,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M24P0.lean": {
+        "code_sha256": "aaac4f6140559d04fab78de52c9a5f5b26604c1943698428d35ef0ba9a9ec898",
+        "code_lines": 1157,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M24P1.lean": {
+        "code_sha256": "0ae074cef02a213a2250b10c9f86f12f84ca5a526db68ae400e986c76fa8580b",
+        "code_lines": 937,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTT5M24P2.lean": {
+        "code_sha256": "0bfacef19f6139d191c532fd6c5ffdd5f0811235371e1953e8901d1184b50929",
+        "code_lines": 702,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/CertTauSync.lean": {
+        "code_sha256": "4df7e0935fc5038b9a63cb342e9c65aa35e057f90d100b509ca559b4bb388fa0",
+        "code_lines": 1876,
+        "doc_slots": [],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/Descent.lean": {
+        "code_sha256": "8361d6a6d6ca8c8546d3589280feac61b6b52ce9da926902cfd510a5b0c92a99",
+        "code_lines": 367,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            26,
+            false,
+            "decl_doc"
+          ],
+          [
+            60,
+            false,
+            "decl_doc"
+          ],
+          [
+            78,
+            false,
+            "decl_doc"
+          ],
+          [
+            84,
+            false,
+            "decl_doc"
+          ],
+          [
+            97,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            109,
+            false,
+            "decl_doc"
+          ],
+          [
+            119,
+            false,
+            "decl_doc"
+          ],
+          [
+            131,
+            false,
+            "decl_doc"
+          ],
+          [
+            154,
+            false,
+            "decl_doc"
+          ],
+          [
+            187,
+            false,
+            "decl_doc"
+          ],
+          [
+            204,
+            false,
+            "decl_doc"
+          ],
+          [
+            217,
+            false,
+            "decl_doc"
+          ],
+          [
+            228,
+            false,
+            "mod_doc"
+          ],
+          [
+            228,
+            false,
+            "decl_doc"
+          ],
+          [
+            286,
+            false,
+            "decl_doc"
+          ],
+          [
+            306,
+            false,
+            "decl_doc"
+          ],
+          [
+            313,
+            false,
+            "decl_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            325,
+            false,
+            "decl_doc"
+          ],
+          [
+            336,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/FastChecks.lean": {
+        "code_sha256": "d20bf05eaad33f63833c5da2db47964cfed63b5b40cf754a71d9a7c3f25130f1",
+        "code_lines": 428,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            9,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            151,
+            false,
+            "mod_doc"
+          ],
+          [
+            179,
+            false,
+            "decl_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            236,
+            false,
+            "mod_doc"
+          ],
+          [
+            359,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/IETCheck.lean": {
+        "code_sha256": "71d9c48094b1d9ca207799c4c2eb17fac2d4e90f078348e076d3e003206cd0ac",
+        "code_lines": 209,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            3,
+            false,
+            "decl_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            30,
+            false,
+            "decl_doc"
+          ],
+          [
+            32,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            57,
+            false,
+            "decl_doc"
+          ],
+          [
+            90,
+            false,
+            "decl_doc"
+          ],
+          [
+            95,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            112,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            123,
+            false,
+            "decl_doc"
+          ],
+          [
+            161,
+            false,
+            "decl_doc"
+          ],
+          [
+            170,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/MaxLean.lean": {
+        "code_sha256": "0565de0ef278eba400d9fe97f74e0896de90de9de0f1799cd117c6a4eb1dfbfd",
+        "code_lines": 10,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/Morphisms.lean": {
+        "code_sha256": "96d89f090afac21bc1afe745cb71dc7b16aa2668c5d44c0c1ff09851a1a05562",
+        "code_lines": 371,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            68,
+            false,
+            "decl_doc"
+          ],
+          [
+            103,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "mod_doc"
+          ],
+          [
+            144,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "mod_doc"
+          ],
+          [
+            183,
+            false,
+            "decl_doc"
+          ],
+          [
+            193,
+            false,
+            "decl_doc"
+          ],
+          [
+            195,
+            false,
+            "decl_doc"
+          ],
+          [
+            199,
+            false,
+            "decl_doc"
+          ],
+          [
+            205,
+            false,
+            "decl_doc"
+          ],
+          [
+            213,
+            false,
+            "decl_doc"
+          ],
+          [
+            215,
+            false,
+            "decl_doc"
+          ],
+          [
+            217,
+            false,
+            "decl_doc"
+          ],
+          [
+            238,
+            false,
+            "mod_doc"
+          ],
+          [
+            238,
+            false,
+            "decl_doc"
+          ],
+          [
+            246,
+            false,
+            "decl_doc"
+          ],
+          [
+            248,
+            false,
+            "decl_doc"
+          ],
+          [
+            252,
+            false,
+            "decl_doc"
+          ],
+          [
+            258,
+            false,
+            "decl_doc"
+          ],
+          [
+            264,
+            false,
+            "decl_doc"
+          ],
+          [
+            270,
+            false,
+            "decl_doc"
+          ],
+          [
+            276,
+            false,
+            "decl_doc"
+          ],
+          [
+            278,
+            false,
+            "decl_doc"
+          ],
+          [
+            280,
+            false,
+            "decl_doc"
+          ],
+          [
+            282,
+            false,
+            "decl_doc"
+          ],
+          [
+            289,
+            false,
+            "decl_doc"
+          ],
+          [
+            296,
+            false,
+            "mod_doc"
+          ],
+          [
+            315,
+            false,
+            "decl_doc"
+          ],
+          [
+            332,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/PropTT4Min.lean": {
+        "code_sha256": "eaa30d4a6868b19b318be99cb9350439772d95075a26d50e82072f2af8b320d8",
+        "code_lines": 237,
+        "doc_slots": [
+          [
+            31,
+            false,
+            "mod_doc"
+          ],
+          [
+            126,
+            false,
+            "mod_doc"
+          ],
+          [
+            126,
+            false,
+            "decl_doc"
+          ],
+          [
+            130,
+            false,
+            "decl_doc"
+          ],
+          [
+            132,
+            false,
+            "decl_doc"
+          ],
+          [
+            135,
+            false,
+            "mod_doc"
+          ],
+          [
+            145,
+            false,
+            "mod_doc"
+          ],
+          [
+            201,
+            false,
+            "mod_doc"
+          ],
+          [
+            201,
+            false,
+            "decl_doc"
+          ],
+          [
+            209,
+            false,
+            "decl_doc"
+          ],
+          [
+            226,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/SharpCert.lean": {
+        "code_sha256": "82cbd2405ada717b15ec1ea2e97f6daaf54a80fa25a2e33778df3617fc4bc5a8",
+        "code_lines": 89,
+        "doc_slots": [
+          [
+            7,
+            false,
+            "mod_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/SharpCheck.lean": {
+        "code_sha256": "565369569c00fb596c562634090843aafea9fffdf929a6a510149fbf1ea13d15",
+        "code_lines": 131,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            4,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            53,
+            false,
+            "decl_doc"
+          ],
+          [
+            55,
+            false,
+            "decl_doc"
+          ],
+          [
+            71,
+            false,
+            "decl_doc"
+          ],
+          [
+            102,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/SharpCore.lean": {
+        "code_sha256": "6cdcf0b5da6aeeaec92a43539fdf34b233bab5ec5c1566bc0ebd6bb5c1da5db1",
+        "code_lines": 361,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            194,
+            false,
+            "decl_doc"
+          ],
+          [
+            235,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/TT5Avoid.lean": {
+        "code_sha256": "4c7529fcadfe6d09a4b274a21894c4ce04d3718b343835ba13609ee2e42725b7",
+        "code_lines": 2910,
+        "doc_slots": [
+          [
+            30,
+            false,
+            "mod_doc"
+          ],
+          [
+            30,
+            false,
+            "mod_doc"
+          ],
+          [
+            419,
+            false,
+            "mod_doc"
+          ],
+          [
+            419,
+            false,
+            "decl_doc"
+          ],
+          [
+            488,
+            false,
+            "decl_doc"
+          ],
+          [
+            723,
+            false,
+            "decl_doc"
+          ],
+          [
+            785,
+            false,
+            "mod_doc"
+          ],
+          [
+            892,
+            false,
+            "decl_doc"
+          ],
+          [
+            1368,
+            false,
+            "decl_doc"
+          ],
+          [
+            1614,
+            false,
+            "mod_doc"
+          ],
+          [
+            1735,
+            false,
+            "decl_doc"
+          ],
+          [
+            1804,
+            false,
+            "decl_doc"
+          ],
+          [
+            2007,
+            false,
+            "decl_doc"
+          ],
+          [
+            2050,
+            false,
+            "decl_doc"
+          ],
+          [
+            2097,
+            false,
+            "decl_doc"
+          ],
+          [
+            2146,
+            false,
+            "decl_doc"
+          ],
+          [
+            2300,
+            false,
+            "decl_doc"
+          ],
+          [
+            2308,
+            false,
+            "decl_doc"
+          ],
+          [
+            2398,
+            false,
+            "decl_doc"
+          ],
+          [
+            2463,
+            false,
+            "decl_doc"
+          ],
+          [
+            2509,
+            false,
+            "decl_doc"
+          ],
+          [
+            2784,
+            false,
+            "decl_doc"
+          ],
+          [
+            2875,
+            false,
+            "mod_doc"
+          ],
+          [
+            2875,
+            false,
+            "decl_doc"
+          ],
+          [
+            2908,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/TT5Check.lean": {
+        "code_sha256": "b1fb533fe29aa701c4d101cd96520b43a1adb67793ec2b04c67b91f29831a5a3",
+        "code_lines": 893,
+        "doc_slots": [
+          [
+            5,
+            false,
+            "mod_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            17,
+            false,
+            "decl_doc"
+          ],
+          [
+            25,
+            false,
+            "decl_doc"
+          ],
+          [
+            29,
+            false,
+            "decl_doc"
+          ],
+          [
+            33,
+            false,
+            "decl_doc"
+          ],
+          [
+            35,
+            false,
+            "decl_doc"
+          ],
+          [
+            39,
+            false,
+            "decl_doc"
+          ],
+          [
+            44,
+            false,
+            "decl_doc"
+          ],
+          [
+            46,
+            false,
+            "decl_doc"
+          ],
+          [
+            48,
+            false,
+            "mod_doc"
+          ],
+          [
+            100,
+            false,
+            "decl_doc"
+          ],
+          [
+            110,
+            false,
+            "decl_doc"
+          ],
+          [
+            118,
+            false,
+            "decl_doc"
+          ],
+          [
+            120,
+            false,
+            "decl_doc"
+          ],
+          [
+            125,
+            false,
+            "decl_doc"
+          ],
+          [
+            127,
+            false,
+            "decl_doc"
+          ],
+          [
+            129,
+            false,
+            "decl_doc"
+          ],
+          [
+            137,
+            false,
+            "mod_doc"
+          ],
+          [
+            143,
+            false,
+            "mod_doc"
+          ],
+          [
+            162,
+            false,
+            "mod_doc"
+          ],
+          [
+            162,
+            false,
+            "decl_doc"
+          ],
+          [
+            183,
+            false,
+            "decl_doc"
+          ],
+          [
+            226,
+            false,
+            "mod_doc"
+          ],
+          [
+            226,
+            false,
+            "decl_doc"
+          ],
+          [
+            230,
+            false,
+            "decl_doc"
+          ],
+          [
+            249,
+            false,
+            "decl_doc"
+          ],
+          [
+            253,
+            false,
+            "decl_doc"
+          ],
+          [
+            255,
+            false,
+            "decl_doc"
+          ],
+          [
+            275,
+            false,
+            "decl_doc"
+          ],
+          [
+            285,
+            false,
+            "decl_doc"
+          ],
+          [
+            311,
+            false,
+            "mod_doc"
+          ],
+          [
+            311,
+            false,
+            "decl_doc"
+          ],
+          [
+            317,
+            false,
+            "decl_doc"
+          ],
+          [
+            349,
+            false,
+            "decl_doc"
+          ],
+          [
+            378,
+            false,
+            "decl_doc"
+          ],
+          [
+            388,
+            false,
+            "decl_doc"
+          ],
+          [
+            392,
+            false,
+            "decl_doc"
+          ],
+          [
+            411,
+            false,
+            "decl_doc"
+          ],
+          [
+            416,
+            false,
+            "decl_doc"
+          ],
+          [
+            441,
+            false,
+            "decl_doc"
+          ],
+          [
+            462,
+            false,
+            "decl_doc"
+          ],
+          [
+            523,
+            false,
+            "mod_doc"
+          ],
+          [
+            523,
+            false,
+            "decl_doc"
+          ],
+          [
+            526,
+            false,
+            "decl_doc"
+          ],
+          [
+            528,
+            false,
+            "decl_doc"
+          ],
+          [
+            533,
+            false,
+            "decl_doc"
+          ],
+          [
+            538,
+            false,
+            "decl_doc"
+          ],
+          [
+            544,
+            false,
+            "decl_doc"
+          ],
+          [
+            550,
+            false,
+            "decl_doc"
+          ],
+          [
+            553,
+            false,
+            "decl_doc"
+          ],
+          [
+            608,
+            false,
+            "decl_doc"
+          ],
+          [
+            638,
+            false,
+            "decl_doc"
+          ],
+          [
+            641,
+            false,
+            "decl_doc"
+          ],
+          [
+            655,
+            false,
+            "decl_doc"
+          ],
+          [
+            685,
+            false,
+            "decl_doc"
+          ],
+          [
+            774,
+            false,
+            "decl_doc"
+          ],
+          [
+            789,
+            false,
+            "decl_doc"
+          ],
+          [
+            817,
+            false,
+            "decl_doc"
+          ],
+          [
+            832,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/TauSync.lean": {
+        "code_sha256": "517ed75640583ba683cf595dafa81faece8a9cc6cb3fc1f83497f0be57dd7aa7",
+        "code_lines": 736,
+        "doc_slots": [
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "mod_doc"
+          ],
+          [
+            6,
+            false,
+            "decl_doc"
+          ],
+          [
+            59,
+            false,
+            "decl_doc"
+          ],
+          [
+            99,
+            false,
+            "mod_doc"
+          ],
+          [
+            142,
+            false,
+            "decl_doc"
+          ],
+          [
+            146,
+            false,
+            "decl_doc"
+          ],
+          [
+            188,
+            false,
+            "decl_doc"
+          ],
+          [
+            255,
+            false,
+            "decl_doc"
+          ],
+          [
+            260,
+            false,
+            "mod_doc"
+          ],
+          [
+            260,
+            false,
+            "decl_doc"
+          ],
+          [
+            277,
+            false,
+            "decl_doc"
+          ],
+          [
+            308,
+            false,
+            "decl_doc"
+          ],
+          [
+            339,
+            false,
+            "mod_doc"
+          ],
+          [
+            476,
+            false,
+            "decl_doc"
+          ],
+          [
+            561,
+            false,
+            "decl_doc"
+          ],
+          [
+            643,
+            false,
+            "decl_doc"
+          ],
+          [
+            684,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/Tournaments.lean": {
+        "code_sha256": "84e6c7deec11cb4e1601ace46071f34eb8b86cdc924c8a78280ab95052453dea",
+        "code_lines": 1624,
+        "doc_slots": [
+          [
+            4,
+            false,
+            "mod_doc"
+          ],
+          [
+            7,
+            false,
+            "decl_doc"
+          ],
+          [
+            10,
+            false,
+            "decl_doc"
+          ],
+          [
+            15,
+            false,
+            "decl_doc"
+          ],
+          [
+            24,
+            false,
+            "decl_doc"
+          ],
+          [
+            45,
+            false,
+            "decl_doc"
+          ],
+          [
+            81,
+            false,
+            "decl_doc"
+          ],
+          [
+            119,
+            false,
+            "decl_doc"
+          ],
+          [
+            799,
+            false,
+            "decl_doc"
+          ],
+          [
+            1457,
+            false,
+            "decl_doc"
+          ],
+          [
+            1470,
+            false,
+            "decl_doc"
+          ],
+          [
+            1472,
+            false,
+            "decl_doc"
+          ],
+          [
+            1485,
+            false,
+            "decl_doc"
+          ],
+          [
+            1489,
+            false,
+            "decl_doc"
+          ],
+          [
+            1498,
+            false,
+            "decl_doc"
+          ],
+          [
+            1520,
+            false,
+            "decl_doc"
+          ],
+          [
+            1544,
+            false,
+            "decl_doc"
+          ],
+          [
+            1559,
+            false,
+            "decl_doc"
+          ],
+          [
+            1564,
+            false,
+            "decl_doc"
+          ],
+          [
+            1589,
+            false,
+            "decl_doc"
+          ],
+          [
+            1594,
+            false,
+            "decl_doc"
+          ],
+          [
+            1599,
+            false,
+            "decl_doc"
+          ],
+          [
+            1606,
+            false,
+            "decl_doc"
+          ],
+          [
+            1609,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/TreeCheck.lean": {
+        "code_sha256": "de963e842c40e9233b502758858874803c8690f1718c35482fc37dc7e17aad69",
+        "code_lines": 258,
+        "doc_slots": [
+          [
+            3,
+            false,
+            "mod_doc"
+          ],
+          [
+            3,
+            false,
+            "decl_doc"
+          ],
+          [
+            5,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            13,
+            false,
+            "decl_doc"
+          ],
+          [
+            31,
+            false,
+            "decl_doc"
+          ],
+          [
+            111,
+            false,
+            "decl_doc"
+          ],
+          [
+            124,
+            false,
+            "decl_doc"
+          ],
+          [
+            127,
+            false,
+            "mod_doc"
+          ],
+          [
+            127,
+            false,
+            "decl_doc"
+          ],
+          [
+            139,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "decl_doc"
+          ],
+          [
+            145,
+            false,
+            "decl_doc"
+          ],
+          [
+            156,
+            false,
+            "decl_doc"
+          ],
+          [
+            163,
+            false,
+            "decl_doc"
+          ],
+          [
+            169,
+            false,
+            "decl_doc"
+          ],
+          [
+            171,
+            false,
+            "decl_doc"
+          ],
+          [
+            187,
+            false,
+            "decl_doc"
+          ],
+          [
+            218,
+            false,
+            "decl_doc"
+          ],
+          [
+            220,
+            false,
+            "decl_doc"
+          ],
+          [
+            222,
+            false,
+            "mod_doc"
+          ],
+          [
+            246,
+            false,
+            "decl_doc"
+          ],
+          [
+            253,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      },
+      "XYXAvoid/TreeCore.lean": {
+        "code_sha256": "a5e876174a06f35a9ef4c6d8ee27e5fe32ea81415562fbefd19522bb370d8e5e",
+        "code_lines": 648,
+        "doc_slots": [
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "mod_doc"
+          ],
+          [
+            8,
+            false,
+            "decl_doc"
+          ],
+          [
+            11,
+            false,
+            "decl_doc"
+          ],
+          [
+            27,
+            false,
+            "decl_doc"
+          ],
+          [
+            34,
+            false,
+            "decl_doc"
+          ],
+          [
+            37,
+            false,
+            "decl_doc"
+          ],
+          [
+            40,
+            false,
+            "mod_doc"
+          ],
+          [
+            40,
+            false,
+            "decl_doc"
+          ],
+          [
+            141,
+            false,
+            "mod_doc"
+          ],
+          [
+            177,
+            false,
+            "decl_doc"
+          ],
+          [
+            236,
+            false,
+            "decl_doc"
+          ],
+          [
+            284,
+            false,
+            "decl_doc"
+          ],
+          [
+            297,
+            false,
+            "decl_doc"
+          ],
+          [
+            313,
+            false,
+            "mod_doc"
+          ],
+          [
+            313,
+            false,
+            "decl_doc"
+          ],
+          [
+            436,
+            false,
+            "decl_doc"
+          ],
+          [
+            438,
+            false,
+            "decl_doc"
+          ],
+          [
+            506,
+            false,
+            "decl_doc"
+          ],
+          [
+            535,
+            false,
+            "decl_doc"
+          ]
+        ],
+        "has_guard_msgs": false,
+        "unclosed_comment": false,
+        "unclosed_string": false
+      }
     }
   },
   "core_definitions": [
@@ -158,7 +3139,7 @@
     {
       "name": "XYXAvoid.fB5",
       "role": "core",
-      "prose_ref": "Section 1, eq. (2) (Ochem-Rosenfeld 5-letter morphism f)",
+      "prose_ref": "Section 1, eq. (2) (5-letter morphism f used by Ochem and Rosenfeld)",
       "note": "Prolongable endomorphism generating b5."
     },
     {
@@ -236,13 +3217,13 @@
     {
       "name": "XYXAvoid.tt5Minus",
       "role": "core",
-      "prose_ref": "Section 1, Proposition 1",
+      "prose_ref": "Section 1, Proposition 4",
       "note": "9-arc digraph obtained by deleting a single arc (a, b) from the 5-vertex transitive tournament TT_5."
     },
     {
       "name": "XYXAvoid.tt5MinusSharpLen",
       "role": "core",
-      "prose_ref": "Section 1, Proposition 1",
+      "prose_ref": "Section 1, Proposition 4",
       "note": "Exact longest binary avoiding word length (46..74) for each of the 10 single-arc deletions TT_5 - e_{ij}."
     }
   ],
@@ -388,7 +3369,7 @@
       "tex_label": "prop:tt4-min",
       "in_main": true,
       "in_abstract": true,
-      "paper_claim": "Prop. 1: Every binary word of length 47 contains F_{TT4} (sharp at 46), and all 10 deletions TT5 - e_{ij} die at lengths 46 to 74",
+      "paper_claim": "Prop. 4: Every binary word of length 47 contains F_{TT4} (sharp at 46), and all 10 deletions TT5 - e_{ij} have longest avoiding lengths from 46 to 74",
       "tier": "lean_kernel",
       "lean_decl": "XYXAvoid.prop_tt4_min_unconditional",
       "partial_lean_decl": "",
@@ -400,7 +3381,7 @@
       "tex_label": "lem:b5-expand",
       "in_main": false,
       "in_abstract": false,
-      "paper_claim": "Lem. 1: Strict expansion |u| < |f(u)| on ValidB5 words of length >= 3",
+      "paper_claim": "Lem. 5: Strict expansion |u| < |f(u)| on ValidB5 words of length >= 3",
       "tier": "lean_kernel",
       "lean_decl": "XYXAvoid.fB5_strictly_expanding_on_validB5",
       "partial_lean_decl": "",
@@ -412,7 +3393,7 @@
       "tex_label": "lem:tau-ud",
       "in_main": false,
       "in_abstract": false,
-      "paper_claim": "Lem. 2: Binary morphism tau is injective (uniquely decipherable) on all finite factors of b5",
+      "paper_claim": "Lem. 6: Binary morphism tau is injective (uniquely decipherable) on all finite factors of b5",
       "tier": "lean_kernel",
       "lean_decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors",
       "partial_lean_decl": "",
@@ -435,7 +3416,7 @@
       "tex_label": "conj:open",
       "in_main": true,
       "in_abstract": false,
-      "paper_claim": "Conj. 1: Chromatic number 4 for the relation graph of U and asymptotic growth rate of TT5-avoiding binary words",
+      "paper_claim": "Conj. 8: Chromatic number 4 for the relation graph of U and asymptotic growth rate of TT5-avoiding binary words",
       "tier": "open",
       "lean_decl": "",
       "partial_lean_decl": "",
@@ -443,7 +3424,5 @@
     }
   ],
   "definitions_section_ref": "Section 2",
-  "validation_urls": {
-    "palomar_url": "https://github.com/mathdiscoveries/transitive-tournament-five"
-  }
+  "validation_urls": {}
 }

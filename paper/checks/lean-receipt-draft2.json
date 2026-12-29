@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "target": "XYXAvoid",
-  "verify_file": "XYXAvoid/VerifyDraft2.lean",
-  "source_files": 90,
-  "declarations_verified": 616,
-  "allow_native_decide": false,
-  "axioms_stdout_sha256": "4e64993604a876727f96d4aa51af18a270c8eb5d45f14150e579be63307c009b"
-}

@@ -15,10 +15,11 @@ Recomputes from scratch, with no dependencies beyond the standard library:
 6. a direct search of a prefix of U for cubes and occurrences of TT5;
 7. the instant witness check printed in Section 1, verbatim.
 
-It then parses the archived external logs in `checks/` and the claim
-ledger `trust-boundary.json`, asserts agreement on every quantity that is
-both recomputed here and recorded there, and emits each number the
-manuscript prints.
+The script reads the archived logs and Lean receipt in `checks/` and the
+claim ledger `trust-boundary.json`. It compares selected fields and emits
+recomputed and imported values for the manuscript's numerical macros.
+The manuscript also reports counts from Lean certificates, including the
+132 leaves of tt3CertTree and the 129 leaves of c3CertTree.
 """
 
 # Standard Library
@@ -57,7 +58,7 @@ SYNC_MAX = 30  # synchronization search range for the length m
 PROOFS_LOG = 'checks/proofs_r17.out'
 THRESHOLD_LOG = 'checks/threshold.out'
 COLOURS_LOG = 'checks/colours.out'
-LEAN_RECEIPT = 'checks/lean-receipt-draft2.json'
+LEAN_RECEIPT = 'checks/lean-receipt.json'
 TRUST = 'trust-boundary.json'
 
 
@@ -323,8 +324,13 @@ def synchronizes(blocks, morph, r: int, m: int) -> bool:
 
 
 def find_sync(blocks, morph) -> tuple[int, int, int, int]:
-    """Return (r, m, L) minimizing L = max(m, 2r + 2M - 1), m least for r,
-    and the least margin that synchronizes at any length below SYNC_MAX."""
+    """Return (r, m, L, least) for the bounded synchronization search.
+
+    Minimize L = max(m, 2r + 2M - 1) over synchronizing pairs with
+    0 <= r <= 5 and 2r + 1 <= m < SYNC_MAX, where M is the longest
+    codeword length. Break ties by least r, then least m. The fourth
+    value is the least successful margin anywhere in this search.
+    """
     big_m = max(len(c) for c in morph)
     best = None
     least = None
@@ -472,13 +478,20 @@ def factor_set(word: str, n: int) -> set[str]:
 
 def distinct_images() -> bool:
     """U differs from h12(b5) and c(b5) up to reversal and complement."""
-    b5 = '0'
-    while len(b5) < 4000:
-        b5 = apply_morph(b5, F_B5)
+    def full_language(morph):
+        # Expand until a window can meet at most two adjacent blocks.
+        blocks = morph
+        while min(map(len, blocks)) < COMPARE_LEN:
+            blocks = tuple(apply_morph(word, blocks) for word in F_B5)
+        factors = set()
+        for pair in closed_bigrams():
+            factors.update(factor_set(apply_morph(pair, blocks), COMPARE_LEN))
+        return factors
+
     flip = str.maketrans('01', '10')
-    mine = factor_set(apply_morph(b5, TAU), COMPARE_LEN)
+    mine = full_language(TAU)
     for morph in (H12, C_BO):
-        theirs = factor_set(apply_morph(b5, morph), COMPARE_LEN)
+        theirs = full_language(morph)
         variants = (theirs, {w[::-1] for w in theirs},
                     {w.translate(flip) for w in theirs},
                     {w[::-1].translate(flip) for w in theirs})
@@ -548,6 +561,9 @@ def emit_morphic(e: Emitter) -> dict[str, object]:
                 tau_head_tag(img + ext) == int(t[0])
                 for ext in ('', '0', '1')))
     e.check('one_short_triple', len(short_images) == 1)
+    e.emit('compare_len', COMPARE_LEN, note='input_param: comparison length')
+    e.emit('sync_limit', SYNC_MAX, note='input_param: strict window limit')
+    e.check('bigram_coverage', factor_set(rows[5], 2) == bigrams)
     e.check('u_not_h12_or_c', distinct_images())
     e.emit('tau_lookahead', lookahead, note='bits read by the decoder')
     e.emit_table('tau_decoder', decoder_rows(bigrams, short_images[0]))
@@ -702,7 +718,7 @@ def emit_external(e: Emitter, proofs: dict, colours: dict) -> None:
     states, freezes, dead, desubs = proofs['p1']
     parts, closed, cert_states = proofs['checker']
     cover, desub, desub_dead, freeze, freeze_dead = proofs['checker_sums']
-    e.check('checker_certifies_p1', cert_states == states
+    e.check('checker_matches_state_and_freeze_totals', cert_states == states
             and freeze == freezes and freeze_dead == dead)
     e.emit('p1_states', states, note='Prover 1 states expanded')
     e.emit('p1_freezes', freezes, note='Prover 1 freeze branches')
@@ -762,6 +778,12 @@ def emit_external(e: Emitter, proofs: dict, colours: dict) -> None:
     controls = [c for w, _, _, _, c in colours['rows']
                 if w in ('Thue-Morse', 'Fibonacci', 'alpha(nar)',
                          'beta(nar)')]
+    lengths = {w: n for w, n, _, _, _ in colours['rows']}
+    for key, first, second in [('ctrl_classic', 'Thue-Morse', 'Fibonacci'),
+                               ('ctrl_nar', 'alpha(nar)', 'beta(nar)')]:
+        e.check(key + '_paired', lengths[first] == lengths[second])
+        e.emit(key, lengths[first], note='prefix length for ' + first +
+               ' and ' + second)
     e.emit('col_ctrl_min', min(controls), note='fewest control colours')
     e.emit('col_ctrl_max', max(controls), note='most control colours')
 
