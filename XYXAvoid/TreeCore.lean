@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -7,7 +8,9 @@ module
 public import XYXAvoid.Tournaments
 public import XYXAvoid.TreeCheck
 
-import Mathlib.Tactic
+public import Mathlib.Algebra.Group.Nat.Defs
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.SplitIfs
 
 @[expose] public section
 
@@ -55,7 +58,7 @@ def tt4ToTT5MinusAdj (i : Fin 4) : DigraphHom (TT 4) (tt5Minus i.castSucc i.succ
     · rintro ⟨_, hv⟩
       exact Fin.succAbove_ne i.succ v hv
 
-/-- Every adjacent single-arc deletion `TT 5 - e_{i, i+1}` has the exact same occurrences as `TT 4`. -/
+/-- In each finite binary word, `TT 5 - e_{i, i+1}` occurs if and only if `TT 4` occurs. -/
 theorem occursDigraph_tt5Minus_adj_iff (i : Fin 4) (w : List Bool) :
     OccursDigraph (tt5Minus i.castSucc i.succ) w ↔ OccursDigraph (TT 4) w :=
   ⟨occurs_of_hom (tt4ToTT5MinusAdj i), occurs_of_hom (tt5MinusAdjToTT4 i)⟩

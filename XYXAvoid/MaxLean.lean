@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -7,7 +8,6 @@ module
 public import XYXAvoid.PropTT4Min
 public import XYXAvoid.TT5Avoid
 
-import Mathlib.Tactic
 
 @[expose] public section
 
@@ -19,7 +19,7 @@ namespace XYXAvoid
 Closes ALL proved claims of the companion paper unconditionally inside Lean 4's pure kernel
 (`0 sorry`, `0 admit`, `0 native_decide`, standard 3 axioms `{propext, Classical.choice, Quot.sound}` ONLY):
 
-1. **`prop_tt4_min_unconditional`** (Proposition 1, re-exported from `PropTT4Min.lean`):
+1. **`prop_tt4_min_unconditional`** (Proposition 4, re-exported from `PropTT4Min.lean`):
    - `TT 4` is unavoidable at length `47`, sharp at length `46`, hence `¬ Avoidable2 (TT 4)`.
    - All 10 single-arc deletions `TT 5 - e_{ij}` (`0 ≤ i < j ≤ 4`) are unavoidable on `{0, 1}`
      with exact sharp maximum avoiding lengths `46, 48, 49, 50, 74`.

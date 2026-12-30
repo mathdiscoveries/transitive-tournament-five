@@ -11,7 +11,7 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 

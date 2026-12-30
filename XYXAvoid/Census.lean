@@ -5,6 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Union
 public import Mathlib.Data.Fintype.Perm
@@ -12,15 +13,24 @@ public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.Dedup
 public import XYXAvoid.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 set_option maxRecDepth 4096
 
 /-!
 # Complete 4-Variable Loopless Digraph Census (`4096 → 217` Classes, Exact `12 / 205` Split)
 
-This module unconditionally formalizes the complete combinatorial census underlying
-**R10-2-1** and **R16-1-1** (answering Ochem & Rosenfeld 2021, Section 7, item 1):
+This module formalizes the finite combinatorial census underlying the minimum-arc
+corollary and the 4-variable classification. The census facts in the first four items
+below are proved with no hypotheses. The two bridges to `Avoidable2` are conditional:
+`four_var_classification` assumes `h_min7` (each of the 7 digraphs `min7Graph i` is
+2-avoidable) and `h_max5` (none of the 5 digraphs `max5Graph j` is 2-avoidable), and
+`four_var_le8_unavoidable` assumes `h_max5`. This module does not prove `h_min7` or
+`h_max5`, and no other module of this package uses these two theorems, so the
+classification question of Ochem & Rosenfeld 2021 (Section 7) is not settled here. Contents:
 
 - Faithful 12-bit representation `Mask4 := Fin 4096` of all `2^12 = 4096` loopless digraphs
   on `Fin 4`, bridged via exact isomorphism to `LooplessDigraph (Fin 4)`.
@@ -29,20 +39,22 @@ This module unconditionally formalizes the complete combinatorial census underly
 - **Exact orbit-partition census** (proved via kernel reduction, ZERO `native_decide`):
   - `card_all_classes_4`: `218` isomorphism classes (including the empty digraph).
   - `card_classes_4`: **`217`** non-empty isomorphism classes.
-- **Exact 7 minimal 2-avoidable classes** (`S1, G2, G3, G4, G5, G6, S10`), two 10-arc
-  supergraphs (`G7` containing `G2`, `G8` containing `G3`), and the **5 maximal
-  unavoidable classes** (`M1, M2, M3, M4, M5`):
+- **The 7 classes of `h_min7`** (`S1, G2, G3, G4, G5, G6, S10`), two 10-arc
+  supergraphs (`G7` containing `G2`, `G8` containing `G3`), and the **5 classes of
+  `h_max5`** (`M1, M2, M3, M4, M5`):
   - `min7_antichain` and `max5_antichain`: pairwise non-isomorphic & incomparable antichains.
   - `no_min7_embeds_max5`: complete disjointness between upward closure of `min7` and
     downward closure of `max5`.
-  - `card_avoidable_classes`: exact upward closure cardinality **`12`**.
-  - `card_unavoidable_classes`: exact complement cardinality **`205`**.
-  - `all_le8_arcs_unavoidable`: every class with `≤ 8` arcs lies among the `205` classes.
-  - `card_avoidable_9_arcs`: **exact 6 classes** with `9` arcs lie in the `12` (`S1, G2..G6`),
-    establishing `9` as the exact minimum arc count.
-- **R16-1-1 Complete 4-Variable Classification Theorem (`r16_1_1_classification`)**:
-  bridged directly to `Avoidable2` and parameterized cleanly by only the `7` minimal
-  avoidability witnesses (`h_min7`) and `5` maximal unavoidability witnesses (`h_max5`).
+  - `card_avoidable_classes`: the upward closure of `min7` has exactly **`12`** classes.
+  - `card_unavoidable_classes`: its complement has exactly **`205`** classes.
+  - `all_le8_arcs_unavoidable` places every nonempty class with at most `8` arcs among the `205` classes.
+  - `card_avoidable_9_arcs`: **exactly 6 classes** with `9` arcs lie in the `12` (`S1, G2..G6`),
+    so `9` is the least arc count among the `12`.
+- **4-Variable Classification Theorem (`four_var_classification`)**, conditional on
+  `h_min7` and `h_max5`: a loopless digraph on `Fin 4` is 2-avoidable if and only if one
+  of the 7 digraphs `min7Graph i` embeds into it.
+- **Minimum-Arc Corollary (`four_var_le8_unavoidable`)**, conditional on `h_max5`: no
+  loopless digraph on `Fin 4` with at most `8` arcs is 2-avoidable.
 -/
 
 @[expose] public section
@@ -1528,14 +1540,14 @@ theorem card_avoidable_9_arcs :
   rw [List.toFinset_card_of_nodup hnd]
   rfl
 
-/-! ### Complete R16-1-1 4-Variable Classification Theorem Bridged to `Avoidable2` -/
+/-! ### Complete 4-Variable Classification Theorem Bridged to `Avoidable2` -/
 
-/-- **R16-1-1 Complete 4-Variable Classification Theorem**:
+/-- **Complete 4-Variable Classification Theorem**:
 Parameterised explicitly by the 7 minimal 2-avoidability certificates (`h_min7`) and the
 5 maximal unavoidability certificates (`h_max5`), a loopless digraph `G` on `Fin 4` is
 2-avoidable if and only if at least one of the 7 minimal digraphs `S1, G2, G3, G4, G5, G6, S10`
 embeds into `G`. -/
-theorem r16_1_1_classification
+theorem four_var_classification
     (h_min7 : ∀ i : Fin 7, Avoidable2 (min7Graph i))
     (h_max5 : ∀ j : Fin 5, ¬ Avoidable2 (max5Graph j))
     (G : LooplessDigraph (Fin 4)) :
@@ -1568,9 +1580,9 @@ private theorem permArcInv_perm_finRange :
 private theorem not_isAboveMin7_zero : ¬ isAboveMin7 ⟨0, by omega⟩ := by
   decide
 
-/-- **R10-2-1 Minimum-Arc Corollary**:
+/-- **Minimum-Arc Corollary**:
 Under `h_max5`, every loopless digraph on `Fin 4` with at most `8` arcs is NOT 2-avoidable. -/
-theorem r10_2_1_le8_unavoidable
+theorem four_var_le8_unavoidable
     (h_max5 : ∀ j : Fin 5, ¬ Avoidable2 (max5Graph j))
     (m : Mask4) (h8 : arcCount m.val ≤ 8) :
     ¬ Avoidable2 (maskToDigraph m) := by

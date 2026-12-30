@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -19,7 +20,7 @@ Zero-Mathlib certificate checkers engineered for Lean 4's pure-kernel `rfl` redu
    `shortsB5` / `typesB5` shift tables and direct pattern-match `l0At`/`r0At`/`l0HullsAt`/`r0HullsAt`,
    with constructor-matched `match` guards so every lookup evaluates strictly once.
 2. `PreSlotData` / `withPreSlotAux` / `checkCase1SliceFast`: uses verified literal `PreSlotData`
-   cache (`preSlotTbl`, 200 entries) and literal `ends2Lit`/`typesTauLit` tables.
+   cache (`preSlotTbl`, 200 entries) and literal `ends2IvsLit`/`typesTauIvsLit` tables.
 3. `evalCase2X` / `evalCase2Y` / `killCase2ConfigFast` / `checkCase2SliceFast`: strict
    constructor-forced X/Y factored Case 2 verifier using `preSlotTbl` and `cylSmallTbl`.
 -/

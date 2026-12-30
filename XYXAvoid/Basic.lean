@@ -11,7 +11,6 @@ public import Mathlib.Data.List.OfFn
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.GroupTheory.Perm.Basic
 
-import Mathlib.Tactic
 
 /-!
 # Basic Definitions for XYX-Formulas, Loopless Digraphs, and 2-Avoidability
@@ -29,8 +28,8 @@ This module formalizes the core definitions of Ochem & Rosenfeld (2021),
   avoidance `AvoidsDigraph`, `AvoidsDigraphInf`, and 2-avoidability `Avoidable2`.
 - Fundamental structural theorems:
   - Cube-freeness of avoiding words (`occursDigraph_of_cube`, `occursDigraphInf_of_cube`).
-  - Alphabet-morphism preservation and bit-flip symmetry (`occursDigraph_map`,
-    `occursDigraph_map_not_iff`, `avoidable2_iff_complement`).
+  - Alphabet-map preservation (`occursDigraph_map`, `occursDigraphInf_map`) and
+    finite-word bit-flip symmetry (`occursDigraph_map_not_iff`).
   - Ochem–Rosenfeld Lemma 18 monotonicity (`occurs_of_hom`, `occursInf_of_hom`,
     `avoidsInf_of_hom`, `avoidable2_of_hom`, `avoidable2_of_subgraph`, `avoidable2_iff_of_iso`).
   - Transitive tournaments `TT k`, cyclic triangle `C3`, and upward lift

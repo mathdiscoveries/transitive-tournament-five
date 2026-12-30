@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -7,7 +8,7 @@ module
 public import XYXAvoid.B5Sync
 public import XYXAvoid.CertTauSync
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Choose
 
 @[expose] public section
 
@@ -403,7 +404,7 @@ theorem tau_rcov_step {e : List Bool} {p₂ : ℕ}
     rw [getElem_eq_of_eq hsuf.symm, List.getElem_append_left hj] at hget
     exact hget.symm
 
-/-! ### Section 4: Bit-Packed `sweepShortRo` Soundness, Case 0 (4-Colouring), and `tt3List`/`tt4List` -/
+/-! ### Section 4: Bit-Packed `sweepShortAtO` Soundness, Case 0 (4-Colouring), and `tt3List`/`tt4List` -/
 
 private theorem listBoolToBitsAux_testBit (w : List Bool) :
     ∀ (acc j : ℕ),

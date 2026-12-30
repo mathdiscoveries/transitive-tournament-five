@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -165,7 +166,7 @@ def checkPreorderOk (leafCheck : Nat → Nat → Nat → Bool)
 
 /-! ### Fast BST-Indexed Pure-Kernel Sharpness Verifier (`AvoidsDigraph`) -/
 
-/-- Simple `Nat`-keyed binary search tree for O(log N) kernel adjacency lookup. -/
+/-- A `Nat`-keyed binary search tree. Lookup visits O(log N) nodes when the tree is balanced. -/
 inductive NatBST (α : Type) where
   | leaf : NatBST α
   | node (k : Nat) (v : α) (l r : NatBST α) : NatBST α
@@ -181,7 +182,7 @@ def NatBST.keys {α : Type} : NatBST α → List Nat
   | .leaf => []
   | .node k _ l r => k :: (l.keys ++ r.keys)
 
-/-- Bijective `Nat` key for a non-empty binary word `(vbits, vlen)` with `vlen < 128`. -/
+/-- Injective `Nat` key for a non-empty binary word `(vbits, vlen)` with `vlen < 128` (only a finite subset of `Nat` is attained). -/
 @[inline] def packFactor (vbits vlen : Nat) : Nat :=
   (vbits <<< 7) ||| vlen
 
@@ -214,7 +215,8 @@ def sweepLa (bits wlen ro2 : Nat) (adj : NatBST (List Nat)) : Nat → Bool
     let u2 := sliceBits bits ro2 cur
     sweepLb bits ro2 cur adj u2 maxLb && sweepLa bits wlen ro2 adj la
 
-/-- Sweep `ro2 ∈ [0, rem]` checking completeness of `adj` over all `xyx` pairs in `(bits, wlen)`. -/
+/-- Sweep `0 ≤ ro2 < rem` to check that `adj` records all `xyx` pairs at these right offsets
+in `(bits, wlen)`. -/
 def sweepRo (bits wlen : Nat) (adj : NatBST (List Nat)) : Nat → Bool
   | 0 => true
   | n + 1 =>

@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -32,14 +33,14 @@ public import XYXAvoid.CertTT5M24P0
 public import XYXAvoid.CertTT5M24P1
 public import XYXAvoid.CertTT5M24P2
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 @[expose] public section
 
 namespace XYXAvoid
 
 /-!
-# Unconditional Pure-Kernel Proof of Proposition 1 (`prop_tt4_min`)
+# Unconditional Pure-Kernel Proof of Proposition 4 (`prop_tt4_min`)
 
 Proves 100% unconditionally inside Lean 4's pure kernel (`0 sorry`, `0 native_decide`):
 1. **`tt4_unavoidable_47`**, **`tt4_not_avoidable2`**, **`tt4_sharp_46`**:
@@ -52,7 +53,8 @@ Proves 100% unconditionally inside Lean 4's pure kernel (`0 sorry`, `0 native_de
    - `e_{13}`: length `50` (sharp at `49`),
    - `e_{02}, e_{03}, e_{14}`: length `51` (sharp at `50`),
    - `e_{04}`: length `75` (sharp at `74`).
-3. **`prop_tt4_min_unconditional`**: Combined package matching Proposition 1 verbatim.
+3. **`prop_tt4_min_unconditional`** combines Proposition 4 with the sharp length for each
+   deletion and the explicit conclusion `¬ Avoidable2 (TT 4)`.
 -/
 
 private theorem forall_occurs_of_7 {V : Type*} {G : LooplessDigraph V}
@@ -286,7 +288,7 @@ theorem tt5Minus_all_unavoidable_sharp (a b : Fin 5) (hab : a.val < b.val) :
   · exact ⟨tt5Minus_24_unavoidable_49, tt5Minus_24_sharp_48, not_avoidable2_of_forall_len 49 tt5Minus_24_unavoidable_49, by decide, by decide⟩
   · exact ⟨tt5Minus_adj_unavoidable_47 3, tt5Minus_adj_sharp_46 3, tt5Minus_adj_not_avoidable2 3, by decide, by decide⟩
 
-/-- **Unconditional Proposition 1 (`prop_tt4_min_unconditional`)**:
+/-- **Unconditional Proposition 4 (`prop_tt4_min_unconditional`)**:
 1. Every binary word of length `47` contains `F_{TT4}` (sharp at `46`, so `¬ Avoidable2 (TT 4)`).
 2. Every single-arc deletion `TT 5 - e_{ab}` (`0 ≤ a < b ≤ 4`) is unavoidable on `{0, 1}` with
    exact sharp longest avoiding binary word of length `46` to `74`. -/

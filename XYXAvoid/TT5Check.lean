@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -48,14 +49,14 @@ def tauC : Fin 5 → List Bool
 def applyC {α β : Type} (f : α → List β) (w : List α) : List β :=
   w.flatMap f
 
-/-- Bijective base-8 encoding of `List (Fin 5)` (digits `1..5` per letter, 3 bits/letter). -/
+/-- Injective base-8 encoding of `List (Fin 5)` (digits `1..5` per letter, 3 bits/letter; for `packB5`, e.g., `6` is outside the image). -/
 def packB5Aux (acc : Nat) : List (Fin 5) → Nat
   | [] => acc
   | a :: rest => packB5Aux ((acc <<< 3) ||| (a.val + 1)) rest
 
 @[inline] def packB5 (w : List (Fin 5)) : Nat := packB5Aux 0 w
 
-/-- Bijective leading-1 encoding of `List Bool` of any length. -/
+/-- Leading-1 encoding of `List Bool` of any length; starting at `1` (`packBin`) gives a bijection onto the positive naturals. -/
 def packBinAux (acc : Nat) : List Bool → Nat
   | [] => acc
   | b :: rest => packBinAux ((acc <<< 1) ||| (if b then 1 else 0)) rest
@@ -147,7 +148,8 @@ def frcov (e : List (Fin 5)) : List (List (Fin 5)) := rcovAux fB5C e.length e []
 def tauLcov (e : List Bool) : List (List (Fin 5)) := lcovAux tauC e.length e []
 def tauRcov (e : List Bool) : List (List (Fin 5)) := rcovAux tauC e.length e []
 
-/-- Incremental `O(n)` generator of all `b_5` factors of length `n` with exact `(cyl w)` carried along. -/
+/-- Extend each candidate by one letter, retaining extensions whose updated cylinder is
+nonempty and carrying the interval and shift forward. -/
 def genFacsB5Step (cur : List (List (Fin 5) × ZIv × ZPhiS)) : List (List (Fin 5) × ZIv × ZPhiS) :=
   cur.flatMap fun (w, iv, sh) =>
     allFin5.filterMap fun c =>
@@ -341,14 +343,14 @@ def checkTauSync (syncTree : NatBST (Nat × Nat)) : Bool :=
           sListTau.contains (win.take al) &&
           pListTau.contains (win.drop (12 - be))
 
-/-- Bit-packed short `aba` checker for fast GMP reduction on `genFacsB5 45`. -/
+/-- Append the bits of a binary word to `acc` for use in the short `aba` checker `sweepShortAtO`. -/
 def listBoolToBitsAux (acc : Nat) : List Bool → Nat
   | [] => acc
   | b :: rest => listBoolToBitsAux ((acc <<< 1) ||| (if b then 1 else 0)) rest
 
 @[inline] def listBoolToBits (w : List Bool) : Nat := listBoolToBitsAux 0 w
 
-/-- Leading-1 packing of `(vbits, vlen)` matching `packBin (bitsWord vbits vlen)`! -/
+/-- For `vbits < 2^vlen`, this leading-1 encoding agrees with `packBin (bitsWord vbits vlen)`. -/
 @[inline] def packBinBits (vbits vlen : Nat) : Nat :=
   (1 <<< vlen) ||| vbits
 
@@ -387,8 +389,7 @@ def checkShort4ColSlice (colTree : NatBST Nat) (shortAdjTree : NatBST (List Nat)
       (List.range (tauC a0).length).all fun o =>
         sweepShortAtO bits w.length o colTree shortAdjTree
 
-/-- Verify that `tt3Tree : NatBST Unit` contains every `TT 3` `(k0, k1, k2)` in `shortAdjTree`,
-and `tt4Tree : NatBST Unit` contains every `TT 4` `(k0, k1, k2, k3)` in `shortAdjTree`! -/
+/-- Pack three short-word keys for the `TT 3` lookup in `checkShortTT34Keys`. -/
 @[inline] def packTup3 (k0 k1 k2 : Nat) : Nat := (k0 <<< 32) ||| (k1 <<< 16) ||| k2
 @[inline] def packTup4 (k0 k1 k2 k3 : Nat) : Nat := (k0 <<< 48) ||| (k1 <<< 32) ||| (k2 <<< 16) ||| k3
 
@@ -464,8 +465,8 @@ def domForSlot (tup : List (List Bool)) (k : Nat) (s p : List Bool)
     (af al : List (Fin 5)) : ZIv :=
   domForSlotGo k s p af al 0 ZIv.fullDiff tup
 
-/-- Universal verified cache lookups (each unconditionally equal to the uncached function
-once verified by `bstMatchesList` + `all` check!). -/
+/-- Look up a cached decomposition, falling back to `fdec` on a miss. The domain cache
+below uses `packASP` and requires `s.length ≤ 3` and `p.length ≤ 3` for its correctness proof. -/
 @[inline] def fdecFast (tbl : NatBST (List (List (Fin 5)))) (u : List (Fin 5)) : List (List (Fin 5)) :=
   match tbl.lookup (packB5 u) with
   | some r => r
@@ -502,7 +503,7 @@ def domForSlot0FastGo (tbl : NatBST (ZIv × ZIv)) (k : Nat) (s p : List Bool)
 def domForSlot0Fast (tbl : NatBST (ZIv × ZIv)) (tup : List (List Bool)) (k : Nat) (s p : List Bool) : ZIv :=
   domForSlot0FastGo tbl k s p 0 ZIv.fullDiff tup
 
-/-- Case 1 checker on a slice of `tt4Shorts`: every `(tup, k, s, p)` dies at `end_len = 0` or `end_len = 2`. -/
+/-- Check a slice of `tt4List` by ruling out each `(tup, k, s, p)` at end length 0 or 2. -/
 def checkCase1Slice (domTbl : NatBST (ZIv × ZIv)) (ends2 : List (List (Fin 5)))
     (tt4Slice : List (List (List Bool))) : Bool :=
   tt4Slice.all fun tup =>
@@ -520,8 +521,9 @@ def len3LongTriples : List (List Bool × List (Fin 5) × List Bool) :=
     ([true, false, true],  [d0, d1, d2], [true, false, false]),
     ([true, true, false],  [d1, d0, d1], [false, true, true]) ]
 
-/-- Verify that every length-3 `b_5` word `w` with `(s, w, p)` valid (`|s|+|tau(w)|+|p| ≥ 16`)
-is one of `len3LongTriples`. -/
+/-- For `w ∈ genFacsB5 3` and `(s, p) ∈ typesTau` with `|s ++ tau(w) ++ p| ≥ 16`,
+check membership of `(s, w, p)` in `len3LongTriples` whenever some `l ∈ tauLcov s` and
+`r ∈ tauRcov p` give `cylNonEmpty (l ++ w ++ r)`. -/
 def checkLen3Classification : Bool :=
   (genFacsB5 3).all fun w =>
     typesTau.all fun (s, p) =>
@@ -808,8 +810,9 @@ abbrev S3Entry :=
   List (Fin 5) × List (Fin 5) × List (Fin 5) × List (Fin 5) ×
   List (Fin 5) × List (Fin 5) × Nat × Nat × Bool
 
-/-- Exact 100% sound interval bound for `X2` occurring in both `L0 ++ X2 ++ R0` and `L1 ++ X2 ++ R1`,
-intersected with opposite-sign bounds `|s0 + v| < abs0` and `|s1 + v| < abs1` and separation `|v| > lb`. -/
+/-- Intersect the two context bounds for a nonempty `X2` with `|s0 + v| < abs0` and
+`|s1 + v| < abs1`. Discard the interval if neither sign permits `lb < |v| < jSpan`.
+Otherwise keep the entire intersection. -/
 def x2IvCheck (l0 r0 l1 r1 : List (Fin 5)) (abs0 s0 abs1 s1 : ZPhiS) : ZIv :=
   let iL0 := lcyl l0; let iR0 := (cyl r0).1
   let iL1 := lcyl l1; let iR1 := (cyl r1).1

@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -13,8 +14,9 @@ namespace XYXAvoid
 /-!
 # Zero-Mathlib Bitmask Pure-Kernel Sharpness Verifiers (`TT 4` and `TT 5 - e`)
 
-Replaces `O(deg)` `List.contains` scans inside 5-nested loops with `O(1)` GMP `Nat.land` /
-`Nat.testBit` checks over dense vertex IDs (`0 .. nNS - 1` for non-sinks), reducing all 7
+Replaces `O(deg)` `List.contains` scans inside 5-nested loops with a constant number of GMP
+`Nat.land` / `Nat.testBit` bit operations (whose running time depends on the number of limbs in
+the masks) over dense vertex IDs (`0 .. nNS - 1` for non-sinks), reducing all 7
 sharpness certificates (including length-74 `TT 5 - e_{04}`) from >10 minutes to <3 seconds
 inside Lean 4's pure kernel (`0 native_decide`).
 -/
@@ -85,7 +87,8 @@ every non-sink out-neighbor (`< nNS`) whose bit is set in `mu`. -/
 def checkMasksValid (nNS : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
   checkMasksValidKeys nNS masks masks.keys
 
-/-- Returns `true` iff `masks` contains NO occurrence of `TT 4` (`01, 02, 03, 12, 13, 23`). -/
+/-- Search for `TT 4` using the non-sink neighbor lists validated by `checkMasksValid`.
+Return `true` if the search finds no occurrence. -/
 def checkNoTT4Bit (masks : NatBST (List Nat × Nat)) : Bool :=
   masks.keys.all fun u0 =>
     match masks.lookup u0 with
@@ -103,7 +106,9 @@ def checkNoTT4Bit (masks : NatBST (List Nat × Nat)) : Bool :=
               | some (_, m2) => (m01 &&& m2) == 0
             else true
 
-/-- Returns `true` iff `keys` contains NO start `u0` of `TT 5 - e_{ij}`. -/
+/-- For masks passing `checkMasksValid` and `omitIdx ∈ {1, 2, 3, 5, 6, 8}`, search from
+the starts in `keys` for `TT 5` with the indicated non-adjacent arc deleted.
+Return `true` if the search finds no occurrence. -/
 def checkNoTT5MinusBitKeys (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) (keys : List Nat) : Bool :=
   let has02 := omitIdx != 1
   let has03 := omitIdx != 2
@@ -136,8 +141,8 @@ def checkNoTT5MinusBitKeys (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) (k
                   else true
             else true
 
-/-- Returns `true` iff `masks` contains NO occurrence of `TT 5 - e_{ij}` for one of the
-6 non-adjacent deletions `omitIdx ∈ {1, 2, 3, 5, 6, 8}` (all include `01, 12, 23, 34`). -/
+/-- For masks passing `checkMasksValid` and `omitIdx ∈ {1, 2, 3, 5, 6, 8}`, run
+`checkNoTT5MinusBitKeys` over all mask keys for the indicated non-adjacent deletion. -/
 def checkNoTT5MinusBit (omitIdx : Nat) (masks : NatBST (List Nat × Nat)) : Bool :=
   checkNoTT5MinusBitKeys omitIdx masks masks.keys
 

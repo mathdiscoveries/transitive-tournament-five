@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -9,7 +10,15 @@ public import XYXAvoid.IETCheck
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Analysis.Real.Sqrt
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SplitIfs
+public import Mathlib.Tactic.Tauto
 
 @[expose] public section
 
@@ -21,11 +30,13 @@ namespace XYXAvoid
 This module proves unconditionally in Lean 4's pure kernel (`0 sorry`, `0 native_decide`):
 1. Irrationality of `√5` / `φ` and exact soundness of `ZPhiS`, `ZIv`, `cyl`, `lcyl`,
    `prop2Feasible`, and `prop3Feasible` from `XYXAvoid/IETCheck.lean`.
-2. **5-Interval Coding Theorem (`b5_codes_interval_translation`)**: for every `p : ℕ`,
-   `lambda' (prefixOf b5 p) ∈ (-φ²/2, φ³/2)` and `b5 p = a ↔ InLetterInterval a (lambda' (prefixOf b5 p))`.
-3. **Cylinder Necessity (`b5_occ_mem_cyl`, `isFactorInf_b5_cyl_nonempty`)**: every factor `w`
-   occurring at position `p` in `b5` has `lambda' (prefixOf b5 p) ∈ cyl(w)` and
-   `lambda' (prefixOf b5 (p + w.length)) ∈ lcyl(w)`.
+2. **5-Interval Coding** follows from `b5_prefix_mem_fullJ`, `b5_prefix_in_letter_interval`
+   and `inLetterInterval_unique`. For each natural `p`, the prefix coordinate
+   `lambda' (prefixOf b5 p)` lies in `(-φ²/2, φ³/2)` and in exactly one letter interval,
+   that of `b5 p`.
+3. **Cylinder Necessity** (`b5_occ_mem_cyl`, `b5_occ_mem_lcyl`). If `w` occurs at `p` in `b5`,
+   its starting coordinate lies in `(cyl w).1` and its ending coordinate lies in `lcyl w`.
+   The lemma `isFactorInf_b5_cyl_nonempty` gives nonemptiness of the starting cylinder.
 4. **Opposite-Sign Convexity Law (`b5_uvu_opposite_signs_of_not_square`)** and cylinder
    separation bound (`cyl_dist_lt_abs_lambda_of_not_square`).
 5. **Exact `fB5` Block-Boundary Synchronization (`b5_block_boundary_iff`, `fB5_sync_factor`)**:
@@ -514,7 +525,7 @@ theorem b5_prefix_blockStart (p : ℕ) :
   rw [heq] at h
   exact h.symm
 
-/-- Exact unique block decomposition of every position `q : ℕ` in `b5 = fB5(b5)`. -/
+/-- Locate the block and offset of a position in `b5 = fB5(b5)` for the synchronization proof. -/
 theorem exists_block_decomp (q : ℕ) :
     ∃ p o : ℕ, ∃ ho : o < (fB5 (b5 p)).length,
       q = blockStart p + o ∧
@@ -964,8 +975,7 @@ theorem occ_b5_of_between {u : List (Fin 5)} {p₁ p₂ q : ℕ}
         exact ⟨by linarith [hx2.1, hbet.1], by linarith [hx1.2, hbet.2]⟩
     exact inLetterInterval_unique (b5_prefix_in_letter_interval (q + k)) hxq
 
-/-- Cylinder width separation bound: if `u ≠ []` is not a square in `b5` and occurs at both `p₁`
-and `p₂`, then `|x_{p₁} - x_{p₂}| < |lambda' u|`. -/
+/-- Bound the distance between two occurrence coordinates by ruling out the factor `u ++ u`. -/
 theorem cyl_dist_lt_abs_lambda_of_not_square {u : List (Fin 5)} {p₁ p₂ : ℕ}
     (hu : u ≠ []) (hnosq : ¬ IsFactorInf (u ++ u) b5)
     (h1 : ∀ j (hj : j < u.length), b5 (p₁ + j) = u[j])
@@ -1527,12 +1537,9 @@ private theorem getElem_pOf_zero (a : Fin 5)
   rcases a with ⟨v, hv⟩
   interval_cases v <;> simp at h ⊢
 
-/-- **Exact `fB5` Synchronization Theorem (`fB5_sync_factor`)**:
-For EVERY `u : List (Fin 5)` of length `≥ 3` occurring at position `q` in `b5`,
-`q + (sOf u).length` and `q + u.length - (pOf u).length` are exact block boundaries
-`blockStart p₁` and `blockStart p₂` (`p₁ < p₂`), `u = sOf u ++ applyMorph fB5 u' ++ pOf u`
-for a unique `u' = b5[p₁..p₂)` (independent of `q`!), and if `u.length ≥ 6` then
-`1 ≤ u'.length ∧ u'.length < u.length`. -/
+/-- Synchronize the two trimmed boundaries at a given occurrence for the descent step.
+To identify the cores at different occurrences, cancel the common trims and use
+`applyMorph_fB5_injective`. -/
 theorem fB5_sync_factor {u : List (Fin 5)} (hu3 : 3 ≤ u.length)
     {q : ℕ} (hocc : ∀ j (hj : j < u.length), b5 (q + j) = u[j]) :
     ∃ p₁ p₂ : ℕ, ∃ u' : List (Fin 5),

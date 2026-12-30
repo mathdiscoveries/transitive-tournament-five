@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -192,8 +193,9 @@ def lcyl (w : List (Fin 5)) : ZIv :=
   let (C, sh) := cyl w
   C.addPt sh
 
-/-- Exact 2-variable interval propagation for `x1 ∈ I1`, `x2 ∈ I2`, `x1 + x2 + c ∈ dIv`,
-`|x1 + x2 + c| < |x1|`, `|x1| > lb1`, `|x2| > lb2` (returns `false` only when provably infeasible!). -/
+/-- Write `c = cPt.toReal`. When `0 ≤ I1.lo` or `I1.hi ≤ 0`, the iteration returns `true`
+whenever some `x1 ∈ I1` and `x2 ∈ I2` satisfy `x1 + x2 + c ∈ dIv` and `|x1 + x2 + c| < |x1|`.
+The wrapper `prop2Feasible` splits by sign and uses `0 ≤ lbᵢ < |xᵢ| < jSpan` for both variables. -/
 def prop2Iter (cPt : ZPhiS) (dIv : ZIv) : Nat → ZIv → ZIv → Bool
   | 0, a1, a2 => !(a1.isEmpty || a2.isEmpty)
   | n + 1, a1, a2 =>

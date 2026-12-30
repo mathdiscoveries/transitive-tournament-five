@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5"
+  name: "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)"
   description: >-
     Proves unconditionally that the 10-fragment xyx-formula F_{TT_5} of the 5-vertex transitive
     tournament is 2-avoidable, answering a problem of Ochem and Rosenfeld (2021): the binary morphic
@@ -10,10 +10,11 @@ project:
     threshold for transitive tournaments: for every k >= 3, F_{TT_k} is 2-avoidable if and only if
     k >= 5. Certifies sharp finite unavoidability for TT_3 and C_3 (length 17, sharp at 16), TT_4
     (length 47, sharp at 46), and all 10 single-arc deletions TT_5 - e_{ij} (sharp longest avoiding
-    lengths 46 to 74), alongside strict expansion of f on B_5-valid words, unique decipherability of
-    tau on b_5-factors, and lexicographic two-move descent soundness. Pure-kernel Lean 4.35 + Mathlib
-    formalization covering all 5 of 5 main results and 7 of 7 proved preprint claims (597 audited
-    declarations, 28 compared theorems, zero sorry, zero native_decide, standard axioms only).
+    lengths 46 to 74), alongside strict expansion of f on B_5-valid words of length at least three, unique
+    decipherability of tau on finite b_5-factors, and lexicographic two-move descent soundness. Pure-kernel Lean 4.35 + Mathlib
+    formalization with 28 compared theorems (616 declarations explicitly listed in
+    XYXAvoid/Verify.lean axiom-checked). The result page counts 4 main results and 7 proved
+    claims of the preprint, all proved in Lean.
     https://mathdiscoveries.org/results/transitive-tournament-five
   authors:
     - "Tyler B. Hughes"
@@ -23,10 +24,10 @@ project:
 
 classification:
   arxiv: ["math.CO"]
-  msc2020: ["68R15", "05C20", "05A05", "68V20"]
+  msc2020: ["68R15", "05C20", "05A05"]
 
 sources:
-  - title: "The Transitive Tournament on Five Vertices Is 2-Avoidable: xyx-Avoidability of TT_5"
+  - title: "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/transitive-tournament-five"
@@ -35,19 +36,39 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Companion version 2 working paper. Covers all 5/5 main results and 7/7 proved claims
-      unconditionally in pure-kernel Lean 4 (597 audited declarations in the verification
-      archive, 28 compared theorems). Generated and checked by AI systems built and
-      directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.
+      Companion preprint. By the count on its result page
+      (https://mathdiscoveries.org/results/transitive-tournament-five), all 4 of its main
+      results and all 7 of its proved claims are proved
+      unconditionally in pure-kernel Lean 4 (28 compared theorems; 616 declarations explicitly
+      listed in XYXAvoid/Verify.lean axiom-checked). Generated and checked by AI systems. No human mathematician
+      has yet refereed the proof.
   - title: "Avoidability of palindrome patterns"
     authors:
       - "Pascal Ochem"
       - "Matthieu Rosenfeld"
-    id: "https://doi.org/10.37236/9676"
+    id: "https://doi.org/10.37236/9593"
     type: paper
     location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
+    relationship: formalizes
+    note: "Ochem and Rosenfeld introduce digraph xyx-formulas, use the previously studied morphism f for b_5, prove Lemma 18 and pose the TT_5 question in Section 7. Badkobeh and Ochem cite their 2015 work as [4] in arXiv:2312.10757 for the characterization and projections of b_5. XYXAvoid.avoidable2_of_hom formalizes Lemma 18 (2-avoidability pushes forward along digraph homomorphisms). Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
+  - title: "More characterizations of morphic words"
+    authors:
+      - "Golnaz Badkobeh"
+      - "Pascal Ochem"
+    id: "arXiv:2312.10757"
+    type: paper
+    location: "https://arxiv.org/abs/2312.10757"
     relationship: background
-    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7. Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
+    note: "Preprint (2023), full text read. Theorems 8 and 9 concern bi-infinite factor languages for h_12(b_5) and c(b_5). The computation in the accompanying TT_5 preprint distinguishes U from both images by factors of length 24."
+  - title: "Doubled patterns with reversal and square-free doubled patterns"
+    authors:
+      - "Antoine Domenech"
+      - "Pascal Ochem"
+    id: "arXiv:2105.04673"
+    type: paper
+    location: "https://arxiv.org/abs/2105.04673"
+    relationship: background
+    note: "Preprint (2021), full text read. Treats 3-variable minimally nice formulas including ABA.BCB.CAC = F_{C_3}."
   - title: "Avoidability of formulas with two variables"
     authors:
       - "Pascal Ochem"
@@ -56,7 +77,6 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1606.03955"
     relationship: background
-    author_endorsement: not-contacted
     note: "Electronic Journal of Combinatorics 24(4) (2017), #P4.30; full text read. Determines 2-avoidability for all formulas on at most two variables."
   - title: "Avoidability of circular formulas"
     authors:
@@ -68,28 +88,7 @@ sources:
     type: paper
     location: "https://arxiv.org/abs/1610.04439"
     relationship: background
-    author_endorsement: not-contacted
     note: "Theoretical Computer Science 726 (2018), 1-4; full text read. Exact avoidability index of circular formulas C_i."
-  - title: "Doubled patterns with reversal and square-free doubled patterns"
-    authors:
-      - "Antoine Domenech"
-      - "Pascal Ochem"
-    id: "arXiv:2105.04673"
-    type: paper
-    location: "https://arxiv.org/abs/2105.04673"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Preprint (2021), full text read. Treats 3-variable minimally nice formulas including ABA.BCB.CAC = F_{C_3}."
-  - title: "More characterizations of morphic words"
-    authors:
-      - "Golnaz Badkobeh"
-      - "Pascal Ochem"
-    id: "arXiv:2312.10757"
-    type: paper
-    location: "https://arxiv.org/abs/2312.10757"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Preprint (2023), full text read. Characterizes h_12(b_5) and c(b_5) by avoidance; the companion verification archive checks U = tau(b_5) has a distinct factor set."
   - title: "Algebraic Combinatorics on Words"
     authors:
       - "M. Lothaire"
@@ -117,27 +116,21 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background prior-work reference surfaced in litsearch."
-  - title: "Avoidability of palindrome patterns"
-    authors:
-      - "Pascal Ochem"
-      - "Matthieu Rosenfeld"
-    id: "https://doi.org/10.37236/9593"
-    type: paper
-    location: "Electronic Journal of Combinatorics 28(1) (2021), #P1.4"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Introduces xyx-formulas of digraphs, morphism b_5, and poses 2-avoidability of TT_5 in Section 7. Preprint: https://arxiv.org/abs/2005.05505 (arXiv:2005.05505)."
 
 
 related_formalizations: []
 
 status:
   scope: >-
-    All 28 compared theorems in comparator.json and all 597 audited public declarations across
-    the XYXAvoid library compile cleanly under leanprover/lean4:v4.35.0 with Mathlib, zero
-    sorry, zero native_decide, and only standard axioms [propext, Classical.choice, Quot.sound].
-    sorry_count does not count the sorry bodies of the statements in Challenge.lean, which
-    Solution.lean proves.
+    The XYXAvoid library and Solution.lean, which proves all 28 compared theorems listed in
+    comparator.json, compile under leanprover/lean4:v4.35.0 with Mathlib. The 616 declarations
+    explicitly listed in XYXAvoid/Verify.lean (public theorems and lemmas, separate from
+    the library's definitions and structures) were checked with #print axioms: zero sorry, zero
+    native_decide, and only the standard axioms [propext, Classical.choice, Quot.sound].
+    Challenge.lean intentionally states the compared theorems with sorry placeholders, as the
+    Palomar Comparator interface requires; sorry_count excludes those placeholders, which
+    Solution.lean proves. Comparator checks Solution.lean against Challenge.lean when the
+    package is replayed after submission.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -146,26 +139,27 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI systems built and directed by Tyler B. Hughes"
-      tool_setup: "AI systems discovered the witness morphism tau, proved the Z[phi] 5-IET and synchronization elimination in Lean 4.35, and audited statement fidelity and the companion manuscript."
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
       prompting_notes: "Statement-first pure-kernel formalization."
   spend_usd: "not tracked"
-  notes: "AI systems built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: ""
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI review agents directed by Tyler B. Hughes"
+  status: unchecked
+  reviewers: []
   notes: >-
-    All 7 Lean-proved claims passed cross-family statement-fidelity audits and full axiom
-    verification across all 597 library declarations. No human mathematician has yet refereed
+    Locally checked via lake build, the Lean 4.35 kernel, and XYXAvoid/Verify.lean, which
+    checks the 616 declarations it explicitly lists (zero sorry, zero native_decide, standard
+    axioms only). The 28 compared theorems are packaged for Palomar Comparator, which checks
+    Solution.lean against Challenge.lean after submission. No human mathematician has yet refereed
     the proof.
 
 alignment:
@@ -283,5 +277,60 @@ alignment:
       lean: "XYXAvoid.TT4_occurs_U_prefix13"
       module: "Solution"
       status: proved
-
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Pascal Ochem and cited authors in sources."
+  theorems:
+    - name: "thm_tt5_avoid_unconditional"
+      informal: "The infinite binary word U = tau(b5) contains no five non-empty binary words u_0, ..., u_4 such that u_i u_j u_i is a factor of U for all 0 <= i < j <= 4. Consequently the formula of the transitive tournament TT_5 is 2-avoidable."
+    - name: "U_avoids_tt5"
+      informal: "The infinite binary word U = tau(b5) avoids the formula of TT_5: no assignment of non-empty binary words u_0, ..., u_4 makes u_i u_j u_i a factor of U for every 0 <= i < j <= 4."
+    - name: "tt5_avoidable2"
+      informal: "The formula of the transitive tournament TT_5 is 2-avoidable: some infinite binary word contains no occurrence of it."
+    - name: "thm_threshold_unconditional"
+      informal: "For every k >= 3, the formula of the transitive tournament TT_k is 2-avoidable if and only if k >= 5."
+    - name: "tt3_unavoidable_17"
+      informal: "Every binary word of length 17 contains an occurrence of the formula of TT_3."
+    - name: "tt3_not_avoidable2"
+      informal: "The formula of TT_3 is not 2-avoidable: every infinite binary word contains an occurrence of it."
+    - name: "tt3_sharp_16"
+      informal: "Some binary word of length 16 contains no occurrence of the formula of TT_3."
+    - name: "c3_unavoidable_17"
+      informal: "Every binary word of length 17 contains an occurrence of the formula of the directed triangle C_3 (arcs 0->1, 1->2, 2->0)."
+    - name: "c3_sharp_16"
+      informal: "Some binary word of length 16 contains no occurrence of the formula of the directed triangle C_3."
+    - name: "tt4_unavoidable_47"
+      informal: "Every binary word of length 47 contains an occurrence of the formula of TT_4."
+    - name: "tt4_not_avoidable2"
+      informal: "The formula of TT_4 is not 2-avoidable: every infinite binary word contains an occurrence of it."
+    - name: "tt4_sharp_46"
+      informal: "Some binary word of length 46 contains no occurrence of the formula of TT_4."
+    - name: "tt5Minus_all_unavoidable_sharp"
+      informal: "For each arc a->b (a < b) of TT_5, let G be TT_5 with that arc deleted and let L be 46 for (0,1), (1,2), (2,3), (3,4); 48 for (2,4); 49 for (1,3); 50 for (0,2), (0,3), (1,4); and 74 for (0,4). Every binary word of length L + 1 contains an occurrence of the formula of G, some binary word of length L avoids it, and no infinite binary word avoids it; in particular 46 <= L <= 74."
+    - name: "prop_tt4_min_unconditional"
+      informal: "Every binary word of length 47 contains an occurrence of the formula of TT_4, some binary word of length 46 avoids it, and no infinite binary word avoids it. Moreover, for each arc a->b of TT_5, the formula of TT_5 with that arc deleted is unavoidable over the binary alphabet with the sharp lengths 46 for (0,1), (1,2), (2,3), (3,4); 48 for (2,4); 49 for (1,3); 50 for (0,2), (0,3), (1,4); and 74 for (0,4), and no infinite binary word avoids it."
+    - name: "fB5_strictly_expanding_on_validB5"
+      informal: "For every word u of length at least 3 over {0, 1, 2, 3, 4} whose consecutive letter pairs all lie among (0,1), (0,4), (1,0), (1,2), (2,1), (2,3), (3,0), (3,4) and (4,2), the image fB5(u) is strictly longer than u."
+    - name: "iterMorph_fB5_3_length_ge"
+      informal: "For every finite word w over {0, 1, 2, 3, 4}, the third iterate fB5^3(w) has length at least 2|w|."
+    - name: "applyMorph_tau_injective_on_b5_factors"
+      informal: "The morphism tau is injective on the factors of the infinite word b5 (the fixed point, beginning with 0, of the morphism fB5 on the alphabet {0, 1, 2, 3, 4}): if u and v are finite factors of b5 with tau(u) = tau(v), then u = v."
+    - name: "validB5_of_isFactorInf_b5"
+      informal: "Every pair of consecutive letters in a finite factor of the infinite word b5 (the fixed point, beginning with 0, of the morphism fB5 on the alphabet {0, 1, 2, 3, 4}) lies among (0,1), (0,4), (1,0), (1,2), (2,1), (2,3), (3,0), (3,4) and (4,2)."
+    - name: "fB5_isSuffixCode"
+      informal: "The morphism fB5 is a suffix code: for distinct letters a and b of {0, 1, 2, 3, 4}, fB5(a) is not a suffix of fB5(b)."
+    - name: "applyMorph_fB5_injective"
+      informal: "The morphism fB5 is injective on finite words over {0, 1, 2, 3, 4}: fB5(u) = fB5(v) implies u = v."
+    - name: "freeze_or_desub_soundness"
+      informal: "Soundness of the freeze-or-desubstitute descent. Let G be a finite loopless digraph and W an infinite word. Give each state a natural number of free variables and fix a set of certified states containing s₀. Let Sat be a relation on states and natural numbers. Suppose each occurrence h of the formula of G in W gives Sat(s₀, ∑ᵥ |h(v)|). For every certified s and natural m with Sat(s, m), suppose there are a certified s′ and a natural m′ with Sat(s′, m′) such that either s′ has fewer free variables than s or it has equally many and m′ < m. Then W avoids the formula of G."
+    - name: "avoidable2_of_hom"
+      informal: "If there is a digraph homomorphism from H to G and the formula of H is 2-avoidable, then the formula of G is 2-avoidable."
+    - name: "b5_squarefree"
+      informal: "The infinite word b5 is square-free: for no non-empty finite word u is uu a factor of b5."
+    - name: "b5_iter_lengths"
+      informal: "The iterates fB5^n(0) for n = 0, 1, ..., 8 have lengths 1, 2, 4, 7, 11, 17, 27, 44, 72."
+    - name: "b5_prefix_17"
+      informal: "The first 17 letters of the infinite word b5 (the fixed point, beginning with 0, of the morphism fB5 on the alphabet {0, 1, 2, 3, 4}) are 0 1 2 3 4 2 1 0 4 2 3 0 1 0 4 2 1."
+    - name: "C3_occurs_U_prefix7"
+      informal: "The prefix of length 7 of the binary word U = tau(b5) contains an occurrence of the formula of the directed triangle C_3."
+    - name: "TT3_occurs_U_prefix9"
+      informal: "The prefix of length 9 of the binary word U = tau(b5) contains an occurrence of the formula of TT_3."
+    - name: "TT4_occurs_U_prefix13"
+      informal: "The prefix of length 13 of the binary word U = tau(b5) contains an occurrence of the formula of TT_4."

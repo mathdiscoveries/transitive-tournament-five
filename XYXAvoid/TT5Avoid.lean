@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -27,7 +28,11 @@ public import XYXAvoid.CertTT3LongS3P7
 public import XYXAvoid.CertTT3LongMatch
 public import XYXAvoid.CertTT3LongBases
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.SplitIfs
 
 @[expose] public section
 
@@ -40,7 +45,8 @@ This module combines Cases 0, 1, 2, and 3+ (with ZERO `sorry`, ZERO `native_deci
 ZERO external compute certificates, ZERO `CriticalExponent.lean`):
 - **Case 0 (5 short)**: `no_tt5_5short` (in `TauSync.lean`, via 4-colouring).
 - **Case 1 (4 short + 1 long)**: `no_tt5_case1` (via `domForSlot` at `end_len = 2`).
-- **Case 2 (3 short + 2 long)**: `no_tt5_case2` (length-3 exclusion + `case2Feasible` at `end_len = 0..4`).
+- **Case 2 (3 short + 2 long)**. The proof of `no_tt5_case2` uses the length-3 exclusion,
+  an initial test at end length 0 and `case2Feasible` at end lengths 2, 3 and 4.
 - **Case 3+ (`≥ 3` long)**: `no_tt3_3long` (9,018-state `K0 = 2` deterministic `(l0Sets, r0Sets)` 3-var closure +
   3,478 `br6` Base `X2 < 6` + exact `-φ` `fB5`-desub Base `X1 < 6` + 4,923 `bc0` → 2,439-state `K2 = 6` 2-var closure).
 - **Conclusion**: `U_avoids_tt5 : AvoidsDigraphInf (TT 5) U` and `tt5_avoidable2 : Avoidable2 (TT 5)`.
@@ -2635,8 +2641,9 @@ theorem bc0_no_solution {l1 r1 l2 r2 c12a c12b X1 X2 : List (Fin 5)}
     ⟨nl1, nr1, nl2, nr2, n12a, n12b, X1', X2', h1'ne, h2'ne, _, hmem', h1', h2', h12'⟩
   exact s2_no_solution _ nl1 nr1 nl2 nr2 n12a n12b X1' X2' rfl h1'ne h2'ne hmem' h1' h2' h12'
 
-/-- **3-var `K0 = 2` Closure Unsatisfiability (`s3_no_solution`)**: ZERO solutions in `s3List`
-(100% sound deterministic `(l0Sets, r0Sets)` tracking independent `(l0a, r0a)` and `(l0b, r0b)`). -/
+/-- For each state in `s3List`, the three factor constraints have no solution with nonempty
+`X0`, `X1`, `X2` and with `3 ≤ X0.length` whenever `inD1 = false`. The two outer context
+pairs may be chosen independently from the indexed sets. -/
 theorem s3_no_solution :
     ∀ (N : ℕ) (c01a c01b c02a c02b c12a c12b : List (Fin 5)) (l0Id r0Id : ℕ) (inD1 : Bool)
       (l0a r0a l0b r0b X0 X1 X2 : List (Fin 5)),

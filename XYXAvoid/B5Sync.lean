@@ -1,5 +1,6 @@
 /-
 Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Tyler B. Hughes
 -/
 module
@@ -9,7 +10,9 @@ public import XYXAvoid.TT5Check
 public import XYXAvoid.CertB5SqFree
 public import XYXAvoid.CertB5SSols
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.Convert
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
@@ -27,8 +30,8 @@ This module proves unconditionally in Lean 4's pure kernel (`0 sorry`, `0 native
 4. **Cert B1 → `b5_squarefree`**: every non-empty factor `u` of `b5` satisfies
    `¬ IsFactorInf (u ++ u) b5`, yielding unconditional `cyl_dist_lt_abs_lambda` and
    `b5_uvu_opposite_signs`.
-5. **Cert B2 → `getSSols_complete`**: exact completeness of the 998-state LFP `S`-solver
-   for all `X ++ m ++ X` (`1 ≤ |m| ≤ 11`) in `b5`, eliminating `CriticalExponent.lean`.
+5. **Cert B2 → `getSSols_complete`**. For `X ≠ []` and `1 ≤ |m| ≤ 11`, if `X ++ m ++ X`
+   occurs in `b5`, the 998-state solver lists `X` in `getSSols sSolsTree m`.
 -/
 
 /-! ### Section 1: Morphism Bridges, `NatBST` Completeness, and Bit-Packing Injectivity -/
@@ -397,8 +400,7 @@ theorem tauDec_complete {w : List (Fin 5)} (h : IsFactorInf w b5) :
   unfold tauDec; rw [tauC_eq_tau]
   simpa using exactDecAux_complete tau tau_nonempty (applyMorph tau w).length w [] (le_refl _) (by simpa using h)
 
-/-- Minimal-cover completeness for `lcovAux`: if `e <:+ applyMorph g u` and `u ++ acc` is a factor
-of `b5`, there exists a suffix `l <:+ u` with `l ++ acc ∈ lcovAux g fuel e acc`. -/
+/-- Recover a covering suffix in the left context search for synchronization. -/
 theorem lcovAux_complete {α : Type} [BEq α] [LawfulBEq α] (g : Fin 5 → List α)
     (hne : ∀ a, g a ≠ []) :
     ∀ (fuel : Nat) (e : List α) (u acc : List (Fin 5)),
@@ -496,8 +498,7 @@ theorem lcovAux_complete {α : Type} [BEq α] [LawfulBEq α] (g : Fin 5 → List
             simp only [hcyl_a, Bool.not_true, Bool.false_eq_true, ↓reduceIte, hlen, hsp]
             simpa [List.append_assoc] using hl'mem
 
-/-- Minimal-cover completeness for `rcovAux`: if `e <+: applyMorph g u` and `acc ++ u` is a factor
-of `b5`, there exists a prefix `r <+: u` with `acc ++ r ∈ rcovAux g fuel e acc`. -/
+/-- Recover a covering prefix in the right context search for synchronization. -/
 theorem rcovAux_complete {α : Type} [BEq α] [LawfulBEq α] (g : Fin 5 → List α)
     (hne : ∀ a, g a ≠ []) :
     ∀ (fuel : Nat) (e : List α) (u acc : List (Fin 5)),

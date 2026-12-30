@@ -7,23 +7,23 @@ module
 
 public import XYXAvoid.Basic
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Prolongable Fixed Points & Morphic Words (`b5`, `U = τ(b5)`, `nar`, `α(nar)`, `β(nar)`, `γ(nar)`)
 
 This module builds a general framework for non-erasing morphisms and prolongable fixed
-points, then instantiates all concrete infinite words of R16-1-1 and R17-1-1:
+points, then instantiates all concrete infinite words of the formalization:
 
-- **Ochem–Rosenfeld's `b5`** (`fB5 : 0→01, 1→23, 2→4, 3→21, 4→0`), with exact prefix
+- **`b5` as used by Ochem and Rosenfeld** (`fB5 : 0→01, 1→23, 2→4, 3→21, 4→0`), with exact prefix
   lengths `1, 2, 4, 7, 11, 17, 27, 44, 72` and exact 17-letter prefix `01234210423010421`.
-- **R17-1-1 witness `U = τ(b5)`** (`tau : 0→01, 1→1001, 2→0110, 3→1, 4→0`), matching
+- **The witness `U = τ(b5)`** (`tau : 0→01, 1→1001, 2→0110, 3→1, 4→0`), matching
   the exact 100-letter prefix from `tau_b5.out`.
 - **Narayana word `nar`** (`fNar : 0→01, 1→2, 2→0`), with exact Narayana-cows prefix
   lengths `1, 2, 3, 4, 6, 9, 13, 19, 28` and 13-letter prefix `0120010120120`.
-- **R16-1-1 Narayana binary images** `W_alpha = α(nar)` (`0→0, 1→11, 2→01`),
+- **Narayana binary images** `W_alpha = α(nar)` (`0→0, 1→11, 2→01`),
   `W_beta = β(nar)` (`0→01, 1→0, 2→0110`), and `W_gamma = γ(nar)` (`0→001, 1→1001, 2→101`).
-- **Explicit minimal occurrences in `U`** (from `tt_hand.out`):
+- **Explicit occurrences in prefixes of `U`** (from `tt_hand.out`):
   - `C3` in `U[0..7]` (`0110010`, witness `A=0, B=01, C=10`),
   - `TT 3` in `U[0..9]` (`011001011`, witness `A=0, B=1, C=01`),
   - `TT 4` in `U[0..13]` (`0110010110100`, witness `A=0, B=1, C=01, D=10`).
@@ -115,8 +115,8 @@ theorem iterMorph_ne_nil (f : α → List α) (hne : ∀ a, f a ≠ []) (n : ℕ
   | zero => exact hw
   | succ n ih => exact applyMorph_ne_nil f hne ih
 
-/-- For a prolongable non-erasing endomorphism (`f a₀ = a₀ :: t` with `t ≠ []`),
-each iterate `iterMorph f n [a₀]` is a strict prefix of the next iterate. -/
+/-- If `f a₀ = a₀ :: t` with `t ≠ []`, each iterate of `[a₀]` is a prefix of the next.
+For non-erasing `f`, `iterMorph_length_lt_succ` makes this strict. -/
 theorem iterMorph_prefix_step (f : α → List α) (a₀ : α)
     (hprol : ∃ t, f a₀ = a₀ :: t ∧ t ≠ []) (n : ℕ) :
     iterMorph f n [a₀] <+: iterMorph f (n + 1) [a₀] := by
@@ -254,9 +254,9 @@ theorem applyMorph_isFactorInf (τ : α → List β) (hτ : ∀ a, τ a ≠ []) 
 
 end MorphismFramework
 
-/-! ### Ochem–Rosenfeld's `b5` and the R17-1-1 witness `U = τ(b5)` -/
+/-! ### The word `b5` used by Ochem and Rosenfeld and the witness `U = τ(b5)` -/
 
-/-- Ochem–Rosenfeld's endomorphism `f : Fin 5 → List (Fin 5)`:
+/-- The previously studied endomorphism used by Ochem and Rosenfeld, `f : Fin 5 → List (Fin 5)`:
 `0 ↦ 01`, `1 ↦ 23`, `2 ↦ 4`, `3 ↦ 21`, `4 ↦ 0`. -/
 def fB5 : Fin 5 → List (Fin 5)
   | 0 => [0, 1]
@@ -271,7 +271,7 @@ theorem fB5_nonempty : ∀ a : Fin 5, fB5 a ≠ [] := by
 theorem fB5_prolongable : ∃ t : List (Fin 5), fB5 0 = 0 :: t ∧ t ≠ [] :=
   ⟨[1], rfl, by decide⟩
 
-/-- Ochem–Rosenfeld's infinite 5-letter word `b5 = fB5^ω(0) = 01234210423010421...`. -/
+/-- The previously studied infinite 5-letter word `b5 = fB5^ω(0) = 01234210423010421...`, used by Ochem and Rosenfeld. -/
 def b5 : ℕ → Fin 5 :=
   fixedPoint fB5 0 fB5_nonempty fB5_prolongable
 
@@ -289,7 +289,7 @@ theorem b5_prefix_17 :
   rw [hlen] at h
   exact h.trans (by decide)
 
-/-- The R17-1-1 binary morphism `τ : Fin 5 → List Bool`:
+/-- The binary morphism `τ : Fin 5 → List Bool`:
 `0 ↦ 01`, `1 ↦ 1001`, `2 ↦ 0110`, `3 ↦ 1`, `4 ↦ 0`. -/
 def tau : Fin 5 → List Bool
   | 0 => [false, true]
@@ -301,7 +301,7 @@ def tau : Fin 5 → List Bool
 theorem tau_nonempty : ∀ a : Fin 5, tau a ≠ [] := by
   intro a; fin_cases a <;> decide
 
-/-- The R17-1-1 infinite binary word `U = τ(b5)`. -/
+/-- The infinite binary word `U = τ(b5)`. -/
 def U : ℕ → Bool :=
   applyMorphInf tau tau_nonempty b5
 
@@ -333,7 +333,7 @@ theorem U_prefix_100 :
   rw [hb5] at hU
   exact hU.trans rfl
 
-/-! ### Narayana Word `nar` and the R16-1-1 Morphisms `α`, `β`, `γ` -/
+/-! ### Narayana Word `nar` and the Morphisms `α`, `β`, `γ` -/
 
 /-- The Narayana endomorphism `fNar : Fin 3 → List (Fin 3)`:
 `0 ↦ 01`, `1 ↦ 2`, `2 ↦ 0`. -/
@@ -366,7 +366,7 @@ theorem nar_prefix_13 :
   rw [hlen] at h
   exact h.trans (by decide)
 
-/-- R16-1-1 morphism `α : Fin 3 → List Bool` (`0 ↦ 0, 1 ↦ 11, 2 ↦ 01`). -/
+/-- The morphism `α : Fin 3 → List Bool` (`0 ↦ 0, 1 ↦ 11, 2 ↦ 01`). -/
 def alpha : Fin 3 → List Bool
   | 0 => [false]
   | 1 => [true, true]
@@ -375,7 +375,7 @@ def alpha : Fin 3 → List Bool
 theorem alpha_nonempty : ∀ a : Fin 3, alpha a ≠ [] := by
   intro a; fin_cases a <;> decide
 
-/-- R16-1-1 morphism `β : Fin 3 → List Bool` (`0 ↦ 01, 1 ↦ 0, 2 ↦ 0110`). -/
+/-- The morphism `β : Fin 3 → List Bool` (`0 ↦ 01, 1 ↦ 0, 2 ↦ 0110`). -/
 def beta : Fin 3 → List Bool
   | 0 => [false, true]
   | 1 => [false]
@@ -384,7 +384,7 @@ def beta : Fin 3 → List Bool
 theorem beta_nonempty : ∀ a : Fin 3, beta a ≠ [] := by
   intro a; fin_cases a <;> decide
 
-/-- R16-1-1/R16-1-2 morphism `γ : Fin 3 → List Bool` (`0 ↦ 001, 1 ↦ 1001, 2 ↦ 101`). -/
+/-- The morphism `γ : Fin 3 → List Bool` (`0 ↦ 001, 1 ↦ 1001, 2 ↦ 101`). -/
 def gamma : Fin 3 → List Bool
   | 0 => [false, false, true]
   | 1 => [true, false, false, true]
@@ -393,15 +393,15 @@ def gamma : Fin 3 → List Bool
 theorem gamma_nonempty : ∀ a : Fin 3, gamma a ≠ [] := by
   intro a; fin_cases a <;> decide
 
-/-- `W_alpha = α(nar)` (avoids `S1, G2, G3, G4, G6`). -/
+/-- The binary image `W_alpha = α(nar)`. -/
 def W_alpha : ℕ → Bool :=
   applyMorphInf alpha alpha_nonempty nar
 
-/-- `W_beta = β(nar)` (avoids `G4, G5, G6`). -/
+/-- The binary image `W_beta = β(nar)`. -/
 def W_beta : ℕ → Bool :=
   applyMorphInf beta beta_nonempty nar
 
-/-- `W_gamma = γ(nar)` (avoids `S1, G6, S10`). -/
+/-- The binary image `W_gamma = γ(nar)`. -/
 def W_gamma : ℕ → Bool :=
   applyMorphInf gamma gamma_nonempty nar
 
@@ -423,7 +423,7 @@ theorem W_beta_prefix_19 :
   rw [nar_prefix_13] at hW
   exact hW.trans (by decide)
 
-/-! ### Explicit Minimal Occurrences in `U = τ(b5)` (from `tt_hand.out`) -/
+/-! ### Explicit Occurrences in Prefixes of `U = τ(b5)` (from `tt_hand.out`) -/
 
 theorem U_prefix_7 :
     prefixOf U 7 = [false, true, true, false, false, true, false] := by

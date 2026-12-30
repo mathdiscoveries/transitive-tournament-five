@@ -3244,7 +3244,7 @@
       "decl": "XYXAvoid.thm_threshold_unconditional",
       "applicability": "instantiable",
       "assumptions_plain": "Unconditional for all natural numbers k >= 3 (zero external hypotheses).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "XYXAvoid.thm_threshold_unconditional_nonvacuous",
       "carrier_status": "ordinary_type",
       "carrier_witness_decl": ""
@@ -3254,7 +3254,7 @@
       "decl": "XYXAvoid.tt3_unavoidable_17",
       "applicability": "instantiable",
       "assumptions_plain": "Any finite binary word w : List Bool of length 17 (unconditional; zero external hypotheses).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "XYXAvoid.tt3_unavoidable_17_nonvacuous",
       "carrier_status": "ordinary_type",
       "carrier_witness_decl": ""
@@ -3272,7 +3272,7 @@
       "decl": "XYXAvoid.fB5_strictly_expanding_on_validB5",
       "applicability": "instantiable",
       "assumptions_plain": "Any 5-letter word u satisfying ValidB5 with length >= 3 (unconditional).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "XYXAvoid.fB5_strictly_expanding_on_validB5_nonvacuous",
       "carrier_status": "ordinary_type",
       "carrier_witness_decl": ""
@@ -3282,7 +3282,7 @@
       "decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors",
       "applicability": "instantiable",
       "assumptions_plain": "Any two finite factors u, v of b5 with applyMorph tau u = applyMorph tau v (unconditional).",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "XYXAvoid.applyMorph_tau_injective_on_b5_factors_nonvacuous",
       "carrier_status": "ordinary_type",
       "carrier_witness_decl": ""
@@ -3291,7 +3291,7 @@
       "claim_id": "thm_descent_sound",
       "decl": "XYXAvoid.freeze_or_desub_soundness",
       "applicability": "instantiable",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "XYXAvoid.freeze_or_desub_soundness_nonvacuous",
       "carrier_status": "ordinary_type",
       "carrier_witness_decl": ""

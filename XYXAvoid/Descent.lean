@@ -9,19 +9,19 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Order.Prod.Lex.Basic
 public import XYXAvoid.Morphisms
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Coding, Synchronization, and Well-Founded Morphism Descent Soundness
 
-This module establishes the exact algebraic and combinatorial foundations of the
-Cassaigne / Ochem–Rosenfeld descent method used across R16-1-1 and R17-1-1:
+This module develops the algebraic and combinatorial foundations of the
+Cassaigne / Ochem–Rosenfeld descent method and proves morphism properties used for `TT 5`.
 
 1. **General Prefix/Suffix Code Injectivity**:
    - `applyMorph_injective_of_prefixCode` and `applyMorph_injective_of_suffixCode`.
 2. **Concrete Morphism Coding & Expansion Properties**:
    - `fB5` (`0→01, 1→23, 2→4, 3→21, 4→0`) is a suffix code, hence `applyMorph fB5` is
-     injective on ALL finite words, with `1 ≤ |fB5 a| ≤ 2` and `fB5^3` strictly doubling
+     injective on ALL finite words, with `1 ≤ |fB5 a| ≤ 2` and `fB5^3` at least doubling
      word lengths (`2 * |w| ≤ |iterMorph fB5 3 w|`).
    - `fNar`, `alpha` are suffix codes (`applyMorph_fNar_injective`, `applyMorph_alpha_injective`),
      and `gamma` is a prefix code (`applyMorph_gamma_injective`).
@@ -51,11 +51,13 @@ section CodingTheory
 
 variable {α β : Type*}
 
-/-- `f : α → List β` is a **prefix code** if no codeword is a prefix of a distinct codeword. -/
+/-- A map `f : α → List β` is a **prefix code** if for any distinct letters `a` and `b`,
+`f a` is never a prefix of `f b`. -/
 def IsPrefixCode (f : α → List β) : Prop :=
   ∀ a b : α, a ≠ b → ¬ (f a <+: f b)
 
-/-- `f : α → List β` is a **suffix code** if no codeword is a suffix of a distinct codeword. -/
+/-- A map `f : α → List β` is a **suffix code** if for any distinct letters `a` and `b`,
+`f a` is never a suffix of `f b`. -/
 def IsSuffixCode (f : α → List β) : Prop :=
   ∀ a b : α, a ≠ b → ¬ (f a <:+ f b)
 
@@ -73,7 +75,7 @@ private theorem prefix_or_prefix_of_append_eq {u₁ v₁ u₂ v₂ : List β}
       · exact Or.inl ⟨t, by simp [ht]⟩
       · exact Or.inr ⟨t, by simp [ht]⟩
 
-/-- Every prefix code induces an injective morphism on all finite words. -/
+/-- Every non-erasing prefix code induces an injective morphism on all finite words. -/
 theorem applyMorph_injective_of_prefixCode {f : α → List β} (hf : IsPrefixCode f)
     (hne : ∀ a, f a ≠ []) : Function.Injective (applyMorph f) := by
   intro u v huv
@@ -110,7 +112,7 @@ private theorem applyMorph_reverse (f : α → List β) (w : List α) :
     simp only [applyMorph_cons, List.reverse_append, List.reverse_cons,
       applyMorph_append, applyMorph_nil, List.append_nil, ih]
 
-/-- Every suffix code induces an injective morphism on all finite words. -/
+/-- Every non-erasing suffix code induces an injective morphism on all finite words. -/
 theorem applyMorph_injective_of_suffixCode {f : α → List β} (hf : IsSuffixCode f)
     (hne : ∀ a, f a ≠ []) : Function.Injective (applyMorph f) := by
   have hpref : IsPrefixCode (fun a => (f a).reverse) := by

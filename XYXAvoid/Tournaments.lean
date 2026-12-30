@@ -7,7 +7,7 @@ module
 
 public import XYXAvoid.Morphisms
 
-import Mathlib.Tactic
+public import Mathlib.Tactic.FinCases
 
 set_option maxRecDepth 2048
 
@@ -28,7 +28,7 @@ ZERO `native_decide`):
 4. **`c3_sharp_16`**: The same length-16 word `0011010110101100` avoids `F_{C3}`,
    proving `17` is sharp.
 5. **`tt_k_avoidable2_of_U_avoids_tt5`** and **`tt_k_avoidability_threshold`**:
-   Connects `AvoidsDigraphInf (TT 5) U` (R17-1-1) to `∀ k ≥ 5, Avoidable2 (TT k)`, and
+   Connects `AvoidsDigraphInf (TT 5) U` to `∀ k ≥ 5, Avoidable2 (TT k)`, and
    packages the exact threshold `∀ k ≥ 3, Avoidable2 (TT k) ↔ 5 ≤ k` parameterized cleanly
    by `h_tt4_unavoid : ¬ Avoidable2 (TT 4)` and `h_U_avoids_tt5 : AvoidsDigraphInf (TT 5) U`.
 -/
@@ -1704,16 +1704,15 @@ end Sharpness16
 
 section TournamentThreshold
 
-/-- If `U = τ(b5)` avoids `TT 5` (R17-1-1), then `TT k` is 2-avoidable for every `k ≥ 5`. -/
+/-- If `U = τ(b5)` avoids `TT 5`, then `TT k` is 2-avoidable for every `k ≥ 5`. -/
 theorem tt_k_avoidable2_of_U_avoids_tt5 (hU : AvoidsDigraphInf (TT 5) U) :
     ∀ k : ℕ, 5 ≤ k → Avoidable2 (TT k) :=
   tt_k_avoidable2_of_tt5 ⟨U, hU⟩
 
-/-- **Exact Transitive Tournament 2-Avoidability Threshold (R17-1-1)**:
+/-- **Exact Transitive Tournament 2-Avoidability Threshold**:
 For every `k ≥ 3`, `F_{TTk}` is 2-avoidable if and only if `k ≥ 5`
-(unconditionally using `tt3_not_avoidable2` for `k = 3`, parameterized explicitly by
-the length-47 tree `h_tt4_unavoid : ¬ Avoidable2 (TT 4)` for `k = 4` and the R17-1-1
-124,174-state descent certificate `h_U_avoids_tt5 : AvoidsDigraphInf (TT 5) U` for `k ≥ 5`). -/
+(using `tt3_not_avoidable2` for `k = 3` and assuming `¬ Avoidable2 (TT 4)` for `k = 4`
+and `AvoidsDigraphInf (TT 5) U` for `k ≥ 5`). -/
 theorem tt_k_avoidability_threshold
     (h_tt4_unavoid : ¬ Avoidable2 (TT 4))
     (h_U_avoids_tt5 : AvoidsDigraphInf (TT 5) U) :
