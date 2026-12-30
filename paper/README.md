@@ -8,13 +8,10 @@ These are the programs of the paper, with the files they read and write. The Lea
 | `paper/compute.py` | Hermetic recomputation for `transitive-tournament-five`. | Sections 1, 2, 4, 6, 7 | 10 s |
 | `paper/ouropen_emit.py` | Zero-dependency value emitter for standalone `compute.py` scripts. | not named in the text | used by `compute.py` |
 
-## What rests on a program
-
-The paper's list of its claims ties no statement to a program.
-
 ## How to run
 
-Go to the folder of a program and start it there with `python3`. The programs with a time were run so, in a fresh copy without their recorded output, with the records that are named below. They ended without an error and gave the recorded text files here again byte for byte.
+Start Python programs with `python3` from the directory containing the program.
+The timed programs ran in a fresh copy without their recorded output, with the records that are named below. They ended without an error and gave the recorded text files here again byte for byte.
 The timed runs used Python 3.11.2.
 The Python import scan found no third-party imports.
 
@@ -37,7 +34,7 @@ Read by `compute.py`:
 - `checks/threshold.out`: a copy; our tags of the working step are taken out. SHA-256 of the original: `a4fd04f4de64bd1f2d46f40be601802af41fe0d02d0f9ea00d62583f75cadd81`; of this copy: `05d3d7a473cb8feba70e030bbe634adb899b386dca19560dbdb889006d1b117e`.
 - `checks/proofs_r17.out`: a copy; our tags of the working step are taken out. SHA-256 of the original: `a2b96042af34992e25db5062fb8df8a4ebfff2307c21e57284a95ca9574322e1`; of this copy: `edb5bacaf8a7505689fa6d641db5e45b1d228c769c17f18f72e7503aa10a6eb4`.
 
-These files belong to the edition 2026-12-29-v8 of the paper.
+These files belong to the edition 2026-12-29-v9 of the paper.
 
 ## Checksums
 
