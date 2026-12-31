@@ -2,10 +2,11 @@
 
 Usage: python3 lean_imports.py LEAN_DIR > lean_imports.out
 
-One row per module: the module, the number of its declarations that
-XYXAvoid/Verify.lean queries with `#print axioms`, and the XYXAvoid modules
-that it imports with `public import`. The program reads the Lean sources and
-runs no Lean.
+One row per file in XYXAvoid/*.lean: the module, the number of its
+declarations that XYXAvoid/Verify.lean queries with `#print axioms`, and its
+direct public imports of the form XYXAvoid.Name. The top-level module
+XYXAvoid.lean has no row, and a bare `public import XYXAvoid` is not listed.
+The program reads the Lean sources and runs no Lean.
 """
 
 # Standard Library

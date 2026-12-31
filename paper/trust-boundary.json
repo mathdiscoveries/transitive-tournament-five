@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "paper_title": "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)",
+  "paper_title": "2-avoidability threshold for transitive tournament formulas",
   "human_referee_status": "unrefereed",
   "lean": {
     "enabled": true,
@@ -88,16 +88,16 @@
       "XYXAvoid/FastChecks.lean": "606fcbd13f59de4c39952563e5e470c4fa62d8ef3d12f7ae4a26e2f41b2db451",
       "XYXAvoid/IETCheck.lean": "45f7a8be0e7a2d58012b6ddf503944cd7e2cb72f4be9143125f66b0054ab96a0",
       "XYXAvoid/MaxLean.lean": "d0179cdd44e16faeaf7616f54b0673c0aab20fb360c20223194a9fee9eee7f8f",
-      "XYXAvoid/Morphisms.lean": "f64d7b810331f0ade9c6a6431d4da921ca9d4481d913efd567b0e5c6af4a8fb1",
+      "XYXAvoid/Morphisms.lean": "0fbee5fb7da2840167e767399ba4a086e06a2bbf726697555b3ca16f9290a622",
       "XYXAvoid/PropTT4Min.lean": "eec145cd5d0236e42c8d19a9628cd11bf212568da4eb251322284a04cd02a62c",
       "XYXAvoid/SharpCert.lean": "84544503b8388397c4ac502f6d09f64fbe586468331a1df1b7ce552e0a8e4f45",
-      "XYXAvoid/SharpCheck.lean": "639870c929b41af33beaa1fc1c64cca5a20f84b8ed1f6f08503c98ba54a0d59e",
+      "XYXAvoid/SharpCheck.lean": "54f8f53ea67b655aecd2e84d14b7aa866a3bbbea70323d53d0b7a030b4412043",
       "XYXAvoid/SharpCore.lean": "1ce13216f6f68899df10fd371afb96cb1e5235dc0b7ef8bed201d858ccaa4928",
       "XYXAvoid/TT5Avoid.lean": "bd790f5fbe43eba91230ff069b164e9469f926b724f495e77b8617b820c6fab6",
-      "XYXAvoid/TT5Check.lean": "52d0056d996e434ec41b1198acc888e41e22e90357c156d3788804577b580cb1",
+      "XYXAvoid/TT5Check.lean": "43681ac755063077459dddd0d703a94ae8b5e3336c37a1a4d17b95ef63a9f16e",
       "XYXAvoid/TauSync.lean": "1a8e06600d5f1db2d4bb9bdf8a5a1e7b1c99da687ef6b3f512d2169d1582c9e5",
       "XYXAvoid/Tournaments.lean": "663dcde0fee5723dc3bd41ee1049d5b3f08bf28239afccc86db7122e3c6bdeb8",
-      "XYXAvoid/TreeCheck.lean": "af83fe90282da175f193d8cc832445cf51e979378ab14c71c57b48ce56f2ab92",
+      "XYXAvoid/TreeCheck.lean": "daf8157c89c252e353a4e34f39a7a35d5b68bbd487b5bc3f7306049778d10eca",
       "XYXAvoid/TreeCore.lean": "b925c306348ae4867f3981c97bd0be4b2d50d31b9cacf47cef2bbada9f27d790"
     },
     "config_hashes": {
