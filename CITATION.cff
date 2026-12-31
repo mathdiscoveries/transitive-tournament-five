@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021) (Lean 4 Formalization)"
+title: "2-avoidability threshold for transitive tournament formulas"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

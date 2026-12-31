@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)"
+  name: "2-avoidability threshold for transitive tournament formulas"
   description: >-
     Proves unconditionally that the 10-fragment xyx-formula F_{TT_5} of the 5-vertex transitive
     tournament is 2-avoidable, answering a problem of Ochem and Rosenfeld (2021): the binary morphic
@@ -27,7 +27,7 @@ classification:
   msc2020: ["68R15", "05C20", "05A05"]
 
 sources:
-  - title: "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)"
+  - title: "2-avoidability threshold for transitive tournament formulas"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/transitive-tournament-five"

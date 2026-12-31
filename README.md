@@ -1,4 +1,4 @@
-# Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021) (Lean 4 Formalization)
+# 2-avoidability threshold for transitive tournament formulas (Lean 4 Formalization)
 
 Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization proving unconditionally that the 10-fragment $\mathrm{xyx}$-formula $F_{\mathrm{TT}_5}$ is $2$-avoidable via $U = \tau(b_5)$, establishing the exact threshold for all $k \ge 3$ ($F_{\mathrm{TT}_k}$ is $2$-avoidable if and only if $k \ge 5$), and certifying sharp finite unavoidability for $\mathrm{TT}_3$, $C_3$, $\mathrm{TT}_4$, and all $10$ single-arc deletions $\mathrm{TT}_5 - e_{ij}$.
 

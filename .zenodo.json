@@ -5,7 +5,7 @@
       "orcid": "https://orcid.org/0000-0001-6221-9014"
     }
   ],
-  "title": "Transitive Tournament TT_5 Is 2-Avoidable (Ochem-Rosenfeld 2021)",
+  "title": "2-avoidability threshold for transitive tournament formulas",
   "description": "Unconditional pure-kernel Lean 4.35 + Mathlib formalization proving that the 5-vertex transitive tournament xyx-formula F_{TT_5} is 2-avoidable via U = tau(b_5), establishing the exact threshold (for k >= 3, F_{TT_k} is 2-avoidable if and only if k >= 5), and certifying sharp finite unavoidability of TT_3, C_3, TT_4, and all 10 single-arc deletions TT_5 - e_{ij}. By the count on the result page (https://mathdiscoveries.org/results/transitive-tournament-five), covers all 4 main results and all 7 proved claims of the preprint (28 compared theorems proved in Solution.lean; 616 declarations explicitly listed in XYXAvoid/Verify.lean axiom-checked with zero sorry, zero native_decide, standard axioms only). AI-assisted research; no human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
@@ -34,6 +34,36 @@
       "identifier": "10.1017/CBO9781107326019",
       "relation": "references",
       "resource_type": "publication-book"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2312.10757",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2105.04673",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1606.03955",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1610.04439",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.26006",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.33867",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed AI-assisted formalization and proof check."
